@@ -7,17 +7,21 @@ import { Component, HostListener, OnInit, OnDestroy } from '@angular/core';
 })
 export class HeaderTopComponent implements OnInit, OnDestroy {
 
+  // Mismo orden en que aparecen las secciones en la portada (myprofile):
+  // el resaltado por scroll recorre esta lista asumiendo ese orden.
   navItems = [
     { name: 'Portada', url: '#', icon: 'fas fa-home' },
     { name: 'Identidad', url: '#servicios', icon: 'fas fa-user' },
-    { name: 'Sobre mi', url: '#sobre-mi', icon: 'fas fa-graduation-cap' },
+    { name: 'Servicios', url: '#proyectos', icon: 'fas fa-blog' },
+    { name: 'Sobre mí', url: '#sobre-mi', icon: 'fas fa-graduation-cap' },
     { name: 'Testimonios', url: '#cursos', icon: 'fas fa-briefcase' },
-    { name: 'Servicios', url: 'proyectos', icon: 'fas fa-blog' },
     { name: 'Contacto', url: '#contacto', icon: 'fas fa-envelope' }
   ];
 
   activeTab = 'Portada';
   isMobile = false;
+  /** Menú desplegable del header de celular */
+  menuOpen = false;
   leftNavItems: { name: string; url: string; icon: string }[] = [];
   rightNavItems: { name: string; url: string; icon: string }[] = [];
   private sectionElements: (HTMLElement | null)[] | null = null;
@@ -35,6 +39,9 @@ export class HeaderTopComponent implements OnInit, OnDestroy {
 
   private updateNavItems() {
     this.isMobile = window.innerWidth < 768;
+    if (window.innerWidth > 768) {
+      this.menuOpen = false;
+    }
     this.leftNavItems = this.isMobile
       ? this.navItems.slice(1, 3)
       : this.navItems.slice(0, 3);
@@ -43,14 +50,29 @@ export class HeaderTopComponent implements OnInit, OnDestroy {
       : this.navItems.slice(3);
   }
 
+  toggleMenu() {
+    this.menuOpen = !this.menuOpen;
+  }
+
+  closeMenu() {
+    this.menuOpen = false;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.closeMenu();
+  }
+
   goHome(event: Event) {
     event.preventDefault();
+    this.closeMenu();
     this.activeTab = 'Portada';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   setActiveTab(name: string, event: Event) {
     event.preventDefault();
+    this.closeMenu();
     this.activeTab = name;
     const item = this.navItems.find(i => i.name === name);
     if (item) {

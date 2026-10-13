@@ -1,121 +1,184 @@
 /* 7. PREGUNTAS FRECUENTES
-   Usa la misma paleta y el mismo título de sección que Contáctame para
-   integrarse con el diseño existente. */
+   Fondo vino profundo (--color-main-dark) para distinguirla de "Sobre mí"
+   (vino de marca) y cerrar el recorrido antes del contacto en crema.
+   Lista editorial: separadores finos en lugar de tarjetas. */
 .faq-section {
-  background: var(--color-main);
-  padding: 80px 20px;
-}
-
-.section-title2 {
-  font-size: 2.5rem;
-  font-weight: 900;
-  color: var(--color-main2);
-  margin: 0 0 40px;
-  text-transform: uppercase;
-  text-align: center;
-  letter-spacing: 3px;
   position: relative;
+  padding: 110px 24px;
+  background:
+    radial-gradient(ellipse 60% 70% at 0% 0%, rgba(var(--color-main-rgb), 0.45), transparent 70%),
+    var(--color-main-dark);
+  color: var(--color-text2);
 }
 
 .faq-container {
-  max-width: 1100px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+  gap: 80px;
+  align-items: start;
+  max-width: 1180px;
   margin: 0 auto;
 }
 
-.faq-lead {
-  max-width: 860px;
-  color: var(--color-title);
-  font-size: 1.1rem;
-  line-height: 1.7;
-  text-align: center;
-  margin: 0 auto 40px;
+/* ---- Columna de presentación ---- */
+.faq-intro {
+  position: sticky;
+  top: 140px;
 }
 
-.faq-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  /* Cada tarjeta crece de forma independiente al desplegarse, sin estirar a su vecina */
-  align-items: start;
+.faq-eyebrow {
+  margin: 0 0 18px;
+  font-family: var(--font-text);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(var(--color-text2-rgb), 0.6);
 }
 
-/* ---- Tarjeta (acordeón) ---- */
-.faq-item {
-  background: var(--color-main2);
-  border: 1px solid transparent;
-  border-radius: 14px;
-  box-shadow: 0 5px 15px rgba(var(--color-black-rgb), 0.08);
-  overflow: hidden;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.faq-item:hover,
-.faq-item.is-open {
-  border-color: var(--color-main);
-  box-shadow: 0 8px 20px rgba(var(--color-main-rgb), 0.18);
-}
-
-/* El <h3> se mantiene por semántica/SEO; el botón ocupa toda la cabecera */
-.faq-question {
+.section-title2 {
   margin: 0;
-  font-family: inherit;
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.4;
+  font-family: var(--font-title);
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-main2);
 }
 
-/* Altura estándar de cada tarjeta cerrada: la cabecera reserva espacio para
-   --faq-question-lines líneas de pregunta, de modo que todas las tarjetas
-   miden lo mismo aunque la pregunta ocupe una sola línea. */
-.faq-trigger {
-  --faq-question-lines: 2;
-  --faq-trigger-padding-y: 22px;
-  display: flex;
+.faq-lead {
+  max-width: 340px;
+  margin: 24px 0 0;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(var(--color-text2-rgb), 0.75);
+}
+
+.faq-more {
+  display: inline-flex;
   align-items: center;
   gap: 10px;
-  width: 100%;
-  min-height: calc(var(--faq-question-lines) * 1.4em + var(--faq-trigger-padding-y) * 2);
-  padding: var(--faq-trigger-padding-y) 24px;
-  background: transparent;
-  border: 0;
-  border-radius: inherit;
-  font: inherit;
-  color: var(--color-second);
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 0.25s ease;
+  margin-top: 32px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(var(--color-text2-rgb), 0.4);
+  font-family: var(--font-text);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--color-main2);
+  text-decoration: none;
+  transition: border-color 0.25s ease, gap 0.25s ease;
 }
 
-.faq-trigger:hover {
-  background-color: rgba(var(--color-main-rgb), 0.06);
+.faq-more:hover {
+  gap: 14px;
+  border-color: var(--color-main2);
+}
+
+.faq-more:focus-visible {
+  outline: 2px solid var(--color-main2);
+  outline-offset: 4px;
+}
+
+.faq-more i {
+  font-size: 0.8em;
+}
+
+/* ---- Lista ---- */
+.faq-list {
+  border-top: 1px solid rgba(var(--color-text2-rgb), 0.18);
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(var(--color-text2-rgb), 0.18);
+}
+
+/* El <h3> se mantiene por semántica/SEO; el botón ocupa toda la fila */
+.faq-question {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.faq-trigger {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  padding: 28px 0;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  color: var(--color-main2);
+  text-align: left;
+  cursor: pointer;
 }
 
 .faq-trigger:focus-visible {
-  outline: 2px solid var(--color-main);
-  outline-offset: -4px;
+  outline: 2px solid var(--color-main2);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 .faq-question-text {
   flex: 1 1 auto;
   min-width: 0;
-  /* Reparte las palabras entre líneas para evitar una última línea huérfana */
   text-wrap: balance;
+  transition: color 0.25s ease;
 }
 
-.faq-icon {
+.faq-trigger:hover .faq-question-text {
+  color: var(--color-white);
+}
+
+/* Botón circular con un "+" que se convierte en "−" al abrir */
+.faq-toggle {
+  position: relative;
   flex: 0 0 auto;
-  color: var(--color-second);
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(var(--color-text2-rgb), 0.35);
+  border-radius: 50%;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.faq-chevron {
-  flex: 0 0 auto;
-  font-size: 0.85em;
-  color: var(--color-main);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+.faq-toggle::before,
+.faq-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 1.5px;
+  margin: -0.75px 0 0 -6px;
+  border-radius: 1px;
+  background-color: var(--color-main2);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
 }
 
-.faq-item.is-open .faq-chevron {
-  transform: rotate(180deg);
+.faq-toggle::after {
+  transform: rotate(90deg);
+}
+
+.faq-trigger:hover .faq-toggle {
+  border-color: var(--color-main2);
+}
+
+.faq-item.is-open .faq-toggle {
+  background-color: var(--color-main2);
+  border-color: var(--color-main2);
+}
+
+.faq-item.is-open .faq-toggle::before,
+.faq-item.is-open .faq-toggle::after {
+  background-color: var(--color-main-dark);
+}
+
+.faq-item.is-open .faq-toggle::after {
+  transform: rotate(0deg);
 }
 
 /* ---- Panel de respuesta ----
@@ -145,65 +208,89 @@
 }
 
 .faq-answer {
+  max-width: 640px;
   margin: 0;
-  padding: 0 24px 22px 58px; /* alineada con el texto de la pregunta (icono + gap) */
-  color: var(--color-title);
-  font-size: 1rem;
-  line-height: 1.7;
+  padding: 0 60px 30px 0;
+  font-family: var(--font-text);
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: rgba(var(--color-text2-rgb), 0.78);
 }
 
 /* Los enlaces llegan por [innerHTML] y no reciben el atributo de encapsulación:
    se estilan con ::ng-deep acotado al host */
 :host ::ng-deep .faq-answer a {
-  color: var(--color-second);
-  font-weight: 600;
+  color: var(--color-main2);
+  font-weight: 500;
   text-decoration: underline;
+  text-decoration-color: rgba(var(--color-text2-rgb), 0.45);
   text-underline-offset: 3px;
 }
 
-.faq-meta {
-  margin: 32px 0 0;
-  text-align: center;
-  font-size: 0.9rem;
-  color: var(--color-main-dark);
+:host ::ng-deep .faq-answer a:hover {
+  text-decoration-color: var(--color-main2);
 }
 
-.faq-meta a {
-  color: inherit;
-  font-weight: 600;
-}
-
-/* Por debajo de 900px cada columna sería demasiado estrecha para mostrar la
-   pregunta más larga en 2 líneas, así que pasamos a una sola columna */
+/* ---- Responsive ---- */
 @media (max-width: 900px) {
-  .faq-list {
+  .faq-section {
+    padding: 80px 24px;
+  }
+
+  .faq-container {
     grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .faq-intro {
+    position: static;
+  }
+
+  .faq-lead {
+    max-width: 480px;
   }
 }
 
 @media (max-width: 480px) {
+  .faq-section {
+    padding: 64px 20px;
+  }
+
   .section-title2 {
-    font-size: 1.7rem;
+    font-size: 1.8rem;
+  }
+
+  .faq-more {
+    margin-top: 24px;
+  }
+
+  .faq-question {
+    font-size: 1rem;
   }
 
   .faq-trigger {
-    /* En móviles estrechos la pregunta más larga puede ocupar 3 líneas */
-    --faq-question-lines: 3;
-    --faq-trigger-padding-y: 18px;
-    padding-left: 18px;
-    padding-right: 18px;
+    gap: 16px;
+    padding: 22px 0;
+  }
+
+  .faq-toggle {
+    width: 32px;
+    height: 32px;
   }
 
   .faq-answer {
-    padding: 0 18px 18px 18px;
+    padding: 0 0 24px;
+    font-size: 0.94rem;
   }
 }
 
 /* Respeta la preferencia del usuario de menos movimiento */
 @media (prefers-reduced-motion: reduce) {
-  .faq-item,
-  .faq-trigger,
-  .faq-chevron,
+  .faq-more,
+  .faq-question-text,
+  .faq-toggle,
+  .faq-toggle::before,
+  .faq-toggle::after,
   .faq-panel,
   .faq-panel-inner {
     transition: none;

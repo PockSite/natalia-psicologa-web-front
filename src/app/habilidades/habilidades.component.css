@@ -4,9 +4,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  box-sizing: border-box;
   width: 100%;
-  height: 300px;
-  padding: 80px;
+  padding: 60px 40px 100px;
   /* Mismo tono que el papel de la ilustración (#dbd4d2): si en algún ancho
      quedara un borde sin cubrir, no se nota ningún cambio de color. */
   background-color: var(--color-paper-bg);
@@ -53,7 +53,6 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  margin: 0 auto 0 -70px;
 }
 
 /* === CONTENEDOR PRINCIPAL === */
@@ -62,113 +61,51 @@
   margin: 0 auto;
 }
 
-/* === GRID MODERNO HORIZONTAL === */
+/* === GRID DE TRES TARJETAS === */
 .skills-grid-modern {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 30px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
 }
 
-/* === TARJETAS MODERNAS === */
+/* === TARJETAS ===
+   Superficie crema lisa sobre el papel: el contraste lo da el tono y una
+   sombra amplia y suave, no la decoración. */
 .card-modern {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 340px;
-  border-radius: 24px;
-  overflow: hidden;
-  cursor: pointer;
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-  opacity: 0;
-  transform: translateY(60px) scale(0.85);
-  filter: blur(4px);
-  will-change: transform, opacity, filter;
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
-    filter 0.5s ease;
-}
-
-.card-2 {
-  background-image: url('../../assets/images/ilustracion-9-w1200.webp');
-}
-
-.card-3 {
-  background-image: url('../../assets/images/ilustracion-4-w1200.webp');
-}
-
-.card-4 {
-  background-image: url('../../assets/images/ilustracion-1-w1200.webp');
-}
-
-.card-modern:hover {
-  transform: translateY(-10px) scale(1.02);
-  filter: blur(0);
-}
-
-/* === CONTENIDO DE LA TARJETA === */
-.card-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
-  width: 100%;
-  height: 100%;
-  padding: 40px 30px;
-  gap: 15px;
-  color: var(--color-title);
+  padding: 50px 36px 52px;
+  background-color: var(--color-main2);
+  border: 1px solid rgba(var(--color-main-dark-rgb), 0.08);
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(var(--color-main-dark-rgb), 0.05),
+    0 18px 40px -18px rgba(var(--color-main-dark-rgb), 0.28);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
 }
 
-/* === AJUSTES ESPECÍFICOS POR TARJETA === */
-.card-2 .card-inner {
-  justify-content: flex-start;
-  padding: 250px 130px 40px 100px;
+.card-modern:nth-child(2) {
+  transition-delay: 0.08s;
 }
 
-.card-3 .card-inner {
-  padding-left: 50px;
-  padding-right: 110px;
+.card-modern:nth-child(3) {
+  transition-delay: 0.16s;
 }
 
-.card-4 .card-inner {
-  padding-left: 50px;
-  padding-right: 100px;
-}
-
-/* === ANIMACIÓN DE APARICIÓN === */
+/* Aparición única y discreta (la clase la pone el componente) */
 .card-modern.visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
-  animation: popIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  transform: translateY(0);
 }
 
-.card-3.visible {
-  animation-delay: 0.2s;
-}
-
-.card-4.visible {
-  animation-delay: 0.4s;
-}
-
-@keyframes popIn {
-  0% {
-    opacity: 0;
-    transform: translateY(60px) scale(0.75);
-    filter: blur(6px);
-  }
-  60% {
-    opacity: 1;
-    transform: translateY(-10px) scale(1.05);
-    filter: blur(0);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
+.card-modern.visible:hover {
+  transform: translateY(-4px);
+  transition-delay: 0s;
+  box-shadow: 0 1px 2px rgba(var(--color-main-dark-rgb), 0.05),
+    0 24px 48px -18px rgba(var(--color-main-dark-rgb), 0.34);
 }
 
 /* === ICONO === */
@@ -176,49 +113,40 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 50px;
+  flex: 0 0 auto;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: rgba(var(--color-main-rgb), 0.1);
+  color: var(--color-main);
+  font-size: 28px;
   line-height: 1;
-  color: var(--color-main);
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.skill-icon i {
-  font-weight: 600;
-}
-
-.card-modern:hover .skill-icon {
-  transform: scale(1.15) rotateZ(5deg);
-}
-
-/* === TEXTO INTERIOR === */
+/* === TEXTO === */
 .heading {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
+  margin: 28px 0 0;
   font-family: var(--font-title);
-  color: var(--color-main);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--color-main-dark);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
 }
 
 .description {
-  margin: 0;
-  max-width: 90%;
-  font-size: 0.95rem;
+  max-width: 320px;
+  margin: 16px 0 0;
   font-family: var(--font-text);
-  color: #333333;
-  line-height: 1.4;
-  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.3);
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--color-main-soft);
 }
 
 /* === RESPONSIVE === */
 @media (max-width: 1024px) {
   .grid-wrapper {
-    height: auto;
-    padding: 70px 28px;
+    padding: 90px 28px 80px;
   }
 
   /* Con las tarjetas apiladas la sección es mucho más alta que la
@@ -240,147 +168,95 @@
     background-position: center top, center -934px;
   }
 
-  .skills-content {
-    margin-left: 0;
+  .skills-grid-modern {
+    gap: 20px;
   }
 
+  .card-modern {
+    padding: 40px 22px 42px;
+  }
+
+  /* Tres columnas angostas: "ACOMPAÑAMIENTO" debe caber en una línea */
+  .heading {
+    font-size: 1.2rem;
+    letter-spacing: 1.5px;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+}
+
+/* Una columna: tarjetas apiladas, más compactas */
+@media (max-width: 860px) {
   .skills-section {
-    width: 100%;
-    max-width: 560px;
+    max-width: 520px;
   }
 
   .skills-grid-modern {
     grid-template-columns: 1fr;
-    gap: 26px;
-    justify-items: center;
+    gap: 16px;
   }
 
   .card-modern {
-    width: min(100%, 560px);
-    min-height: clamp(360px, 66vw, 460px);
-    background-size: 100% 100%;
+    padding: 36px 26px 38px;
   }
 
-  .card-inner {
-    width: 78%;
-    margin: 0 30px 0 auto;
-    padding: 20px 18px;
-    gap: 12px;
+  .skill-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
   }
 
-  .card-2 .card-inner {
-    justify-content: flex-start;
-    padding: 48% 12% 10%;
+  .heading {
+    margin-top: 22px;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
   }
 
-  .card-3 .card-inner,
-  .card-4 .card-inner {
-    justify-content: flex-start;
-    padding: 50% 12% 12%;
-    transform: translate(-30px, 20px);
-  }
-
-  .card-3 .description,
-  .card-4 .description {
-    max-width: 76%;
+  .description {
+    margin-top: 12px;
+    font-size: 1.02rem;
   }
 }
 
 @media (max-width: 768px) {
   .grid-wrapper {
-    padding: 48px 16px;
+    padding: 56px 16px 64px;
   }
 
   .wave-decoration {
     width: 125vw;
     margin-left: -12.5vw;
   }
-
-  .skills-section {
-    max-width: 460px;
-    margin-top: 50px;
-  }
-
-  .skills-grid-modern {
-    gap: 24px;
-  }
-
-  .card-modern {
-    width: min(100%, 460px);
-    min-height: clamp(300px, 96vw, 420px);
-  }
-
-  .card-inner {
-    width: 82%;
-    gap: 10px;
-  }
-
-  .card-2 .card-inner {
-    padding: 50% 11% 8%;
-  }
-
-  .card-3 .card-inner {
-    padding: 50% 11% 10% 20%;
-  }
-
-  .card-4 .card-inner {
-    padding: 50% 11% 10%;
-  }
-
-  .heading {
-    font-size: 1.1rem;
-  }
-
-  .description {
-    font-size: 0.85rem;
-    max-width: 100%;
-  }
-
-  .card-3 .description,
-  .card-4 .description {
-    max-width: 74%;
-  }
 }
 
-@media (max-width: 320px) {
-  .grid-wrapper {
-    padding: 40px 15px;
-  }
-
+@media (max-width: 380px) {
   .card-modern {
-    min-height: 260px;
-  }
-
-  .card-inner {
-    width: 86%;
-  }
-
-  .card-2 .card-inner {
-    padding: 52% 9% 8%;
-  }
-
-  .card-3 .card-inner {
-    padding: 50% 9% 10% 20%;
-  }
-
-  .card-4 .card-inner {
-    padding: 36% 9% 10% 18%;
+    padding: 30px 18px 32px;
   }
 
   .skill-icon {
-    font-size: 35px;
+    width: 54px;
+    height: 54px;
+    font-size: 21px;
   }
 
   .heading {
-    font-size: 0.95rem;
+    font-size: 1.12rem;
+    letter-spacing: 1.5px;
   }
 
   .description {
-    font-size: 0.75rem;
+    font-size: 0.95rem;
   }
+}
 
-  .card-3 .description,
-  .card-4 .description {
-    max-width: 70%;
+@media (prefers-reduced-motion: reduce) {
+  .card-modern,
+  .card-modern.visible:hover {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

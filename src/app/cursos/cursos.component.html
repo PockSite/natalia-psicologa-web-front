@@ -17,17 +17,20 @@
     <div class="carousel-track" #track (transitionend)="onTransitionEnd()"
       [style.transform]="'translateX(' + currentTranslate + 'px)'">
 
+      <!-- .card conserva su ancho y márgenes: el carrusel los usa para calcular el desplazamiento -->
       <div class="card" *ngFor="let course of slides">
-        <div class="top-section testimonial-top">
-          <div class="border"></div>
+        <div class="testimonial-head">
+          <i class="fas fa-quote-left testimonial-quote" aria-hidden="true"></i>
+          <span class="testimonial-tag">{{ course.focus }}</span>
+        </div>
+
+        <p class="testimonial-text">{{ course.text }}</p>
+
+        <div class="testimonial-author">
           <div class="testimonial-icon" aria-hidden="true">
             <i class="fas fa-user"></i>
           </div>
-        </div>
-        <div class="bottom-section testimonial-bottom">
           <span class="title">{{ course.name }}</span>
-          <p class="testimonial-text">"{{ course.text }}"</p>
-          <span class="testimonial-tag">{{ course.focus }}</span>
         </div>
       </div>
     </div>

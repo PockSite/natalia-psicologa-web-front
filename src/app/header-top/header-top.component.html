@@ -45,3 +45,38 @@
     </div>
   </div>
 </div>
+
+<!-- Header para celular: barra completa con logo y menú desplegable.
+     Solo se muestra por debajo de 768px (ver header-top.component.css). -->
+<header class="mobile-header" [class.hidden-nav]="isHidden && !menuOpen" [class.menu-open]="menuOpen">
+  <div class="mobile-bar">
+    <a class="mobile-brand" href="#" (click)="goHome($event)">
+      <img class="mobile-logo" src="assets/images/logo-128.webp" width="128" height="128"
+        alt="Logotipo de Bienestar con Natalia Güechá: corazón con flores">
+    </a>
+
+    <button type="button" class="mobile-toggle" (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen" aria-controls="mobile-menu"
+      [attr.aria-label]="menuOpen ? 'Cerrar menú' : 'Abrir menú'">
+      <span class="mobile-toggle-line"></span>
+      <span class="mobile-toggle-line"></span>
+      <span class="mobile-toggle-line"></span>
+    </button>
+  </div>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Secciones" [attr.aria-hidden]="!menuOpen">
+    <ul class="mobile-menu-list">
+      <li *ngFor="let item of navItems">
+        <a [href]="item.url" (click)="setActiveTab(item.name, $event)" class="mobile-menu-item"
+          [class.active]="activeTab === item.name" [attr.aria-current]="activeTab === item.name ? 'true' : null"
+          [attr.tabindex]="menuOpen ? null : -1">
+          <i [class]="item.icon" aria-hidden="true"></i>
+          <span>{{ item.name }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Velo para cerrar el menú tocando fuera -->
+<div class="mobile-backdrop" *ngIf="menuOpen" (click)="closeMenu()" aria-hidden="true"></div>

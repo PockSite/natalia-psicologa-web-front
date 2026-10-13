@@ -165,6 +165,7 @@
   z-index: 5;
   margin: 0 0.5rem;
   outline: none;
+  white-space: nowrap;
 }
 
 /* Hover / foco: el texto sube a crema pleno y aparece un leve velo de luz. */
@@ -358,5 +359,201 @@
 
   .heart-logo {
     width: 95px;
+  }
+}
+/* Tablet horizontal: la barra completa no cabía entre 769 y ~950px */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .nav-item {
+    padding: 0.5rem 0.9rem;
+    margin: 0 0.15rem;
+  }
+}
+
+/* ============================================================
+   Header para celular (≤ 768px)
+   Barra fija a todo el ancho: logo + nombre a la izquierda y
+   botón de hamburguesa que despliega las secciones.
+   ============================================================ */
+.mobile-header,
+.mobile-backdrop {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* En celular el menú flotante de escritorio se reemplaza por la barra */
+  .tubelight-navbar {
+    display: none;
+  }
+
+  .mobile-header {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background-color: rgba(var(--color-main-dark-rgb), 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(var(--color-text2-rgb), 0.12);
+    box-shadow: 0 6px 18px rgba(var(--color-black-rgb), 0.18);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Igual que el menú de escritorio: se oculta al bajar y vuelve al subir */
+  .mobile-header.hidden-nav {
+    transform: translateY(-100%);
+  }
+
+  .mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 64px;
+    padding: 0 12px 0 16px;
+  }
+
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+  }
+
+  .mobile-brand:focus-visible {
+    outline: 2px solid var(--color-main2);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+
+  .mobile-logo {
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+  }
+
+  /* Botón de hamburguesa: tres líneas que se convierten en una X */
+  .mobile-toggle {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-toggle:focus-visible {
+    outline: 2px solid var(--color-main2);
+    outline-offset: 2px;
+  }
+
+  .mobile-toggle-line {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--color-main2);
+    transition: transform 0.3s ease, opacity 0.2s ease;
+  }
+
+  .menu-open .mobile-toggle-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-open .mobile-toggle-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-open .mobile-toggle-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Panel desplegable */
+  .mobile-menu {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .menu-open .mobile-menu {
+    grid-template-rows: 1fr;
+  }
+
+  .mobile-menu-list {
+    min-height: 0;
+    overflow: hidden;
+    margin: 0;
+    padding: 0 16px;
+    list-style: none;
+  }
+
+  .menu-open .mobile-menu-list {
+    padding-bottom: 14px;
+  }
+
+  .mobile-menu-list li + li {
+    border-top: 1px solid rgba(var(--color-text2-rgb), 0.1);
+  }
+
+  .mobile-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 12px;
+    border-radius: 10px;
+    font-family: var(--font-text);
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: rgba(var(--color-text2-rgb), 0.85);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .mobile-menu-item i {
+    width: 18px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(var(--color-text2-rgb), 0.55);
+  }
+
+  .mobile-menu-item:active,
+  .mobile-menu-item:focus-visible {
+    background-color: rgba(var(--color-text2-rgb), 0.08);
+    outline: none;
+  }
+
+  /* Sección actual: misma píldora vino que el menú de escritorio */
+  .mobile-menu-item.active {
+    color: var(--color-main2);
+    background-color: rgba(var(--color-main-rgb), 0.55);
+  }
+
+  .mobile-menu-item.active i {
+    color: var(--color-main2);
+  }
+
+  .mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background-color: rgba(var(--color-black-rgb), 0.35);
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .mobile-header,
+  .mobile-toggle-line,
+  .mobile-menu,
+  .mobile-menu-item {
+    transition: none;
   }
 }
