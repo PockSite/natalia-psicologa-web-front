@@ -53,8 +53,10 @@
   <!-- Imagen de fondo del hero (LCP): está en un CSS de componente y el navegador
        la descubriría tarde; con el preload empieza a bajar junto con el HTML. -->
   <link rel="preload" as="image" type="image/webp" href="/assets/images/fotografia5-w1600.webp" fetchpriority="high">
+  <!-- Tipografías de marca (las mismas variables --font-* de styles.css):
+       Abril Fatface para títulos y Poppins para subtítulos y texto. -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Poppins:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
   <!-- Font Awesome no bloquea el primer render: se carga como "print" y se activa al terminar de bajar -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -337,7 +339,7 @@
       min-height: 100vh;
       background: #8b4e5d;
       color: #f7efe9;
-      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
       font-weight: 300;
       line-height: 1.75;
       padding: 3.5rem 1.25rem 4rem;
@@ -349,8 +351,8 @@
     #app-shell-fallback img.fb-logo { width: 72px; height: 72px; object-fit: contain; }
 
     #app-shell-fallback h1 {
-      font-family: 'Outfit', Georgia, serif;
-      font-weight: 800;
+      font-family: 'Abril Fatface', Georgia, serif;
+      font-weight: 400;
       font-size: clamp(1.9rem, 6vw, 3rem);
       line-height: 1.12;
       margin: 1.5rem 0 .75rem;
@@ -373,8 +375,8 @@
     }
 
     #app-shell-fallback h2 {
-      font-family: 'Outfit', Georgia, serif;
-      font-weight: 700;
+      font-family: 'Abril Fatface', Georgia, serif;
+      font-weight: 400;
       font-size: 1.2rem;
       margin: 2.5rem 0 .5rem;
     }

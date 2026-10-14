@@ -18,6 +18,8 @@
   margin-bottom: 40px;
   font-size: 2.5rem;
   font-weight: bold;
+  /* Mismo espaciado que los demás títulos de sección (SERVICIOS, CONTÁCTANOS) */
+  letter-spacing: 3px;
 }
 
 .carousel {
@@ -278,6 +280,14 @@ button {
     font-size: 0.93rem;
   }
 
+  /* Mismo tamaño que los demás títulos de sección en celular: a 2.5rem
+     "TESTIMONIOS" no cabía y la sección (overflow: hidden) lo recortaba. */
+  .section-title2 {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+  }
+
   .carousel-btn {
     display: none; /* Ocultamos botones en móviles */
   }
@@ -298,6 +308,11 @@ button {
   .card {
     flex: 0 0 calc(100% - 10px); /* 1 tarjeta completa */
     margin: 0 5px;
+  }
+
+  .section-title2 {
+    font-size: 1.6rem;
+    letter-spacing: 1.5px;
   }
 
   .carousel-btn {

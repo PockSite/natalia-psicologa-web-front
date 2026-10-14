@@ -92,9 +92,11 @@
         </span>
       </div>
 
-      <!-- Mosaico de tarjetas: el marco negro y las líneas entre tarjetas
-           pertenecen a este contenedor, no a cada tarjeta. -->
-      <div class="cards-grid">
+      <!-- Mosaico de tarjetas: el marco claro y las líneas entre tarjetas
+           pertenecen a este contenedor, no a cada tarjeta. En celular es una
+           sola columna de 3 tarjetas por página; también se puede deslizar. -->
+      <div class="cards-grid" [ngClass]="'dir-' + pageDirection"
+        (touchstart)="onGridTouchStart($event)" (touchend)="onGridTouchEnd($event)">
         <div class="project-card" *ngFor="let project of pagedProjects; let i = index"
           role="button" tabindex="0"
           (click)="goToProjectSection(project)"
@@ -102,7 +104,7 @@
           (keydown.space)="goToProjectSection(project); $event.preventDefault()"
           [class.active]="selectedProject === project"
           [attr.aria-pressed]="selectedProject === project"
-          [style.animation-delay]="i * 0.1 + 's'">
+          [style.animation-delay]="i * 0.07 + 's'">
 
           <div class="project-image">
             <img [src]="project.image" [alt]="project.name" loading="lazy">
@@ -112,7 +114,7 @@
             </div>
 
             <div class="overlay">
-              <h3>{{ project.name | slice:0:30 }}{{ project.name.length > 30 ? '...' : '' }}</h3>
+              <h3 [title]="project.name">{{ project.name }}</h3>
               <p>{{ project.short }}</p>
             </div>
           </div>

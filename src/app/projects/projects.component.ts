@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ElementRef, OnInit } from '@angular/core';
+import { Component, AfterViewInit, ElementRef, HostListener, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { trigger, transition, style, animate, query } from '@angular/animations';
 import { ProductService } from '../services/product.service';
@@ -44,11 +44,18 @@ export class ProjectsComponent implements OnInit, AfterViewInit {
   selectedProject: Product | null = null;
   isLoading = true;
 
-  // Paginación de la lista de servicios: 6 tarjetas por página (2 columnas x 3 filas)
-  readonly pageSize = 6;
+  // Paginación de la lista de servicios: 6 tarjetas por página en escritorio
+  // (2 columnas x 3 filas) y 3 en celular (una columna, ver projects.component.css).
+  private static readonly COMPACT_QUERY = '(max-width: 768px)';
+  pageSize = 6;
   currentPage = 1;
 
+  /** Sentido del último cambio de página: decide hacia dónde entran las tarjetas */
+  pageDirection: 'next' | 'prev' | 'none' = 'none';
+
   private cardObserver?: IntersectionObserver;
+  private touchStartX = 0;
+  private touchStartY = 0;
 
   constructor(
     private el: ElementRef,
@@ -57,6 +64,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit {
   ) { }
 
   ngOnInit(): void {
+    this.updatePageSize();
     this.productService.getProducts().subscribe({
       next: products => {
         // Mostrar primero las citas (consultas), conservando el orden dentro de cada grupo
@@ -104,6 +112,24 @@ export class ProjectsComponent implements OnInit, AfterViewInit {
 
   /* ── PAGINACIÓN ─────────────────────────────────────────── */
 
+  @HostListener('window:resize')
+  onWindowResize(): void {
+    this.updatePageSize();
+  }
+
+  // Ajusta las tarjetas por página al ancho de pantalla conservando la
+  // primera tarjeta visible (al girar el celular no se "salta" de página).
+  private updatePageSize(): void {
+    const size = window.matchMedia(ProjectsComponent.COMPACT_QUERY).matches ? 3 : 6;
+    if (size === this.pageSize) { return; }
+
+    const firstIndex = (this.currentPage - 1) * this.pageSize;
+    this.pageSize = size;
+    this.currentPage = Math.floor(firstIndex / size) + 1;
+    this.pageDirection = 'none';
+    setTimeout(() => this.observeCards());
+  }
+
   get totalPages(): number {
     return Math.max(1, Math.ceil(this.projects.length / this.pageSize));
   }
@@ -147,8 +173,34 @@ export class ProjectsComponent implements OnInit, AfterViewInit {
     const target = Number(page);
     if (!Number.isFinite(target) || target === this.currentPage) { return; }
 
-    this.currentPage = Math.min(Math.max(target, 1), this.totalPages);
+    const next = Math.min(Math.max(target, 1), this.totalPages);
+    if (next === this.currentPage) { return; }
+
+    this.pageDirection = next > this.currentPage ? 'next' : 'prev';
+    this.currentPage = next;
     setTimeout(() => this.observeCards());
+  }
+
+  // Deslizar el dedo sobre el mosaico cambia de página (izquierda = siguiente).
+  // Solo cuenta un gesto claramente horizontal, así el scroll vertical no lo dispara.
+  onGridTouchStart(event: TouchEvent): void {
+    const touch = event.changedTouches[0];
+    this.touchStartX = touch.clientX;
+    this.touchStartY = touch.clientY;
+  }
+
+  onGridTouchEnd(event: TouchEvent): void {
+    if (this.totalPages < 2) { return; }
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - this.touchStartX;
+    const dy = touch.clientY - this.touchStartY;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) { return; }
+
+    if (dx < 0) {
+      this.nextPage();
+    } else {
+      this.prevPage();
+    }
   }
 
   prevPage(): void {

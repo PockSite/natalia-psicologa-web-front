@@ -220,9 +220,18 @@
   }
 }
 
+/* Tarjetas apiladas: el borde rasgado del papel (textura incluida) baja
+   unos 80-90px dentro de la sección; el padding superior deja la primera
+   tarjeta por debajo de él en vez de montarse encima. */
+@media (max-width: 860px) {
+  .grid-wrapper {
+    padding-top: 124px;
+  }
+}
+
 @media (max-width: 768px) {
   .grid-wrapper {
-    padding: 56px 16px 64px;
+    padding: 124px 16px 64px;
   }
 
   .wave-decoration {

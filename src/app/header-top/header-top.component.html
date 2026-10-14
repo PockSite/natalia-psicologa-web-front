@@ -46,12 +46,14 @@
   </div>
 </div>
 
-<!-- Header para celular: barra completa con logo y menú desplegable.
+<!-- Header para celular: barra completa con el logo centrado sobre el mismo
+     rombo del menú de escritorio y menú desplegable a la derecha.
      Solo se muestra por debajo de 768px (ver header-top.component.css). -->
 <header class="mobile-header" [class.hidden-nav]="isHidden && !menuOpen" [class.menu-open]="menuOpen">
   <div class="mobile-bar">
     <a class="mobile-brand" href="#" (click)="goHome($event)">
-      <img class="mobile-logo" src="assets/images/logo-128.webp" width="128" height="128"
+      <span class="mobile-diamond" aria-hidden="true"></span>
+      <img class="mobile-logo" src="assets/images/logo-384.webp" width="384" height="384"
         alt="Logotipo de Bienestar con Natalia Güechá: corazón con flores">
     </a>
 

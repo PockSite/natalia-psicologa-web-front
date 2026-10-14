@@ -246,6 +246,14 @@
     gap: 24px;
   }
 
+  /* El texto acompaña a la tarjeta centrada: columna de lectura centrada
+     (alineada a la izquierda) en vez de ocupar todo el ancho. */
+  .about-left {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
   /* Aqui el carrusel es horizontal: la altura fija de escritorio (500px)
      dejaba un hueco vacio debajo de las tarjetas. */
   .about-right {
@@ -267,8 +275,8 @@
   .about-container {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 40px 20px;
+    gap: 32px;
+    padding: 40px 20px 48px;
     height: auto;
   }
 
@@ -304,6 +312,13 @@
   .bubble {
     font-size: 0.9rem;
     padding: 8px 14px;
+  }
+}
+
+/* Celulares angostos: "CEO DEL CONSULTORIO" en Abril Fatface toca el borde */
+@media (max-width: 400px) {
+  .section-title {
+    font-size: 1.6rem;
   }
 }
 

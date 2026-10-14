@@ -369,6 +369,20 @@
   }
 }
 
+/* Tablet angosta: "Quiénes somos" y "Contáctanos" son más largos que los
+   índices anteriores; se compacta un poco para que la barra no toque los bordes. */
+@media (min-width: 769px) and (max-width: 900px) {
+  .navbar-container {
+    gap: 0.5rem;
+  }
+
+  .nav-item {
+    padding: 0.45rem 0.65rem;
+    margin: 0 0.05rem;
+    font-size: 0.8rem;
+  }
+}
+
 /* ============================================================
    Header para celular (≤ 768px)
    Barra fija a todo el ancho: logo + nombre a la izquierda y
@@ -400,36 +414,94 @@
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Igual que el menú de escritorio: se oculta al bajar y vuelve al subir */
+  /* Igual que el menú de escritorio: se oculta al bajar y vuelve al subir.
+     Se sube un poco más de su alto para que la punta del rombo, que
+     sobresale por debajo de la barra, tampoco quede a la vista. */
   .mobile-header.hidden-nav {
-    transform: translateY(-100%);
+    transform: translateY(calc(-100% - 24px));
   }
 
+  /* Rejilla de tres columnas: la central (logo) queda siempre centrada en
+     la pantalla y la hamburguesa a la derecha; la izquierda equilibra. */
   .mobile-bar {
-    display: flex;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    height: 64px;
-    padding: 0 12px 0 16px;
+    height: 84px;
+    padding: 0 12px;
   }
 
+  .mobile-toggle {
+    grid-column: 3;
+  }
+
+  /* Logo sobre el mismo rombo de vidrio vino del menú de escritorio: el
+     rombo cuelga un poco por debajo de la barra y el corazón con flores
+     asoma por encima de él, igual que en la versión de escritorio. */
   .mobile-brand {
+    grid-column: 2;
+    justify-self: center;
+    position: relative;
     display: flex;
     align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    margin-top: 28px;
+    z-index: 2;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-diamond {
+    position: absolute;
+    inset: 4px;
+    background-color: rgba(var(--color-main-rgb), 0.6);
+    border: 1px solid rgba(var(--color-text2-rgb), 0.35);
+    border-radius: 10px;
+    transform: rotate(45deg);
+    box-shadow: 0 8px 16px -2px rgba(var(--color-black-rgb), 0.3);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    animation: mobileDiamondAppear 0.8s ease-out both;
+  }
+
+  @keyframes mobileDiamondAppear {
+    from {
+      opacity: 0;
+      transform: rotate(45deg) scale(0.3);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(45deg) scale(1);
+    }
+  }
+
+  .mobile-brand:active .mobile-diamond {
+    background-color: rgba(var(--color-main-rgb), 0.85);
+    border-color: rgba(var(--color-text2-rgb), 0.5);
   }
 
   .mobile-brand:focus-visible {
+    outline: none;
+  }
+
+  .mobile-brand:focus-visible .mobile-diamond {
     outline: 2px solid var(--color-main2);
-    outline-offset: 4px;
-    border-radius: 6px;
+    outline-offset: 3px;
   }
 
   .mobile-logo {
+    position: relative;
     flex: 0 0 auto;
-    width: 46px;
-    height: 46px;
+    width: 92px;
+    height: 92px;
     object-fit: contain;
+    transform: translateY(-12px);
+    filter: drop-shadow(0 4px 8px rgba(var(--color-black-rgb), 0.25));
+  }
+
+  /* Con el menú abierto, la primera opción no queda debajo del rombo */
+  .menu-open .mobile-menu-list {
+    padding-top: 26px;
   }
 
   /* Botón de hamburguesa: tres líneas que se convierten en una X */
@@ -555,5 +627,9 @@
   .mobile-menu,
   .mobile-menu-item {
     transition: none;
+  }
+
+  .mobile-diamond {
+    animation: none;
   }
 }

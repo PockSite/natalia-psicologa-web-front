@@ -303,36 +303,51 @@
 }
 
 .floating-btn-wrapper {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
 }
 
-/* Etiqueta en píldora blanca: se lee igual sobre la foto, el vino o el crema */
+/* Etiqueta en píldora blanca: se lee igual sobre la foto, el vino o el crema.
+   Oculta en reposo; al pasar el cursor (o al enfocar el botón con teclado)
+   se despliega hacia la izquierda, como si saliera del propio botón. */
 .float-label {
-  padding: 4px 12px;
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 12px);
+  padding: 8px 16px;
   border-radius: 999px;
   background-color: var(--color-white);
   color: var(--color-whatsapp-float);
   font-family: var(--font-text);
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   font-weight: 600;
   line-height: 1.3;
   text-align: center;
   white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(var(--color-black-rgb), 0.12);
-  animation: labelSlideIn 0.6s ease-out forwards;
+  box-shadow: 0 6px 18px rgba(var(--color-black-rgb), 0.14);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(10px, -50%);
+  clip-path: inset(0 0 0 100% round 999px);
+  transition: opacity 0.3s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes labelSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
+.whatsapp-float:focus-visible + .float-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+  clip-path: inset(0 0 0 0 round 999px);
+}
+
+/* Solo en dispositivos con cursor: en pantallas táctiles no hay hover */
+@media (hover: hover) {
+  .floating-btn-wrapper:hover .float-label {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate(0, -50%);
+    clip-path: inset(0 0 0 0 round 999px);
   }
 }
 
@@ -401,8 +416,8 @@
   }
 
   .float-label {
-    font-size: 0.72rem;
-    padding: 3px 10px;
+    font-size: 0.78rem;
+    padding: 7px 14px;
   }
 
   .whatsapp-float {
@@ -419,6 +434,13 @@
 @media (prefers-reduced-motion: reduce) {
   .whatsapp-float {
     transition: none;
+  }
+
+  /* Sin desplazamiento ni barrido: la etiqueta solo aparece con un fundido */
+  .float-label {
+    transform: translate(0, -50%);
+    clip-path: none;
+    transition: opacity 0.2s ease;
   }
 
   .whatsapp-float:hover {

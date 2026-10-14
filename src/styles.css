@@ -36,15 +36,15 @@
   --sidebar-tablet: 200px;
   --sidebar-mobile: 140px;
 
-  /* Typography */
+  /* Typography (se cargan desde Google Fonts en src/index.html) */
   /* Títulos con mucha personalidad y estilo "Fat Face" */
-  --font-title: 'Abril Fatface', serif;
+  --font-title: 'Abril Fatface', Georgia, serif;
 
   /* Subtítulos modernos y claros para jerarquía media */
-  --font-subtitle: 'Poppins', sans-serif;
+  --font-subtitle: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Texto de cuerpo altamente legible para lectura fluida */
-  --font-text: 'Poppins', sans-serif;
+  --font-text: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 
@@ -58,6 +58,9 @@ body {
   background-color: var(--color-main);
   font-family: var(--font-text);
   /* Global text font */
+  /* Abril Fatface solo tiene peso 400 (ya es muy gruesa): se evita que el
+     navegador le invente una "negrita falsa" en títulos con font-weight 700-900. */
+  font-synthesis: style;
 }
 
 h1,

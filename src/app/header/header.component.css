@@ -26,7 +26,9 @@
   width: 100%;
   height: auto;
   margin-top: 0;
-  padding: 30px 20px 20px 30px;
+  /* border-box: el padding no se suma al 100% y la hoja no desborda su columna */
+  box-sizing: border-box;
+  padding: 34px 26px 32px;
   border-radius: 20px;
   background-color: transparent;
   border: none;
@@ -93,30 +95,37 @@
 :host-context(.about-sidebar.visible) .action-buttons .btn:nth-child(3) { transition-delay: 0.74s; }
 :host-context(.about-sidebar.visible) .action-buttons .btn:nth-child(4) { transition-delay: 0.82s; }
 
-/* Ilustración de fondo separada (encuadre original de escritorio) */
+/* Ilustración de fondo (hoja cuadriculada con cinta).
+   Encuadre calculado a partir del PNG: la hoja ocupa 0.217→0.762 en
+   horizontal y 0.062→0.965 en vertical del lienzo. Con estos valores sus
+   bordes coinciden con los de la tarjeta sea cual sea su tamaño (antes, en
+   escritorio, la hoja terminaba antes que el contenido y el último botón y
+   el correo quedaban fuera del papel). El recuadro sobresale un 4% por
+   arriba para que se siga viendo la cinta adhesiva. */
 :host(.aboutme-sidebar) .sidebar::before {
   content: '';
   position: absolute;
-  top: 0;
+  top: -4.1%;
   left: 0;
   width: 100%;
-  height: 100%;
+  height: 104.1%;
   background-image: url('../../assets/images/ilustracion-2-w1600.webp');
-  background-size: 160%;
-  background-position: calc(100% + 100px) 10%;
+  background-size: 183.5% 106.4%;
+  background-position: 47.7% 41.7%;
   background-repeat: no-repeat;
   background-attachment: local;
   z-index: 0;
   pointer-events: none;
 }
 
+/* Datos de contacto y botones comparten la misma columna centrada */
 :host(.aboutme-sidebar) .action-buttons {
   width: 100%;
   max-width: 280px;
   z-index: 10;
   position: relative;
   gap: 8px;
-  align-self: flex-start;
+  align-self: center;
 }
 
 .sidebar::-webkit-scrollbar {
@@ -136,7 +145,6 @@
   margin-left: 0;
   align-self: center;
   width: 100%;
-  margin-right: 70px;
 }
 
 .profile-pic {
@@ -200,12 +208,26 @@
 }
 
 :host(.aboutme-sidebar) .contact-info {
-  margin-bottom: 20px;
+  margin-bottom: 6px;
   z-index: 10;
   position: relative;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   text-align: left;
   width: 100%;
+  max-width: 280px;
+  align-self: center;
+}
+
+/* El correo es largo: corta solo después de la "@" (ver <wbr> en el HTML) */
+:host(.aboutme-sidebar) .contact-info p {
+  align-items: flex-start;
+  overflow-wrap: break-word;
+}
+
+:host(.aboutme-sidebar) .contact-info i {
+  flex: 0 0 18px;
+  margin-top: 4px;
+  text-align: center;
 }
 
 .contact-info p {
@@ -415,34 +437,14 @@
     width: 80%;
   }
 
+  /* La hoja se centra con un ancho parecido al de la columna de escritorio */
   :host(.aboutme-sidebar) .sidebar {
     max-width: 420px;
     margin-inline: auto;
-    /* sin border-box el padding se suma al 100% y la tarjeta
-       desborda su columna en pantallas angostas */
-    box-sizing: border-box;
-    padding: 30px 26px 24px 26px;
   }
 
-  /* Encuadre de la hoja calculado a partir del PNG: la hoja ocupa
-     0.217→0.762 en horizontal y 0.062→0.965 en vertical del lienzo.
-     Con estos valores sus bordes coinciden con los de la tarjeta sea
-     cual sea el ancho, y el recuadro sobresale un 4% por arriba para
-     que se siga viendo la cinta adhesiva. */
-  :host(.aboutme-sidebar) .sidebar::before {
-    top: -4.1%;
-    height: 104.1%;
-    background-size: 183.5% 106.4%;
-    background-position: 47.7% 41.7%;
-  }
-
-  /* la cinta queda centrada arriba, así que foto y botones se centran */
-  :host(.aboutme-sidebar) .profile-section {
-    margin-right: 0;
-  }
-
+  :host(.aboutme-sidebar) .contact-info,
   :host(.aboutme-sidebar) .action-buttons {
-    align-self: center;
     max-width: 300px;
   }
 }
@@ -452,7 +454,7 @@
   /* el tope de 420px del bloque anterior se mantiene: en pantallas más
      angostas la tarjeta ya se ajusta sola al ancho disponible */
   :host(.aboutme-sidebar) .sidebar {
-    padding: 26px 20px 22px 20px;
+    padding: 28px 20px 30px;
     gap: 16px;
   }
 
@@ -476,18 +478,7 @@
 
   :host(.aboutme-sidebar) .contact-info {
     font-size: 0.85rem;
-    margin-bottom: 14px;
-  }
-
-  /* el correo es largo: que se ajuste en vez de desbordar la tarjeta */
-  :host(.aboutme-sidebar) .contact-info p {
-    align-items: flex-start;
-    word-break: break-word;
-  }
-
-  :host(.aboutme-sidebar) .contact-info i {
-    margin-top: 3px;
-    flex: 0 0 auto;
+    margin-bottom: 4px;
   }
 
   :host(.aboutme-sidebar) .btn {

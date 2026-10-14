@@ -9,16 +9,17 @@ export class HeaderTopComponent implements OnInit, OnDestroy {
 
   // Mismo orden en que aparecen las secciones en la portada (myprofile):
   // el resaltado por scroll recorre esta lista asumiendo ese orden.
+  // En escritorio los tres primeros van a la izquierda del rombo y el resto a la derecha.
   navItems = [
-    { name: 'Portada', url: '#', icon: 'fas fa-home' },
-    { name: 'Identidad', url: '#servicios', icon: 'fas fa-user' },
-    { name: 'Servicios', url: '#proyectos', icon: 'fas fa-blog' },
-    { name: 'Sobre mí', url: '#sobre-mi', icon: 'fas fa-graduation-cap' },
-    { name: 'Testimonios', url: '#cursos', icon: 'fas fa-briefcase' },
-    { name: 'Contacto', url: '#contacto', icon: 'fas fa-envelope' }
+    { name: 'Inicio', url: '#', icon: 'fas fa-home' },
+    { name: 'Servicios', url: '#proyectos', icon: 'fas fa-calendar-check' },
+    { name: 'Quiénes somos', url: '#equipo', icon: 'fas fa-users' },
+    { name: 'Testimonios', url: '#cursos', icon: 'fas fa-quote-left' },
+    { name: 'FAQ', url: '#preguntas-frecuentes', icon: 'fas fa-circle-question' },
+    { name: 'Contáctanos', url: '#contacto', icon: 'fas fa-envelope' }
   ];
 
-  activeTab = 'Portada';
+  activeTab = 'Inicio';
   isMobile = false;
   /** Menú desplegable del header de celular */
   menuOpen = false;
@@ -66,7 +67,7 @@ export class HeaderTopComponent implements OnInit, OnDestroy {
   goHome(event: Event) {
     event.preventDefault();
     this.closeMenu();
-    this.activeTab = 'Portada';
+    this.activeTab = 'Inicio';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
