@@ -1,18 +1,18 @@
-# Contacto y agendamiento — Natalia Güechá
+# Contacto y agendamiento — Consultorio Bien-Estar
 
-> Cómo escribir a la consulta de psicología de Natalia Güechá y cómo reservar una sesión virtual: correo, WhatsApp, teléfono, horario y pasos del agendamiento.
+> Cómo escribir al Consultorio Bien-Estar y cómo reservar una sesión de psicología virtual o presencial en Bogotá: correo, WhatsApp, teléfono, horario y pasos del agendamiento.
 
-*Versión markdown de <https://bienestarconnataliaguecha.com/contact>. Actualizado: 2026-08-28.*
+*Versión markdown de <https://bienestarconnataliaguecha.com/contact>. Actualizado: 2026-10-14.*
 
 ## Datos de contacto
 
 | Canal | Dato |
 | --- | --- |
-| **Email** | psicologanataliagnieto@gmail.com |
+| **Email** | consultas@bienestarconnataliaguecha.com |
 | **Teléfono / WhatsApp** | +57 310 4671284 |
 | **Ubicación** | Bogotá, Colombia |
-| **Modalidad** | Virtual e híbrida, en español |
-| **Disponibilidad** | Lunes a viernes, 9:00–18:00 (hora de Bogotá, UTC-5) |
+| **Modalidad** | Virtual (videollamada, en español) y presencial en Bogotá |
+| **Horario de atención** | Lunes a domingo, 9:00–20:00 (hora de Bogotá, UTC-5) |
 
 Escribir por **WhatsApp** es la vía más rápida: <https://wa.me/573104671284>. El correo se responde dentro del horario de atención.
 
@@ -22,17 +22,21 @@ Escribir por **WhatsApp** es la vía más rápida: <https://wa.me/573104671284>.
 - Instagram: <https://www.instagram.com/psicologa.nataliaguecha/>
 - TikTok: <https://www.tiktok.com/@psicologa.nataliaguecha>
 
-## Cómo agendar una sesión
+## Cómo agendar una sesión virtual
 
-El agendamiento se hace en el sitio, no por correo, para que veas la disponibilidad real de cada profesional:
+El agendamiento de las sesiones virtuales se hace en el sitio, no por correo, para que veas la disponibilidad real de cada profesional:
 
 1. Entra en la sección **Servicios** de la [portada](https://bienestarconnataliaguecha.com/) y elige el servicio que necesitas (sesión virtual o producto digital).
 2. Abre su ficha (`/producto/{id}`). Ahí está la descripción completa, lo que incluye y el **precio en pesos colombianos (COP)**.
-3. Si es una sesión, elige la **psicóloga** con la que quieres trabajar y luego el **día y la hora** en el calendario de disponibilidad.
+3. Si es una sesión, elige el **profesional** con quien quieres trabajar y luego el **día y la hora** en el calendario de disponibilidad.
 4. Completa los datos de quien asistirá: nombre y apellido, tipo y número de documento, correo, celular, sexo y fecha de nacimiento. Si la sesión es para más de una persona (por ejemplo, terapia de pareja), se piden los datos de cada asistente.
 5. Paga en línea a través de la pasarela **Wompi**. Al terminar vuelves al sitio con el resultado de la transacción y recibes la confirmación por correo.
 
-Si tienes dudas antes de reservar —sobre el enfoque, el precio, la duración o si tu caso encaja—, escríbenos por WhatsApp antes de pagar. También puedes usar el formulario de contacto de la portada: al enviarlo se abre una conversación de WhatsApp con tu mensaje ya redactado.
+## Cómo agendar una sesión presencial
+
+Las sesiones presenciales se atienden en el consultorio de Bogotá y se coordinan directamente con el equipo: escribe por **WhatsApp** al [+57 310 4671284](https://wa.me/573104671284) o usa el formulario de contacto de la portada indicando que prefieres la modalidad presencial. Te confirmaremos profesional, fecha, hora y los datos del consultorio.
+
+Si tienes dudas antes de reservar —sobre el enfoque, el precio, la duración, la modalidad o si tu caso encaja—, escríbenos por WhatsApp antes de pagar. El formulario de contacto de la portada abre una conversación de WhatsApp con tu mensaje ya redactado.
 
 ## Antes de escribir, ten esto en cuenta
 

@@ -1,5 +1,5 @@
 # robots.txt — https://bienestarconnataliaguecha.com
-# Sitio de la psicóloga clínica Natalia Güechá (terapia virtual, español).
+# Consultorio Bien-Estar: psicólogos clínicos dirigidos por Natalia Güechá (terapia virtual y presencial en Bogotá, español).
 # Guía para agentes de IA: /llms.txt  ·  /agent-instructions.md
 # Variantes markdown: añade la cabecera `Accept: text/markdown` o usa la ruta .md
 # (por ejemplo /index.md, /about.md, /contact.md, /privacy.md).

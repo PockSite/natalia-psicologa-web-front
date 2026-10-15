@@ -52,12 +52,17 @@
   max-width: 760px;
   margin: 0 auto 64px;
   text-align: center;
+}
+
+/* El título entra con la transición común de títulos (appRevealOnScroll);
+   el párrafo introductorio conserva su subida suave. */
+.psy-lead {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-.psy.is-visible .psy-head {
+.psy.is-visible .psy-lead {
   opacity: 1;
   transform: translateY(0);
 }
@@ -642,7 +647,7 @@
 
 /* ── Preferencia de movimiento reducido ── */
 @media (prefers-reduced-motion: reduce) {
-  .psy-head,
+  .psy-lead,
   .psy-stage {
     opacity: 1;
     transform: none;
