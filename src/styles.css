@@ -1,5 +1,6 @@
 :root {
-  --color-main: #8b4e5d;
+  --color-main: #3a1f27;
+  --color-main-past: #8b4e5d;
   --color-main-rgb: 139, 78, 93;
   /* Vino de marca oscurecido: pasa contraste AA sobre fondos crema */
   --color-main-shade: #ff5850;

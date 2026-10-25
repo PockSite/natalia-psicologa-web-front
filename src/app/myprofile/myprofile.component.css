@@ -76,7 +76,7 @@
 
 .main-title {
   color: var(--color-white);
-  font-size: 5rem;
+  font-size: 6rem;
   font-weight: 900;
   line-height: 1.1;
   text-shadow: 3px 3px 12px rgba(var(--color-black-rgb), 0.8);
@@ -258,8 +258,11 @@
     height: 100dvh;
   }
 
+  /* El título de marca manda en la portada: claramente más grande que la
+     palabra rotativa (1.8rem / 1.6rem) y escalado al ancho para que
+     "BIEN-ESTAR" quepa en una línea incluso en celulares angostos. */
   .main-title {
-    font-size: 2.5rem;
+    font-size: clamp(2.6rem, 12vw, 3.5rem);
     letter-spacing: 1px;
   }
 
@@ -271,10 +274,6 @@
 }
 
 @media (max-width: 480px) {
-  .main-title {
-    font-size: 1.8rem;
-  }
-
   .intro-text {
     font-size: 1.6rem;
   }

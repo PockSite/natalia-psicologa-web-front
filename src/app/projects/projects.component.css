@@ -36,18 +36,37 @@
   z-index: 20;
 }
 
+/* Encabezado centrado: mismo patrón que .psy-head (título + párrafo).
+   Sin ancho máximo propio: el título va en un solo renglón y el párrafo
+   ya limita su ancho de lectura. */
+.projects-head {
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
 .section-title2 {
   /* Misma fuente de títulos que el resto de secciones (.psy-title, FAQ, etc.) */
   font-family: var(--font-title);
   margin-top: 0;
-  font-size: 2.5rem;
+  /* Un solo renglón: el tamaño baja con el ancho de pantalla hasta caber */
+  font-size: min(2.5rem, 3.4vw);
+  white-space: nowrap;
   font-weight: 900;
+  line-height: 1.2;
   color: var(--color-main-dark);
-  margin-bottom: 50px;
+  margin-bottom: 20px;
   text-transform: uppercase;
   text-align: center;
   letter-spacing: 3px;
   position: relative;
+}
+
+.projects-lead {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--color-main-soft);
 }
 
 .projects-container {
@@ -141,7 +160,7 @@
   right: 0;
   width: 0;
   height: 0;
-  border-top: 13px solid var(--color-main-shade);
+  border-top: 13px solid var(--color-main-dark);
   border-bottom: 10px solid transparent;
   border-right: 13px solid transparent;
   z-index: -6;
@@ -896,7 +915,16 @@
 
   .tech-icons { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
 
-  .section-title2 { font-size: 1.8rem; }
+  /* En celular el título completo no cabe en un renglón con un tamaño
+     legible: aquí puede partirse, en renglones parejos. */
+  .section-title2 {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .projects-head  { margin-bottom: 36px; }
+  .projects-lead  { font-size: 1rem; }
 
   .detail-inner  { padding: 38px 20px 22px; }
   .detail-title  { font-size: 1.25rem; }
