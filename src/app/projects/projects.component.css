@@ -840,7 +840,14 @@
   /* Celular: una sola columna de 3 tarjetas por página (el tamaño de página
      lo ajusta el componente con la misma media query). Baldosas apaisadas
      a todo el ancho: título y descripción se leen completos. */
-  .projects-list { align-self: auto; }
+  /* En columna, el contenedor usa align-items: flex-start y la lista se
+     encogía al ancho de su contenido (quedaba pegada a la izquierda).
+     Se estira a todo el ancho: índice, mosaico y paginación quedan
+     centrados en cualquier pantalla. */
+  .projects-list {
+    align-self: stretch;
+    width: 100%;
+  }
   .cards-grid {
     grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: 200px;
@@ -904,7 +911,7 @@
 
   .timeline-item::before { left: 10px !important; }
 
-  .projects-container { flex-direction: column; }
+  .projects-container { flex-direction: column; align-items: stretch; }
 
   .contact-container { grid-template-columns: 1fr; gap: 40px; }
 

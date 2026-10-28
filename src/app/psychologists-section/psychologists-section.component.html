@@ -49,9 +49,25 @@
 
         <p class="psy-vertical" aria-hidden="true">Equipo</p>
 
-        <div class="psy-thumbs" *ngIf="hasMultiple">
+        <div class="psy-thumbs psy-thumbs-rest" *ngIf="hasMultiple">
           <button type="button" class="psy-thumb"
                   *ngFor="let psy of thumbnails; trackBy: trackById"
+                  (click)="goToPsychologist(psy)"
+                  [attr.aria-label]="'Ver el perfil de ' + psy.fullName">
+            <img *ngIf="psy.photo" [src]="psy.photo" [alt]="psy.fullName" loading="lazy">
+            <span class="psy-thumb-initials" *ngIf="!psy.photo" aria-hidden="true">
+              {{ initials(psy) }}
+            </span>
+          </button>
+        </div>
+
+        <!-- Celular: el equipo completo en orden fijo, con la actual resaltada.
+             Solo se muestra en móvil (ver CSS); en escritorio sigue la lista de arriba. -->
+        <div class="psy-thumbs psy-thumbs-all" *ngIf="hasMultiple">
+          <button type="button" class="psy-thumb"
+                  *ngFor="let psy of psychologists; let i = index; trackBy: trackById"
+                  [class.is-active]="i === currentIndex"
+                  [attr.aria-current]="i === currentIndex ? 'true' : null"
                   (click)="goToPsychologist(psy)"
                   [attr.aria-label]="'Ver el perfil de ' + psy.fullName">
             <img *ngIf="psy.photo" [src]="psy.photo" [alt]="psy.fullName" loading="lazy">

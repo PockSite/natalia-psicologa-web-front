@@ -241,7 +241,7 @@
             cada una para enviarles la invitación; el precio ya incluye a ambas.
           </p>
 
-          <form class="pd-form" [formGroup]="buyerForm" (ngSubmit)="onSubmit()" novalidate>
+          <form class="pd-form" id="pd-buyer-form" [formGroup]="buyerForm" (ngSubmit)="onSubmit()" novalidate>
 
             <!-- ── Paso 1: Documento ── -->
             <p class="pd-form-step-label">
@@ -586,19 +586,19 @@
               </p>
             </ng-container>
 
-            <!-- Resumen de cita seleccionada -->
-            <div class="pd-summary" *ngIf="isService && selectedSlotLabel">
+            <!-- Resumen de cita seleccionada (en celular se muestra en .pd-checkout) -->
+            <div class="pd-summary pd-form-close" *ngIf="isService && selectedSlotLabel">
               <i class="fas fa-calendar-check"></i>
               <span>Tu cita: <strong>{{ selectedSlotLabel }}</strong></span>
             </div>
 
-            <p class="pd-schedule-error" *ngIf="scheduleError">
+            <p class="pd-schedule-error pd-form-close" *ngIf="scheduleError">
               <i class="fas fa-circle-exclamation"></i>
               Selecciona un día y un horario en el calendario para agendar tu sesión.
             </p>
 
             <!-- CTA -->
-            <div class="pd-actions">
+            <div class="pd-actions pd-form-close">
               <button type="submit" class="pd-cta" [disabled]="submitting">
                 <ng-container *ngIf="!submitting">
                   <span class="hover-underline-animation">{{ isService ? 'Agendar' : 'Comprar' }}</span>
@@ -641,6 +641,34 @@
         </ng-template>
 
       </main>
+
+      <!-- ════════ CIERRE EN CELULAR ════════
+           Con el layout apilado el orden es: datos → agenda/ficha → este bloque.
+           El botón envía el mismo formulario (atributo form), así la validación
+           y el pago siguen pasando por onSubmit(). En escritorio no se muestra. -->
+      <div class="pd-checkout rise d2" *ngIf="!submitted && paymentStatus !== 'PENDING'">
+        <div class="pd-summary" *ngIf="isService && selectedSlotLabel">
+          <i class="fas fa-calendar-check"></i>
+          <span>Tu cita: <strong>{{ selectedSlotLabel }}</strong></span>
+        </div>
+
+        <p class="pd-schedule-error" *ngIf="scheduleError">
+          <i class="fas fa-circle-exclamation"></i>
+          Selecciona un día y un horario en el calendario para agendar tu sesión.
+        </p>
+
+        <div class="pd-actions">
+          <button type="submit" form="pd-buyer-form" class="pd-cta" [disabled]="submitting">
+            <ng-container *ngIf="!submitting">
+              <span class="hover-underline-animation">{{ isService ? 'Agendar' : 'Comprar' }}</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="10" viewBox="0 0 46 16" aria-hidden="true">
+                <path d="M8,0,6.545,1.455l5.506,5.506H-30V9.039H12.052L6.545,14.545,8,16l8-8Z" transform="translate(30)"></path>
+              </svg>
+            </ng-container>
+            <span *ngIf="submitting"><i class="fas fa-circle-notch fa-spin"></i> Enviando...</span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </section>

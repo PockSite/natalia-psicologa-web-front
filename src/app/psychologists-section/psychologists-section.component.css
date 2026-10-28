@@ -225,6 +225,11 @@
   display: block;
 }
 
+/* Lista completa del equipo: solo existe en celular. */
+.psy-thumbs-all {
+  display: none;
+}
+
 .psy-thumb-initials {
   display: flex;
   align-items: center;
@@ -563,7 +568,7 @@
   }
 }
 
-/* Móvil: todo apilado, foto primero */
+/* Móvil: todo apilado: foto, equipo completo y luego la ficha */
 @media (max-width: 768px) {
   .psy {
     padding: 56px 20px;
@@ -583,8 +588,8 @@
     grid-template-columns: 1fr;
     grid-template-areas:
       'photo'
-      'info'
-      'meta';
+      'meta'
+      'info';
     gap: 28px;
   }
 
@@ -603,23 +608,51 @@
     min-height: 0;
   }
 
+  /* Entre la foto y la ficha solo va la fila de miniaturas: la miniatura
+     resaltada ya indica cuál se está viendo, así que el contador sobra. */
   .psy-meta {
-    align-items: flex-end;
+    justify-content: center;
   }
 
-  .psy-thumbs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    scrollbar-width: none;
-  }
+  .psy-counter,
+  .psy-thumbs-rest { display: none; }
 
-  .psy-thumbs::-webkit-scrollbar { display: none; }
+  /* Todo el equipo a la vista, sin scroll: si no cabe en una fila, baja
+     a la siguiente, siempre centrado. El padding deja aire a la miniatura
+     activa, que sube un poco. */
+  .psy-thumbs-all {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding-top: 6px;
+  }
 
   .psy-thumb {
     flex: 0 0 auto;
     width: 64px;
     height: 82px;
+  }
+
+  .psy-thumbs-all .psy-thumb {
+    transition: transform 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease, opacity 0.35s ease;
+  }
+
+  .psy-thumbs-all .psy-thumb:not(.is-active) {
+    opacity: 0.6;
+  }
+
+  /* La psicóloga que se está viendo: a color, elevada y con marco vino. */
+  .psy-thumbs-all .psy-thumb.is-active {
+    opacity: 1;
+    filter: saturate(1);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(var(--color-main-dark-rgb), 0.28);
+  }
+
+  .psy-thumbs-all .psy-thumb.is-active::after {
+    border: 3px solid var(--psy-wine);
   }
 
   .psy-counter-current { font-size: 2.6rem; }
@@ -655,6 +688,7 @@
   }
 
   .psy-thumb,
+  .psy-thumbs-all .psy-thumb,
   .psy-btn,
   .psy-arrow,
   .psy-play {
