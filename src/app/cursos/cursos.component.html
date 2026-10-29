@@ -1,6 +1,16 @@
 <!-- 4. CURSOS Y EDUCACIÓN -->
 <div class="courses-section" id="cursos">
-  <h2 class="section-title2" appRevealOnScroll>TESTIMONIOS</h2>
+  <!-- Encabezado: mismo patrón que servicios (título + párrafo centrados) -->
+  <header class="courses-head">
+    <h2 class="section-title2" appRevealOnScroll>Testimonios</h2>
+    <p class="courses-lead">
+      Lo que cuentan quienes ya iniciaron su proceso con nosotros, con sus
+      propias palabras.
+    </p>
+  </header>
+
+  <!-- Las flechas se centran respecto al carrusel, no a toda la sección -->
+  <div class="carousel-wrap">
   <!-- Botón izquierda -->
   <button class="carousel-btn left" (click)="prevSlide()">
     <div class="arrow">
@@ -44,4 +54,5 @@
       <div class="arrow-bottom"></div>
     </div>
   </button>
+  </div>
 </div>

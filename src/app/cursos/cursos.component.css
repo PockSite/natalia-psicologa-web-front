@@ -13,13 +13,42 @@
   overflow: hidden;
 }
 
+/* ── Encabezado ──
+   Mismo patrón que servicios (.projects-head / .section-title2 / .projects-lead):
+   título en mayúsculas centrado y párrafo introductorio debajo. */
+.courses-head {
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
 .section-title2 {
-  color: var(--color-main-dark);
-  margin-bottom: 40px;
-  font-size: 2.5rem;
-  font-weight: bold;
-  /* Mismo espaciado que los demás títulos de sección (SERVICIOS, CONTÁCTANOS) */
+  margin: 0 0 20px;
+  font-family: var(--font-title);
+  font-size: min(2.5rem, 3.4vw);
+  font-weight: 900;
+  line-height: 1.2;
   letter-spacing: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--color-main-dark);
+}
+
+.courses-lead {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--color-main-soft);
+}
+
+/* Contenedor del carrusel y sus flechas: las flechas se centran en la
+   altura de las tarjetas (antes en la de toda la sección, encabezado
+   incluido) y el bloque queda centrado en pantallas anchas. */
+.carousel-wrap {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
 }
 
 .carousel {
@@ -280,13 +309,16 @@ button {
     font-size: 0.93rem;
   }
 
-  /* Mismo tamaño que los demás títulos de sección en celular: a 2.5rem
-     "TESTIMONIOS" no cabía y la sección (overflow: hidden) lo recortaba. */
+  /* Mismo tamaño que los demás títulos de sección en celular */
   .section-title2 {
     font-size: 1.8rem;
     letter-spacing: 2px;
-    margin-bottom: 28px;
+    white-space: normal;
+    text-wrap: balance;
   }
+
+  .courses-head { margin-bottom: 36px; }
+  .courses-lead { font-size: 1rem; }
 
   .carousel-btn {
     display: none; /* Ocultamos botones en móviles */

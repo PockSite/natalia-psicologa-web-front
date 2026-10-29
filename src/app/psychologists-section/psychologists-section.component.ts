@@ -149,16 +149,6 @@ export class PsychologistsSectionComponent implements OnInit, OnDestroy {
     return this.total > 1;
   }
 
-  /** Miniaturas: el resto del equipo en orden cíclico a partir de la actual. */
-  get thumbnails(): Psychologist[] {
-    if (!this.hasMultiple) { return []; }
-    const rest: Psychologist[] = [];
-    for (let i = 1; i < this.total; i++) {
-      rest.push(this.psychologists[(this.currentIndex + i) % this.total]);
-    }
-    return rest.slice(0, 4);
-  }
-
   /** Lista de un solo elemento: al cambiar de id, *ngFor dispara :leave y :enter. */
   get activeAsList(): Psychologist[] {
     return this.active ? [this.active] : [];
