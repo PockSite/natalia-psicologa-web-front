@@ -22,9 +22,13 @@ export class HabilidadesComponent implements AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     // Fuera de la zona de Angular: el scroll no dispara change detection.
     this.zone.runOutsideAngular(() => {
+      // Cada tarjeta aparece una sola vez; después deja de observarse.
       this.observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
-          entry.target.classList.toggle('visible', entry.isIntersecting);
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            this.observer!.unobserve(entry.target);
+          }
         }
       }, { threshold: 0.2 });
 

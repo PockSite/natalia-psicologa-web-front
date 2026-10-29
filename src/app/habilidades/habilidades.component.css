@@ -4,25 +4,36 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  box-sizing: border-box;
   width: 100%;
-  height: 300px;
-  padding: 80px;
-  background-color: var(--color-border);
+  padding: 60px 40px 100px;
+  /* Mismo tono que el papel de la ilustración: el crema de servicios
+     (--color-main2). La ilustración se recoloreó a ese mismo tono
+     (ilustracion-10-crema), así que si en algún ancho quedara un borde sin
+     cubrir, no se nota ningún cambio de color. */
+  background-color: var(--color-paper-bg);
+  --color-paper-bg: var(--color-main2);
 }
 
 /* === DECORACIÓN DE FONDO === */
 .wave-decoration {
   position: absolute;
-  top: -320px;
+  /* El bloque va desde arriba (borde rasgado sobre la portada) hasta el final
+     de la sección, así el papel siempre llega abajo aunque la sección crezca. */
+  top: -810px;
+  bottom: 0;
   left: 0;
   z-index: 1;
   width: 120vw;
-  height: 1900px;
-  margin-top: -450px;
   margin-left: -60px;
-  background-image: url('../../assets/images/ilustracion-10-w2400.webp');
-  background-size: 100% 100%;
-  background-position: center top;
+  /* Capa 1: a partir de 1230px (justo antes del corte inferior del papel, que
+     con 1900px de alto queda en ~1265px) se continúa con el color del papel.
+     Capa 2: la ilustración con el mismo tamaño de siempre (120vw × 1900px). */
+  background-image:
+    linear-gradient(to bottom, transparent 1230px, var(--color-paper-bg) 1230px),
+    url('../../assets/images/ilustracion-10-crema-w2400.webp');
+  background-size: 100% 100%, 100% 1900px;
+  background-position: center top, center top;
   background-repeat: no-repeat;
   pointer-events: none;
   animation: waveScrollAppear 1s ease forwards;
@@ -44,7 +55,6 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  margin: 0 auto 0 -70px;
 }
 
 /* === CONTENEDOR PRINCIPAL === */
@@ -53,113 +63,50 @@
   margin: 0 auto;
 }
 
-/* === GRID MODERNO HORIZONTAL === */
+/* === GRID DE TRES TARJETAS === */
 .skills-grid-modern {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 30px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
 }
 
-/* === TARJETAS MODERNAS === */
+/* === TARJETAS ===
+   Mismo fondo y sombra que la ficha de detalle de servicios (.project-detail):
+   gris rosado sobre el papel crema, con la sombra amplia que la despega. */
 .card-modern {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 340px;
-  border-radius: 24px;
-  overflow: hidden;
-  cursor: pointer;
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-  opacity: 0;
-  transform: translateY(60px) scale(0.85);
-  filter: blur(4px);
-  will-change: transform, opacity, filter;
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
-    filter 0.5s ease;
-}
-
-.card-2 {
-  background-image: url('../../assets/images/ilustracion-9-w1200.webp');
-}
-
-.card-3 {
-  background-image: url('../../assets/images/ilustracion-4-w1200.webp');
-}
-
-.card-4 {
-  background-image: url('../../assets/images/ilustracion-1-w1200.webp');
-}
-
-.card-modern:hover {
-  transform: translateY(-10px) scale(1.02);
-  filter: blur(0);
-}
-
-/* === CONTENIDO DE LA TARJETA === */
-.card-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
-  width: 100%;
-  height: 100%;
-  padding: 40px 30px;
-  gap: 15px;
-  color: var(--color-title);
+  padding: 50px 36px 52px;
+  background-color: var(--color-border);
+  border: 1px solid rgba(var(--color-main-dark-rgb), 0.1);
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(var(--color-black-rgb), 0.25);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
 }
 
-/* === AJUSTES ESPECÍFICOS POR TARJETA === */
-.card-2 .card-inner {
-  justify-content: flex-start;
-  padding: 250px 130px 40px 100px;
+.card-modern:nth-child(2) {
+  transition-delay: 0.08s;
 }
 
-.card-3 .card-inner {
-  padding-left: 50px;
-  padding-right: 110px;
+.card-modern:nth-child(3) {
+  transition-delay: 0.16s;
 }
 
-.card-4 .card-inner {
-  padding-left: 50px;
-  padding-right: 100px;
-}
-
-/* === ANIMACIÓN DE APARICIÓN === */
+/* Aparición única y discreta (la clase la pone el componente) */
 .card-modern.visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
-  animation: popIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  transform: translateY(0);
 }
 
-.card-3.visible {
-  animation-delay: 0.2s;
-}
-
-.card-4.visible {
-  animation-delay: 0.4s;
-}
-
-@keyframes popIn {
-  0% {
-    opacity: 0;
-    transform: translateY(60px) scale(0.75);
-    filter: blur(6px);
-  }
-  60% {
-    opacity: 1;
-    transform: translateY(-10px) scale(1.05);
-    filter: blur(0);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
+.card-modern.visible:hover {
+  transform: translateY(-4px);
+  transition-delay: 0s;
+  /* La misma sombra, un poco más honda al levantarse */
+  box-shadow: 0 20px 48px rgba(var(--color-black-rgb), 0.3);
 }
 
 /* === ICONO === */
@@ -167,199 +114,159 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 50px;
+  flex: 0 0 auto;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: rgba(var(--color-main-rgb), 0.1);
+  color: var(--color-main);
+  font-size: 28px;
   line-height: 1;
-  color: var(--color-main);
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.skill-icon i {
-  font-weight: 600;
-}
-
-.card-modern:hover .skill-icon {
-  transform: scale(1.15) rotateZ(5deg);
-}
-
-/* === TEXTO INTERIOR === */
+/* === TEXTO === */
 .heading {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
+  margin: 28px 0 0;
   font-family: var(--font-title);
-  color: var(--color-main);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--color-main-dark);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
 }
 
 .description {
-  margin: 0;
-  max-width: 90%;
-  font-size: 0.95rem;
+  max-width: 320px;
+  margin: 16px 0 0;
   font-family: var(--font-text);
-  color: #333333;
-  line-height: 1.4;
-  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.3);
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--color-main-soft);
 }
 
 /* === RESPONSIVE === */
 @media (max-width: 1024px) {
   .grid-wrapper {
-    height: auto;
-    padding: 70px 28px;
+    padding: 90px 28px 80px;
   }
 
-  .skills-content {
-    margin-left: 0;
+  /* Con las tarjetas apiladas la sección es mucho más alta que la
+     ilustración estirada de escritorio; aquí se muestra en proporción real. */
+  .wave-decoration {
+    /* Desde el borde rasgado (≈90px por encima de la sección) hasta el final
+       de la sección, sin importar cuánto crezca su contenido. */
+    top: -90px;
+    /* La ilustración (2400×2400) solo tiene papel entre el 33,4% y el 66,6% de
+       su altura; el resto es transparente. Se muestra en proporción real a
+       2800px de alto (se recorta a los lados) con el borde rasgado alineado al
+       tope del bloque. A partir de 900px (unos px antes del corte inferior del
+       papel, que está en ~930px) la capa superior continúa con el mismo color
+       del papel, así el fondo cubre toda la sección sin que se note la unión. */
+    background-image:
+      linear-gradient(to bottom, transparent 900px, var(--color-paper-bg) 900px),
+      url('../../assets/images/ilustracion-10-crema-w2400.webp');
+    background-size: 100% 100%, auto 2800px;
+    background-position: center top, center -934px;
   }
 
+  .skills-grid-modern {
+    gap: 20px;
+  }
+
+  .card-modern {
+    padding: 40px 22px 42px;
+  }
+
+  /* Tres columnas angostas: "ACOMPAÑAMIENTO" debe caber en una línea */
+  .heading {
+    font-size: 1.2rem;
+    letter-spacing: 1.5px;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+}
+
+/* Una columna: tarjetas apiladas, más compactas */
+@media (max-width: 860px) {
   .skills-section {
-    width: 100%;
-    max-width: 560px;
+    max-width: 520px;
   }
 
   .skills-grid-modern {
     grid-template-columns: 1fr;
-    gap: 26px;
-    justify-items: center;
+    gap: 16px;
   }
 
   .card-modern {
-    width: min(100%, 560px);
-    min-height: clamp(360px, 66vw, 460px);
-    background-size: 100% 100%;
+    padding: 36px 26px 38px;
   }
 
-  .card-inner {
-    width: 78%;
-    margin: 0 30px 0 auto;
-    padding: 20px 18px;
-    gap: 12px;
+  .skill-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
   }
 
-  .card-2 .card-inner {
-    justify-content: flex-start;
-    padding: 48% 12% 10%;
+  .heading {
+    margin-top: 22px;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
   }
 
-  .card-3 .card-inner,
-  .card-4 .card-inner {
-    justify-content: flex-start;
-    padding: 50% 12% 12%;
-    transform: translate(-30px, 20px);
+  .description {
+    margin-top: 12px;
+    font-size: 1.02rem;
   }
+}
 
-  .card-3 .description,
-  .card-4 .description {
-    max-width: 76%;
+/* Tarjetas apiladas: el borde rasgado del papel (textura incluida) baja
+   unos 80-90px dentro de la sección; el padding superior deja la primera
+   tarjeta por debajo de él en vez de montarse encima. */
+@media (max-width: 860px) {
+  .grid-wrapper {
+    padding-top: 124px;
   }
 }
 
 @media (max-width: 768px) {
   .grid-wrapper {
-    padding: 48px 16px;
+    padding: 124px 16px 64px;
   }
 
   .wave-decoration {
-    top: -280px;
     width: 125vw;
-    height: 2000px;
     margin-left: -12.5vw;
-  }
-
-  .skills-section {
-    max-width: 460px;
-    margin-top: 50px;
-  }
-
-  .skills-grid-modern {
-    gap: 24px;
-  }
-
-  .card-modern {
-    width: min(100%, 460px);
-    min-height: clamp(300px, 96vw, 420px);
-  }
-
-  .card-inner {
-    width: 82%;
-    gap: 10px;
-  }
-
-  .card-2 .card-inner {
-    padding: 50% 11% 8%;
-  }
-
-  .card-3 .card-inner {
-    padding: 50% 11% 10% 20%;
-  }
-
-  .card-4 .card-inner {
-    padding: 50% 11% 10%;
-  }
-
-  .heading {
-    font-size: 1.1rem;
-  }
-
-  .description {
-    font-size: 0.85rem;
-    max-width: 100%;
-  }
-
-  .card-3 .description,
-  .card-4 .description {
-    max-width: 74%;
   }
 }
 
-@media (max-width: 320px) {
-  .grid-wrapper {
-    padding: 40px 15px;
-  }
-
-  .wave-decoration {
-    top: -180px;
-    height: 1600px;
-  }
-
+@media (max-width: 380px) {
   .card-modern {
-    min-height: 260px;
-  }
-
-  .card-inner {
-    width: 86%;
-  }
-
-  .card-2 .card-inner {
-    padding: 52% 9% 8%;
-  }
-
-  .card-3 .card-inner {
-    padding: 50% 9% 10% 20%;
-  }
-
-  .card-4 .card-inner {
-    padding: 36% 9% 10% 18%;
+    padding: 30px 18px 32px;
   }
 
   .skill-icon {
-    font-size: 35px;
+    width: 54px;
+    height: 54px;
+    font-size: 21px;
   }
 
   .heading {
-    font-size: 0.95rem;
+    font-size: 1.12rem;
+    letter-spacing: 1.5px;
   }
 
   .description {
-    font-size: 0.75rem;
+    font-size: 0.95rem;
   }
+}
 
-  .card-3 .description,
-  .card-4 .description {
-    max-width: 70%;
+@media (prefers-reduced-motion: reduce) {
+  .card-modern,
+  .card-modern.visible:hover {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

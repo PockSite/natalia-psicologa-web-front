@@ -76,7 +76,7 @@
 
 .main-title {
   color: var(--color-white);
-  font-size: 5rem;
+  font-size: 6rem;
   font-weight: 900;
   line-height: 1.1;
   text-shadow: 3px 3px 12px rgba(var(--color-black-rgb), 0.8);
@@ -105,7 +105,7 @@
 
 /* ✨ Palabra dinámica con color */
 .highlight {
-  color: var(--color-second);
+  color: var(--color-main2);
   -webkit-text-stroke: 0.2px var(--color-text2);
   text-shadow: 0 2px 8px rgba(var(--color-black-rgb), 0.35);
   font-weight: 900;
@@ -258,8 +258,11 @@
     height: 100dvh;
   }
 
+  /* El título de marca manda en la portada: claramente más grande que la
+     palabra rotativa (1.8rem / 1.6rem) y escalado al ancho para que
+     "BIEN-ESTAR" quepa en una línea incluso en celulares angostos. */
   .main-title {
-    font-size: 2.5rem;
+    font-size: clamp(2.6rem, 12vw, 3.5rem);
     letter-spacing: 1px;
   }
 
@@ -271,10 +274,6 @@
 }
 
 @media (max-width: 480px) {
-  .main-title {
-    font-size: 1.8rem;
-  }
-
   .intro-text {
     font-size: 1.6rem;
   }
@@ -303,31 +302,51 @@
 }
 
 .floating-btn-wrapper {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
 }
 
+/* Etiqueta en píldora blanca: se lee igual sobre la foto, el vino o el crema.
+   Oculta en reposo; al pasar el cursor (o al enfocar el botón con teclado)
+   se despliega hacia la izquierda, como si saliera del propio botón. */
 .float-label {
-  font-size: 0.85rem;
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 12px);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background-color: var(--color-white);
   color: var(--color-whatsapp-float);
-  font-weight: 600;
-  text-align: center;
   font-family: var(--font-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
   white-space: nowrap;
-  text-shadow: 0 2px 4px rgba(var(--color-black-rgb), 0.1);
-  animation: labelSlideIn 0.6s ease-out forwards;
+  box-shadow: 0 6px 18px rgba(var(--color-black-rgb), 0.14);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(10px, -50%);
+  clip-path: inset(0 0 0 100% round 999px);
+  transition: opacity 0.3s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes labelSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
+.whatsapp-float:focus-visible + .float-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+  clip-path: inset(0 0 0 0 round 999px);
+}
+
+/* Solo en dispositivos con cursor: en pantallas táctiles no hay hover */
+@media (hover: hover) {
+  .floating-btn-wrapper:hover .float-label {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate(0, -50%);
+    clip-path: inset(0 0 0 0 round 999px);
   }
 }
 
@@ -345,82 +364,46 @@
   }
 }
 
-/* Estilos del botón moderno */
-.styled-wrapper .button {
+/* Botón de WhatsApp: círculo sólido en el verde de la marca con el
+   glifo en blanco. Sin anillos animados: solo un leve realce al pasar. */
+.whatsapp-float {
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-  width: 76px;
-  height: 76px;
+  width: 62px;
+  height: 62px;
   margin: 0;
-  overflow: visible;
-  outline: none;
-  background-color: transparent;
-  cursor: pointer;
+  padding: 0;
   border: 0;
-  transition: filter 0.3s ease;
-}
-
-.styled-wrapper .button:before {
-  content: "";
-  position: absolute;
   border-radius: 50%;
-  inset: 7px;
-  border: 3px solid var(--color-whatsapp-float);
-  transition:
-    opacity 0.4s cubic-bezier(0.77, 0, 0.175, 1) 80ms,
-    transform 0.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) 80ms;
-  box-shadow: 0 4px 15px rgba(var(--color-whatsapp-float-rgb), 0.2);
+  background-color: var(--color-whatsapp-float);
+  box-shadow: 0 8px 20px rgba(var(--color-whatsapp-float-rgb), 0.35),
+    0 2px 6px rgba(var(--color-black-rgb), 0.15);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-.styled-wrapper .button:after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  inset: 7px;
-  border: 4px solid var(--color-whatsapp-float);
-  transform: scale(1.3);
-  transition:
-    opacity 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
-    transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  opacity: 0;
-  box-shadow: 0 4px 20px rgba(var(--color-whatsapp-float-rgb), 0.3);
+.whatsapp-float:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.94);
+  box-shadow: 0 12px 26px rgba(var(--color-whatsapp-float-rgb), 0.42),
+    0 3px 8px rgba(var(--color-black-rgb), 0.18);
 }
 
-.styled-wrapper .button:hover:before,
-.styled-wrapper .button:focus:before {
-  opacity: 0;
-  transform: scale(0.7);
-  transition:
-    opacity 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
-    transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+.whatsapp-float:active {
+  transform: translateY(0);
 }
 
-.styled-wrapper .button:hover:after,
-.styled-wrapper .button:focus:after {
-  opacity: 1;
-  transform: scale(1);
-  transition:
-    opacity 0.4s cubic-bezier(0.77, 0, 0.175, 1) 80ms,
-    transform 0.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) 80ms;
-}
-
-.styled-wrapper .button:hover,
-.styled-wrapper .button:focus {
-  filter: brightness(1.1);
+.whatsapp-float:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
 }
 
 .whatsapp-icon {
-  width: 42px;
-  height: 42px;
-  fill: var(--color-whatsapp-float);
-  filter: drop-shadow(0 2px 4px rgba(var(--color-whatsapp-float-rgb), 0.3));
-  z-index: 10;
-  position: relative;
   display: block;
-  margin: 0;
-  padding: 0;
+  width: 32px;
+  height: 32px;
+  fill: var(--color-white);
   flex-shrink: 0;
 }
 
@@ -432,16 +415,34 @@
   }
 
   .float-label {
-    font-size: 0.75rem;
+    font-size: 0.78rem;
+    padding: 7px 14px;
   }
 
-  .styled-wrapper .button {
-    width: 64px;
-    height: 64px;
+  .whatsapp-float {
+    width: 52px;
+    height: 52px;
   }
 
   .whatsapp-icon {
-    width: 35px;
-    height: 35px;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float {
+    transition: none;
+  }
+
+  /* Sin desplazamiento ni barrido: la etiqueta solo aparece con un fundido */
+  .float-label {
+    transform: translate(0, -50%);
+    clip-path: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .whatsapp-float:hover {
+    transform: none;
   }
 }

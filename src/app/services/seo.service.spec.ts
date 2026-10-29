@@ -4,7 +4,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 
-import { DEFAULT_META, ROUTE_META, SITE_ORIGIN, SeoService } from './seo.service';
+import { BRAND_NAME, DEFAULT_META, ROUTE_META, SITE_ORIGIN, SeoService } from './seo.service';
 
 @Component({ template: '' })
 class StubComponent { }
@@ -61,6 +61,26 @@ describe('SeoService', () => {
 
     it('drops a trailing slash', () => {
       expect(service.canonicalUrlFor('/pago-resultado/')).toBe(`${SITE_ORIGIN}/pago-resultado`);
+    });
+  });
+
+  describe('route metadata', () => {
+
+    const pages = Object.entries(ROUTE_META);
+
+    it('keeps every title within 60 characters so Google does not truncate it', () => {
+      pages.forEach(([segment, page]) =>
+        expect(page.title.length).withContext(`title of "${segment}"`).toBeLessThanOrEqual(60));
+    });
+
+    it('keeps every description within 155 characters', () => {
+      pages.forEach(([segment, page]) =>
+        expect(page.description.length).withContext(`description of "${segment}"`).toBeLessThanOrEqual(155));
+    });
+
+    it('names the brand in every title', () => {
+      pages.forEach(([segment, page]) =>
+        expect(page.title).withContext(`title of "${segment}"`).toContain(BRAND_NAME));
     });
   });
 

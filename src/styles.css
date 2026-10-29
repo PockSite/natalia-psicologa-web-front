@@ -1,13 +1,14 @@
 :root {
-  --color-main: #8b4e5d;
+  --color-main: #3a1f27;
+  --color-main-past: #8b4e5d;
   --color-main-rgb: 139, 78, 93;
   /* Vino de marca oscurecido: pasa contraste AA sobre fondos crema */
-  --color-main-shade: #6e3d49;
+  --color-main-shade: #ff5850;
   --color-main-dark: #3a1f27;
   --color-main-dark-rgb: 58, 31, 39;
   --color-main-soft: #6b4b53;
   --color-main2: #f7efe9;
-  --color-second: #ff5850;
+  --color-second: #3a1f27;
   --color-second-rgb: 235, 94, 40;
   --color-title: #000000;
   --color-title-rgb: 0, 0, 0;
@@ -36,15 +37,15 @@
   --sidebar-tablet: 200px;
   --sidebar-mobile: 140px;
 
-  /* Typography */
+  /* Typography (se cargan desde Google Fonts en src/index.html) */
   /* Títulos con mucha personalidad y estilo "Fat Face" */
-  --font-title: 'Abril Fatface', serif;
+  --font-title: 'Abril Fatface', Georgia, serif;
 
   /* Subtítulos modernos y claros para jerarquía media */
-  --font-subtitle: 'Poppins', sans-serif;
+  --font-subtitle: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Texto de cuerpo altamente legible para lectura fluida */
-  --font-text: 'Poppins', sans-serif;
+  --font-text: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 
@@ -58,6 +59,9 @@ body {
   background-color: var(--color-main);
   font-family: var(--font-text);
   /* Global text font */
+  /* Abril Fatface solo tiene peso 400 (ya es muy gruesa): se evita que el
+     navegador le invente una "negrita falsa" en títulos con font-weight 700-900. */
+  font-synthesis: style;
 }
 
 h1,
@@ -71,6 +75,27 @@ h6 {
 
 .subtitle {
   font-family: var(--font-subtitle);
+}
+
+/* Entrada de los títulos de sección al hacer scroll (directiva appRevealOnScroll).
+   Mismos valores que el título de "Sobre mí" (.about-left en aboutme.component.css):
+   desvanecido + 25px de desplazamiento horizontal en 0.9s. */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateX(25px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    transform: none;
+    transition: opacity 0.4s ease;
+  }
 }
 
 /* Animación de desvanecimiento (header superior) */

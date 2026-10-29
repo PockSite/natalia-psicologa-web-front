@@ -13,11 +13,42 @@
   overflow: hidden;
 }
 
+/* ── Encabezado ──
+   Mismo patrón que servicios (.projects-head / .section-title2 / .projects-lead):
+   título en mayúsculas centrado y párrafo introductorio debajo. */
+.courses-head {
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
 .section-title2 {
-  color: var(--color-title);
-  margin-bottom: 40px;
-  font-size: 2.5rem;
-  font-weight: bold;
+  margin: 0 0 20px;
+  font-family: var(--font-title);
+  font-size: min(2.5rem, 3.4vw);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--color-main-dark);
+}
+
+.courses-lead {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--color-main-soft);
+}
+
+/* Contenedor del carrusel y sus flechas: las flechas se centran en la
+   altura de las tarjetas (antes en la de toda la sección, encabezado
+   incluido) y el bloque queda centrado en pantallas anchas. */
+.carousel-wrap {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
 }
 
 .carousel {
@@ -33,6 +64,8 @@
 
 .carousel-track {
   display: flex;
+  /* Respiro vertical para que el overflow del carrusel no recorte la sombra */
+  padding: 8px 0 28px;
   transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   will-change: transform;
 }
@@ -53,97 +86,104 @@ button {
 }
 
 /* ============================= */
-/* NUEVO DISEÑO DE TARJETAS */
+/* TARJETAS DE TESTIMONIO */
 /* ============================= */
 
+/* Ancho, márgenes y animación de entrada se mantienen: el carrusel calcula
+   el desplazamiento a partir del ancho real de .card y sus márgenes. */
 .card {
-  flex: 0 0 calc(100% / 3); /* 3 tarjetas visibles en desktop */
+  /* 3 tarjetas visibles en desktop; se restan los márgenes (15px por lado)
+     para que la tercera no quede recortada en el borde */
+  flex: 0 0 calc(100% / 3 - 30px);
   margin: 0 15px;
   width: 280px;
-  border-radius: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px 28px 26px;
+  border-radius: 22px;
   background: var(--color-border);
-  padding: 5px;
+  border: 1px solid rgba(var(--color-white-rgb), 0.55);
+  box-shadow: 0 1px 2px rgba(var(--color-black-rgb), 0.04),
+    0 14px 32px -16px rgba(var(--color-black-rgb), 0.28);
+  text-align: left;
   overflow: hidden;
-  box-shadow:var(--color-border) 0px 7px 20px 0px;
-  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   opacity: 0;
   transform: translateY(50px);
   animation: slideUp 0.8s ease forwards;
-  display: flex;
-  flex-direction: column;
+  transition: box-shadow 0.3s ease;
 }
 
 .card:hover {
-  transform: scale(1.05);
+  box-shadow: 0 1px 2px rgba(var(--color-black-rgb), 0.04),
+    0 20px 40px -16px rgba(var(--color-black-rgb), 0.34);
 }
 
-.card .top-section {
-  height: 150px;
-  border-radius: 15px;
-  display: flex;
-  flex-direction: column;
-  background: var(--color-border);
-  position: relative;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.card .top-section .border {
-  display: none;
-}
-
-.card .top-section::before {
-  content: none;
-}
-
-.card .top-section .testimonial-icon {
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.65);
+/* Cabecera: comillas a la izquierda y el motivo de consulta a la derecha */
+.testimonial-head {
   display: flex;
   align-items: center;
-  justify-content: center;
-  z-index: 2;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.card .top-section .testimonial-icon i {
-  font-size: 2rem;
-  color: var(--color-title);
+.testimonial-quote {
+  font-size: 1.9rem;
+  line-height: 1;
+  color: rgba(var(--color-title-rgb), 0.18);
 }
 
-.card .bottom-section {
-  margin-top: 10px;
-  padding: 14px 14px 18px;
-  text-align: left;
-  flex: 1;
-}
-
-.card .bottom-section .title {
-  display: block;
-  font-size: 16px;
-  font-weight: bolder;
-  color: var(--color-title);
-  text-align: left;
-  letter-spacing: 2px;
-}
-
-.card .bottom-section .testimonial-text {
-  margin: 12px 0 14px;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--color-title);
-}
-
-.card .bottom-section .testimonial-tag {
+.testimonial-tag {
   display: inline-block;
-  font-size: 0.8rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(var(--color-white-rgb), 0.6);
   color: var(--color-title);
-  background: rgba(255, 255, 255, 0.6);
-  padding: 6px 10px;
-  border-radius: 20px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* El texto ocupa el espacio libre: así el autor queda alineado abajo en
+   todas las tarjetas aunque los testimonios tengan distinta longitud. */
+.testimonial-text {
+  flex: 1;
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--color-title);
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.testimonial-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(var(--color-white-rgb), 0.65);
+  box-shadow: 0 4px 12px rgba(var(--color-black-rgb), 0.1);
+}
+
+.testimonial-icon i {
+  font-size: 1rem;
+  color: var(--color-title);
+}
+
+.card .title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--color-title);
 }
 
 /* Botón base (posición y hover ya la tienes definida) */
@@ -252,7 +292,7 @@ button {
 /* Tablets */
 @media (max-width: 1024px) {
   .card {
-    flex: 0 0 calc(100% / 2); /* 2 tarjetas visibles */
+    flex: 0 0 calc(100% / 2 - 30px); /* 2 tarjetas visibles */
   }
 }
 
@@ -261,7 +301,24 @@ button {
   .card {
     flex: 0 0 calc(100% / 1.2); /* 1 tarjeta y media (asoma la siguiente) */
     margin: 0 10px;
+    padding: 24px 22px 22px;
+    gap: 16px;
   }
+
+  .testimonial-text {
+    font-size: 0.93rem;
+  }
+
+  /* Mismo tamaño que los demás títulos de sección en celular */
+  .section-title2 {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .courses-head { margin-bottom: 36px; }
+  .courses-lead { font-size: 1rem; }
 
   .carousel-btn {
     display: none; /* Ocultamos botones en móviles */
@@ -281,8 +338,13 @@ button {
 /* Celulares pequeños */
 @media (max-width: 375px) {
   .card {
-    flex: 0 0 100%; /* 1 tarjeta completa */
+    flex: 0 0 calc(100% - 10px); /* 1 tarjeta completa */
     margin: 0 5px;
+  }
+
+  .section-title2 {
+    font-size: 1.6rem;
+    letter-spacing: 1.5px;
   }
 
   .carousel-btn {

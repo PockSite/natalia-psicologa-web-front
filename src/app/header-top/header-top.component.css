@@ -45,15 +45,18 @@
   justify-content: center;
   gap: 1rem;
   height: 50px;
-  background-color: rgba(var(--color-overlay-dark-rgb), 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* Vidrio en vino profundo (en vez de negro neutro) para que el menú
+     pertenezca a la marca sobre la fotografía de portada. */
+  background-color: rgba(var(--color-main-dark-rgb), 0.55);
+  border: 1px solid rgba(var(--color-text2-rgb), 0.18);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding: 0.25rem;
   padding-left: 0.25rem;
   padding-right: 0.25rem;
   border-radius: 9999px;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 10px 15px -3px rgba(var(--color-black-rgb), 0.18),
+    0 4px 6px -2px rgba(var(--color-black-rgb), 0.08);
   position: relative;
 }
 
@@ -81,8 +84,18 @@
 }
 
 .diamond-center:focus-visible {
-  outline: 2px solid rgba(var(--color-second-rgb), 0.8);
+  outline: 2px solid var(--color-main2);
   outline-offset: 4px;
+}
+
+.diamond-center:hover .diamond-shape,
+.diamond-center:focus-visible .diamond-shape {
+  background-color: rgba(var(--color-main-rgb), 0.75);
+  border-color: rgba(var(--color-text2-rgb), 0.5);
+}
+
+.diamond-center:active .diamond-shape {
+  background-color: rgba(var(--color-main-rgb), 0.9);
 }
 
 @keyframes diamondAppear {
@@ -99,8 +112,10 @@
 .diamond-shape {
   width: 95px;
   height: 95px;
-  background-color: rgba(var(--color-main), 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  /* Antes: rgba(var(--color-main), 0.6) — inválido (el root es hex), el rombo
+     se pintaba sin fondo. Se usa la variante -rgb del vino de marca. */
+  background-color: rgba(var(--color-main-rgb), 0.6);
+  border: 1px solid rgba(var(--color-text2-rgb), 0.35);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transform: rotate(45deg);
@@ -108,8 +123,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 16px -2px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 16px -2px rgba(var(--color-black-rgb), 0.25);
   position: relative;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .heart-logo {
@@ -117,7 +133,7 @@
   height: auto;
   transform: rotate(-45deg) translateY(-20px) scale(1);
   animation: logoScale 1s ease-out 0.2s forwards;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  filter: drop-shadow(0 4px 8px rgba(var(--color-black-rgb), 0.25));
   object-fit: contain;
 }
 
@@ -139,24 +155,45 @@
   font-weight: 600;
   padding: 0.5rem 1.5rem;
   border-radius: 9999px;
-  transition: color 0.3s ease;
-  color: rgba(255, 255, 255, 0.8);
-  /* Adjust based on theme */
+  transition: color 0.3s ease, background-color 0.3s ease;
+  /* Reposo: crema cálido de la paleta, atenuado; nunca blanco puro. */
+  color: rgba(var(--color-text2-rgb), 0.78);
   text-decoration: none;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 5;
   margin: 0 0.5rem;
+  outline: none;
+  white-space: nowrap;
 }
 
-.nav-item:hover {
-  color: var(--color-second);
+/* Hover / foco: el texto sube a crema pleno y aparece un leve velo de luz. */
+.nav-item:hover,
+.nav-item:focus-visible {
+  color: var(--color-main2);
+  background-color: rgba(var(--color-text2-rgb), 0.1);
 }
 
+.nav-item:focus-visible {
+  outline: 2px solid var(--color-main2);
+  outline-offset: 2px;
+}
+
+/* Pulsado: el velo se tiñe de vino para confirmar el clic. */
+.nav-item:active {
+  background-color: rgba(var(--color-main-rgb), 0.55);
+}
+
+/* Sección actual: píldora vino de marca con texto crema (la lámpara la ilumina). */
 .nav-item.active {
-  color: var(--color-second);
-  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-main2);
+  background-color: rgba(var(--color-main-rgb), 0.5);
+}
+
+.nav-item.active:hover,
+.nav-item.active:focus-visible {
+  background-color: rgba(var(--color-main-rgb), 0.65);
 }
 
 .nav-text {
@@ -177,12 +214,16 @@
   }
 }
 
-/* Lamp Effect */
+/* Lamp Effect
+   El tubo de luz es crema (--color-main2) y su resplandor usa el crema de
+   texto (--color-text2-rgb): una luz cálida sobre la píldora vino.
+   Antes usaba --color-second(-rgb), cuyo valor -rgb es un naranja que no
+   corresponde a la paleta y dejaba el tubo (vino oscuro) invisible. */
 .lamp-effect {
   position: absolute;
   inset: 0;
   width: 100%;
-  background-color: rgba(var(--color-second-rgb), 0.05);
+  background-color: rgba(var(--color-text2-rgb), 0.06);
   border-radius: 9999px;
   z-index: -10;
   overflow: hidden;
@@ -195,16 +236,17 @@
   transform: translateX(-50%);
   width: 2rem;
   height: 0.25rem;
-  background-color: var(--color-second);
+  background-color: var(--color-main2);
   border-top-left-radius: 9999px;
   border-top-right-radius: 9999px;
+  box-shadow: 0 0 8px rgba(var(--color-text2-rgb), 0.6);
 }
 
 .lamp-light {
   position: absolute;
   width: 3rem;
   height: 1.5rem;
-  background-color: rgba(var(--color-second-rgb), 0.2);
+  background-color: rgba(var(--color-text2-rgb), 0.35);
   border-radius: 9999px;
   filter: blur(12px);
   top: -0.5rem;
@@ -215,7 +257,7 @@
   position: absolute;
   width: 2rem;
   height: 1.5rem;
-  background-color: rgba(var(--color-second-rgb), 0.2);
+  background-color: rgba(var(--color-text2-rgb), 0.3);
   border-radius: 9999px;
   filter: blur(12px);
   top: -0.25rem;
@@ -226,7 +268,7 @@
   position: absolute;
   width: 1rem;
   height: 1rem;
-  background-color: rgba(var(--color-second-rgb), 0.2);
+  background-color: rgba(var(--color-text2-rgb), 0.3);
   border-radius: 9999px;
   filter: blur(4px);
   top: 0;
@@ -317,5 +359,277 @@
 
   .heart-logo {
     width: 95px;
+  }
+}
+/* Tablet horizontal: la barra completa no cabía entre 769 y ~950px */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .nav-item {
+    padding: 0.5rem 0.9rem;
+    margin: 0 0.15rem;
+  }
+}
+
+/* Tablet angosta: "Quiénes somos" y "Contáctanos" son más largos que los
+   índices anteriores; se compacta un poco para que la barra no toque los bordes. */
+@media (min-width: 769px) and (max-width: 900px) {
+  .navbar-container {
+    gap: 0.5rem;
+  }
+
+  .nav-item {
+    padding: 0.45rem 0.65rem;
+    margin: 0 0.05rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ============================================================
+   Header para celular (≤ 768px)
+   Barra fija a todo el ancho: logo + nombre a la izquierda y
+   botón de hamburguesa que despliega las secciones.
+   ============================================================ */
+.mobile-header,
+.mobile-backdrop {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* En celular el menú flotante de escritorio se reemplaza por la barra */
+  .tubelight-navbar {
+    display: none;
+  }
+
+  .mobile-header {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background-color: rgba(var(--color-main-dark-rgb), 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(var(--color-text2-rgb), 0.12);
+    box-shadow: 0 6px 18px rgba(var(--color-black-rgb), 0.18);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Igual que el menú de escritorio: se oculta al bajar y vuelve al subir.
+     Se sube un poco más de su alto para que la punta del rombo, que
+     sobresale por debajo de la barra, tampoco quede a la vista. */
+  .mobile-header.hidden-nav {
+    transform: translateY(calc(-100% - 24px));
+  }
+
+  /* Rejilla de tres columnas: la central (logo) queda siempre centrada en
+     la pantalla y la hamburguesa a la derecha; la izquierda equilibra. */
+  .mobile-bar {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    height: 84px;
+    padding: 0 12px;
+  }
+
+  .mobile-toggle {
+    grid-column: 3;
+  }
+
+  /* Logo sobre el mismo rombo de vidrio vino del menú de escritorio: el
+     rombo cuelga un poco por debajo de la barra y el corazón con flores
+     asoma por encima de él, igual que en la versión de escritorio. */
+  .mobile-brand {
+    grid-column: 2;
+    justify-self: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    margin-top: 28px;
+    z-index: 2;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-diamond {
+    position: absolute;
+    inset: 4px;
+    background-color: rgba(var(--color-main-rgb), 0.6);
+    border: 1px solid rgba(var(--color-text2-rgb), 0.35);
+    border-radius: 10px;
+    transform: rotate(45deg);
+    box-shadow: 0 8px 16px -2px rgba(var(--color-black-rgb), 0.3);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    animation: mobileDiamondAppear 0.8s ease-out both;
+  }
+
+  @keyframes mobileDiamondAppear {
+    from {
+      opacity: 0;
+      transform: rotate(45deg) scale(0.3);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(45deg) scale(1);
+    }
+  }
+
+  .mobile-brand:active .mobile-diamond {
+    background-color: rgba(var(--color-main-rgb), 0.85);
+    border-color: rgba(var(--color-text2-rgb), 0.5);
+  }
+
+  .mobile-brand:focus-visible {
+    outline: none;
+  }
+
+  .mobile-brand:focus-visible .mobile-diamond {
+    outline: 2px solid var(--color-main2);
+    outline-offset: 3px;
+  }
+
+  .mobile-logo {
+    position: relative;
+    flex: 0 0 auto;
+    width: 92px;
+    height: 92px;
+    object-fit: contain;
+    transform: translateY(-12px);
+    filter: drop-shadow(0 4px 8px rgba(var(--color-black-rgb), 0.25));
+  }
+
+  /* Con el menú abierto, la primera opción no queda debajo del rombo */
+  .menu-open .mobile-menu-list {
+    padding-top: 26px;
+  }
+
+  /* Botón de hamburguesa: tres líneas que se convierten en una X */
+  .mobile-toggle {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-toggle:focus-visible {
+    outline: 2px solid var(--color-main2);
+    outline-offset: 2px;
+  }
+
+  .mobile-toggle-line {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--color-main2);
+    transition: transform 0.3s ease, opacity 0.2s ease;
+  }
+
+  .menu-open .mobile-toggle-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-open .mobile-toggle-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-open .mobile-toggle-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Panel desplegable */
+  .mobile-menu {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .menu-open .mobile-menu {
+    grid-template-rows: 1fr;
+  }
+
+  .mobile-menu-list {
+    min-height: 0;
+    overflow: hidden;
+    margin: 0;
+    padding: 0 16px;
+    list-style: none;
+  }
+
+  .menu-open .mobile-menu-list {
+    padding-bottom: 14px;
+  }
+
+  .mobile-menu-list li + li {
+    border-top: 1px solid rgba(var(--color-text2-rgb), 0.1);
+  }
+
+  .mobile-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 12px;
+    border-radius: 10px;
+    font-family: var(--font-text);
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: rgba(var(--color-text2-rgb), 0.85);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .mobile-menu-item i {
+    width: 18px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(var(--color-text2-rgb), 0.55);
+  }
+
+  .mobile-menu-item:active,
+  .mobile-menu-item:focus-visible {
+    background-color: rgba(var(--color-text2-rgb), 0.08);
+    outline: none;
+  }
+
+  /* Sección actual: misma píldora vino que el menú de escritorio */
+  .mobile-menu-item.active {
+    color: var(--color-main2);
+    background-color: rgba(var(--color-main-rgb), 0.55);
+  }
+
+  .mobile-menu-item.active i {
+    color: var(--color-main2);
+  }
+
+  .mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background-color: rgba(var(--color-black-rgb), 0.35);
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .mobile-header,
+  .mobile-toggle-line,
+  .mobile-menu,
+  .mobile-menu-item {
+    transition: none;
+  }
+
+  .mobile-diamond {
+    animation: none;
   }
 }

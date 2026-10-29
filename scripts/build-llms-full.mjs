@@ -34,7 +34,7 @@ export const SOURCES = [
  */
 export function buildLlmsFull() {
   const header = [
-    '# Bienestar con Natalia Güechá — contenido completo',
+    '# Consultorio Bien-Estar — contenido completo',
     '',
     '> Todas las páginas de bienestarconnataliaguecha.com en un solo archivo markdown,',
     '> pensado para que un modelo o un agente lo lea de una vez. El índice corto está',

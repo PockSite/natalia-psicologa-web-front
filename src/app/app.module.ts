@@ -25,6 +25,7 @@ import { CopCurrencyPipe } from './pipes/cop-currency.pipe';
 import { CountryFlagPipe } from './pipes/country-flag.pipe';
 import { PsychologistsSectionComponent } from './psychologists-section/psychologists-section.component';
 import { FaqComponent } from './faq/faq.component';
+import { RevealOnScrollDirective } from './directives/reveal-on-scroll.directive';
 
 
 @NgModule({
@@ -48,6 +49,7 @@ import { FaqComponent } from './faq/faq.component';
     CountryFlagPipe,
     PsychologistsSectionComponent,
     FaqComponent,
+    RevealOnScrollDirective,
   ],
   imports: [
     BrowserModule,

@@ -4,170 +4,321 @@
   padding: 80px 20px;
 }
 
-.section-title2 {
-  font-size: 2.5rem;
-  font-weight: 900;
-  color: var(--color-title);
-  margin-bottom: 50px;
-  text-transform: uppercase;
+/* ── Encabezado ──
+   Mismo patrón que servicios (.projects-head / .section-title2 / .projects-lead):
+   título en mayúsculas centrado y párrafo introductorio debajo. */
+.contact-head {
+  margin: 0 auto 50px;
   text-align: center;
+}
+
+.section-title2 {
+  margin: 0 0 20px;
+  font-family: var(--font-title);
+  font-size: min(2.5rem, 3.4vw);
+  font-weight: 900;
+  line-height: 1.2;
   letter-spacing: 3px;
-  position: relative;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--color-main-dark);
+}
+
+.contact-lead {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--color-main-soft);
 }
 
 .contact-container {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax(0, 1fr): una columna `1fr` a secas no puede ser más estrecha que
+     su contenido, y el correo (una sola palabra larga) empujaba toda la
+     sección fuera de la pantalla en celular. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 60px;
-  align-items: start;
+  align-items: center;
 }
 
-.contact-info h3 {
-  color: var(--color-second);
-  font-size: 2rem;
-  margin-bottom: 20px;
+.contact-info,
+.contact-form {
+  min-width: 0;
 }
 
-.contact-info p {
-  color: var(--color-title);
-  font-size: 1.1rem;
-  line-height: 1.7;
-  margin-bottom: 40px;
+/* ── Canales de contacto ──
+   Lista con separadores finos; el icono va en un círculo vino como los
+   índices de servicios. */
+.contact-methods {
+  display: flex;
+  flex-direction: column;
 }
-
 
 .contact-method {
   display: flex;
   align-items: center;
-  color: var(--color-text2);
-  margin-left: 30px
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(var(--color-main-dark-rgb), 0.12);
 }
 
-.contact-method i {
-  font-size: 1.5rem;
-  color: var(--color-second);
-  margin-right: 20px;
-  min-width: 30px;
+.contact-method:first-child {
+  padding-top: 0;
+}
+
+.contact-method-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-main);
+  color: var(--color-main2);
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(var(--color-black-rgb), 0.18);
 }
 
 .contact-method h4 {
-  color: var(--color-second);
-  margin-bottom: 5px;
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-main);
 }
 
 .contact-method p {
-  color: var(--color-title);
   margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-main-dark);
+  /* Permite partir el correo si no cabe en una línea */
+  overflow-wrap: anywhere;
 }
 
 /* Correo y teléfono son enlaces (mailto:/tel:) con el mismo aspecto del texto */
 .contact-method p a {
   color: inherit;
   text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.contact-method p a:hover {
+  color: var(--color-main-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-method p a:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 .social-links {
   display: flex;
-  gap: 30px;
-  margin-top: 50px;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
 }
 
 .social-link {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   background: var(--color-main);
   border-radius: 50%;
   color: var(--color-text2);
   text-decoration: none;
-  font-size: 1.5rem;
-  transition: all 0.3s ease;
+  font-size: 1.25rem;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* Antes el hover pintaba icono y fondo del mismo vino y el icono
+   desaparecía; ahora se aclara el fondo y el icono se mantiene. */
 .social-link:hover {
-  background: var(--color-second);
-  transform: translateY(-5px) scale(1.1);
-  box-shadow: 0px 10px 25px var(--color-border);
-  color: var(--color-main);
+  background: var(--color-main-soft);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px -8px rgba(var(--color-main-dark-rgb), 0.6);
 }
 
+.social-link:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 3px;
+}
+
+/* ── Formulario ──
+   Misma tarjeta que la ficha de detalle de servicios y las tarjetas de
+   habilidades: gris rosado con sombra amplia. */
 .contact-form {
-  background: var(--color-tech);
+  background: var(--color-border);
   padding: 40px;
   border-radius: 20px;
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--color-main);
-  margin-top: 40px;
+  box-shadow: 0 15px 40px rgba(var(--color-black-rgb), 0.25);
 }
 
 /* The .form-group class is now on the label element */
 .form-group {
   display: block;
-  margin-bottom: 25px;
-  width: 90%;
+  margin-bottom: 18px;
+  width: 100%;
 }
 
 .form-group input,
 .form-group textarea {
   width: 100%;
+  /* El padding entra en el 100%: antes cada campo sobresalía 40px */
+  box-sizing: border-box;
+  font-family: inherit;
   padding: 15px 20px;
-  background: var(--color-border);
-  border: 2px solid transparent;
-  border-radius: 10px;
-  color: var(--color-text2);
+  background: var(--color-main2);
+  border: 1px solid rgba(var(--color-main-dark-rgb), 0.14);
+  border-radius: 12px;
+  /* Antes el texto escrito era crema sobre gris y casi no se leía */
+  color: var(--color-main-dark);
   font-size: 1rem;
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.form-group textarea {
+  resize: vertical;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: var(--color-second);
-  background: var(--color-tech);
-  box-shadow: 0px 0px 20px var(--color-main);
+  border-color: var(--color-main);
+  background: var(--color-white);
+  box-shadow: 0 0 0 3px rgba(var(--color-main-rgb), 0.22);
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: var(--color-title);
+  color: var(--color-main-soft);
+  opacity: 0.85;
 }
 
+/* Botón: misma píldora que el CTA de la ficha de servicios (.detail-btn) */
 .btn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   width: 100%;
-  padding: 15px;
-  background: var(--color-second);
+  margin-top: 6px;
+  padding: 15px 26px;
+  background: var(--color-main);
   border: none;
-  border-radius: 10px;
-  color: var(--color-main);
-  font-size: 1.1rem;
-  font-weight: 600;
+  border-radius: 999px;
+  color: var(--color-white);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.3s ease;
+  box-shadow: 0 6px 16px -6px rgba(var(--color-main-dark-rgb), 0.6);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .btn-submit:hover {
+  background: var(--color-main-soft);
   transform: translateY(-2px);
-  box-shadow: 0px 10px 25px var(--color-title);
+  box-shadow: 0 12px 24px -8px rgba(var(--color-main-dark-rgb), 0.7);
 }
 
-.btn-submit i {
-  margin-right: 10px;
+.btn-submit:active {
+  transform: translateY(0);
+}
+
+.btn-submit:focus-visible {
+  outline: 2px solid var(--color-main-dark);
+  outline-offset: 3px;
 }
 
 /* RESPONSIVE */
 @media (max-width: 768px) {
+  .contact-section {
+    padding: 56px 20px;
+  }
+
+  /* Mismo tamaño que el encabezado de servicios en celular */
+  .section-title2 {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .contact-head { margin-bottom: 36px; }
+  .contact-lead { font-size: 1rem; }
+
   .contact-container {
-    grid-template-columns: 1fr;
-    gap: 40px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .contact-method {
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+  }
+
+  .contact-method-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 0.92rem;
+  }
+
+  .social-links {
+    margin-top: 24px;
+  }
+
+  .contact-form {
+    padding: 24px 18px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 13px 16px;
   }
 }
 
 @media (max-width: 480px) {
+  .contact-section {
+    padding: 48px 16px;
+  }
+
   .section-title2 {
-    font-size: 1.7rem;
+    font-size: 1.6rem;
+  }
+
+  .contact-form {
+    padding: 20px 14px;
+  }
+
+  /* Con este tamaño el correo cabe en una sola línea a 320px */
+  .contact-method p {
+    font-size: 0.92rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-link,
+  .btn-submit {
+    transition: none;
+  }
+
+  .social-link:hover,
+  .btn-submit:hover {
+    transform: none;
   }
 }

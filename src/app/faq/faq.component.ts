@@ -20,17 +20,18 @@ export interface FaqItem {
 export class FaqComponent {
 
   /** Fecha de la última revisión del contenido (E-E-A-T). Formato ISO para <time datetime>. */
-  readonly updatedIso = '2026-09-11';
-  readonly updatedLabel = '11 de septiembre de 2026';
+  readonly updatedIso = '2026-10-14';
+  readonly updatedLabel = '14 de octubre de 2026';
 
   faqs: FaqItem[] = [
     {
-      question: '¿Cómo funciona una sesión de terapia online con Natalia Güechá?',
+      question: '¿Cómo funciona una sesión de terapia en el Consultorio Bien-Estar?',
       answer:
-        'Las sesiones son por videollamada, individuales (1 a 1) o de pareja, y duran alrededor de una hora. ' +
-        'Eliges la psicóloga, el día y la hora en el calendario de disponibilidad de cada ' +
-        '<a href="#proyectos">servicio</a>, y recibes el enlace de conexión al confirmar la reserva. ' +
-        'Solo necesitas un dispositivo con cámara, conexión a internet y un espacio privado.'
+        'Puedes elegir una sesión virtual, por videollamada, o una sesión presencial en el consultorio de Bogotá; ' +
+        'en ambos casos puede ser individual (1 a 1) o de pareja y dura alrededor de una hora. ' +
+        'Para la sesión virtual eliges profesional, día y hora en el calendario de disponibilidad de cada ' +
+        '<a href="#proyectos">servicio</a> y recibes el enlace de conexión al confirmar la reserva; ' +
+        'solo necesitas un dispositivo con cámara, conexión a internet y un espacio privado.'
     },
     {
       question: '¿Cuánto cuesta una sesión y cómo se paga?',
@@ -42,33 +43,51 @@ export class FaqComponent {
     {
       question: '¿Atienden a personas que viven fuera de Colombia?',
       answer:
-        'Sí. La consulta está en Bogotá, pero la atención es principalmente virtual y en español, por lo que acompañamos ' +
-        'a personas de toda Latinoamérica y de España. Al agendar, el horario se muestra en hora de Bogotá (UTC-5); ' +
-        'solo tienes que ajustarlo a tu zona horaria.'
+        'Sí. El consultorio está en Bogotá, donde también atendemos de forma presencial, y en modalidad virtual ' +
+        'acompañamos en español a personas de Latinoamérica, España y el resto del mundo. Al agendar, el horario se ' +
+        'muestra en hora de Bogotá (UTC-5); solo tienes que ajustarlo a tu zona horaria.'
     },
     {
-      question: '¿Qué problemas trata una psicóloga clínica online?',
+      question: '¿Qué problemas tratan los psicólogos del Consultorio Bien-Estar?',
       answer:
-        'Natalia Güechá Nieto es magíster en psicología clínica y especialista en intervención psicológica en situaciones de crisis. ' +
-        'Las áreas de trabajo más habituales son ansiedad y estrés, ataques de pánico, autoestima, terapia de pareja, ' +
-        'duelo, regulación emocional y crecimiento personal. Puedes conocer al <a href="#equipo">equipo de psicólogas</a> que la acompaña.'
+        'El consultorio lo dirige Natalia Güechá Nieto, magíster en psicología clínica y especialista en intervención ' +
+        'psicológica en situaciones de crisis, junto a un equipo de psicólogos clínicos. Las áreas de trabajo más habituales ' +
+        'son ansiedad y estrés, ataques de pánico, autoestima, terapia de pareja, duelo, regulación emocional y crecimiento ' +
+        'personal. Puedes conocer al <a href="#equipo">equipo de psicólogos</a> en la sección Quiénes somos.'
     },
     {
       question: '¿Cómo agendo mi primera consulta?',
       answer:
-        'Entra en <a href="#proyectos">Servicios</a>, abre la ficha de la sesión que te interesa, elige psicóloga, fecha y hora, ' +
-        'y completa el pago en línea; la reserva queda confirmada al instante. Si prefieres resolver dudas antes, ' +
-        'escribe por WhatsApp al <a href="https://wa.me/573104671284" target="_blank" rel="noopener">+57 310 4671284</a> o ' +
+        'Para una sesión virtual, entra en <a href="#proyectos">Servicios</a>, abre la ficha de la sesión que te interesa, ' +
+        'elige profesional, fecha y hora, y completa el pago en línea; la reserva queda confirmada al instante. ' +
+        'Para una sesión presencial en Bogotá, o si prefieres resolver dudas antes, escribe por WhatsApp al ' +
+        '<a href="https://wa.me/573104671284" target="_blank" rel="noopener">+57 310 4671284</a> o ' +
         'usa el formulario de <a href="#contacto">contacto</a>.'
     },
     {
-      question: '¿La terapia online es confidencial? ¿Y si estoy en crisis?',
+      question: '¿La terapia es confidencial? ¿Y si estoy en crisis?',
       answer:
-        'Sí: la información de las sesiones está protegida por el secreto profesional (Ley 1090 de 2006) y por la ' +
-        '<a href="/privacy">política de tratamiento de datos</a> de la consulta. Este sitio no atiende urgencias: si estás en ' +
-        'riesgo vital, llama a la línea de emergencias de tu país (123 en Colombia, 112 en España) o acude a urgencias.'
+        'Sí: la información de las sesiones, virtuales o presenciales, está protegida por el secreto profesional ' +
+        '(Ley 1090 de 2006) y por la <a href="/privacy">política de tratamiento de datos</a> del consultorio. ' +
+        'Este sitio no atiende urgencias: si estás en riesgo vital, llama a la línea de emergencias de tu país ' +
+        '(123 en Colombia, 112 en España) o acude a urgencias.'
     }
   ];
+
+  /** Índices de las preguntas desplegadas. Cada una se abre/cierra de forma independiente. */
+  private readonly openItems = new Set<number>();
+
+  isOpen(index: number): boolean {
+    return this.openItems.has(index);
+  }
+
+  toggle(index: number): void {
+    if (this.openItems.has(index)) {
+      this.openItems.delete(index);
+    } else {
+      this.openItems.add(index);
+    }
+  }
 
   trackByQuestion(_index: number, item: FaqItem): string {
     return item.question;

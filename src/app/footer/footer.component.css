@@ -1,93 +1,313 @@
+/* FOOTER
+   Vino profundo (--color-main-dark), como la FAQ: cierra el recorrido
+   después del contacto en crema. Tres columnas (marca, navegación,
+   contacto), aviso de urgencias y línea de créditos. */
 .footer {
-  background: var(--color-main);
+  position: relative;
+  background:
+    radial-gradient(ellipse 55% 80% at 100% 0%, rgba(var(--color-main-rgb), 0.35), transparent 70%),
+    var(--color-main-dark);
   color: var(--color-text2);
-  padding: 1px 20px 20px 20px;
+  font-family: var(--font-text);
+  padding: 72px 24px 28px;
 }
 
-/* Línea inferior */
-.footer-bottom {
-  border-top: 1px solid var(--color-tech);
-  text-align: center;
-  padding-top: 15px;
-  margin-top: 20px;
-  font-size: 13px;
-  color: var(--color-text-2);
-  display: flex;              /* cambiar inline-flex */
-  justify-content: center;    /* centra horizontalmente */
+.footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
 }
 
-.footer-bottom p {
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr) minmax(0, 1.25fr);
+  gap: 56px;
+  align-items: start;
+}
+
+/* ---- Marca ---- */
+/* Mismo rombo de vidrio vino del menú superior, con el corazón asomando */
+.footer-mark {
+  position: relative;
   display: flex;
-  align-items: flex-end;      /* alinea texto con base del logo */
-  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 6px 0 22px 4px;
+}
+
+.footer-diamond {
+  position: absolute;
+  inset: 6px;
+  background-color: rgba(var(--color-main-rgb), 0.6);
+  border: 1px solid rgba(var(--color-text2-rgb), 0.35);
+  border-radius: 9px;
+  transform: rotate(45deg);
+  box-shadow: 0 8px 16px -4px rgba(var(--color-black-rgb), 0.35);
+}
+
+.footer-mark-logo {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  transform: translateY(-9px);
+  filter: drop-shadow(0 4px 8px rgba(var(--color-black-rgb), 0.25));
+}
+
+.footer-name {
   margin: 0;
-  color: var(--color-text-2);
+  font-family: var(--font-title);
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  color: var(--color-main2);
 }
 
-.footer-logo {
+.footer-role {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(var(--color-text2-rgb), 0.6);
+}
+
+.footer-lead {
+  max-width: 360px;
+  margin: 18px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(var(--color-text2-rgb), 0.78);
+}
+
+.footer-social {
+  display: flex;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
   height: 40px;
-}
-
-.footer-logo-link {
+  border: 1px solid rgba(var(--color-text2-rgb), 0.3);
+  border-radius: 50%;
+  color: var(--color-main2);
+  font-size: 1rem;
   text-decoration: none;
-  color: inherit;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
-/* NAP y enlaces internos: mismos colores y tamaño que la línea "By" */
+.footer-social a:hover {
+  background-color: var(--color-main2);
+  border-color: var(--color-main2);
+  color: var(--color-main-dark);
+  transform: translateY(-2px);
+}
+
+/* ---- Columnas ---- */
+/* Etiqueta pequeña en mayúsculas (mismo patrón que el "eyebrow" de la FAQ) */
+.footer-heading {
+  margin: 8px 0 20px;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(var(--color-text2-rgb), 0.6);
+}
+
+.footer-links {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links a {
+  position: relative;
+  font-size: 0.95rem;
+  color: var(--color-main2);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+/* Subrayado fino que crece al pasar el cursor */
+.footer-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-links a:hover {
+  color: var(--color-white);
+}
+
+.footer-links a:hover::after {
+  transform: scaleX(1);
+}
+
 .footer-nap {
   font-style: normal;
-  font-size: 13px;
-  line-height: 1.8;
+  display: grid;
+  gap: 14px;
+}
+
+.footer-nap p {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-main2);
+  overflow-wrap: break-word;
+}
+
+.footer-nap i {
+  flex: 0 0 16px;
+  margin-top: 4px;
+  font-size: 0.85rem;
   text-align: center;
-  color: var(--color-text2);
-  padding-top: 20px;
+  color: rgba(var(--color-text2-rgb), 0.55);
 }
 
-.footer-nap-name {
-  font-weight: 600;
+.footer-nap small {
+  font-size: 0.82rem;
+  color: rgba(var(--color-text2-rgb), 0.6);
 }
 
-/* Cada dato se mantiene en una sola línea (el teléfono no se parte) */
-.footer-nap-item {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.footer-nap-sep {
-  margin: 0 8px;
-  opacity: .6;
-}
-
-/* En pantallas angostas cada dato ocupa su propia línea */
-@media (max-width: 768px) {
-  .footer-nap-item {
-    display: block;
-    white-space: normal;
-  }
-
-  .footer-nap-sep {
-    display: none;
-  }
-}
-
-.footer-nap a,
-.footer-links a {
+.footer-nap a {
   color: inherit;
   text-decoration: none;
   text-underline-offset: 3px;
 }
 
-.footer-nap a:hover,
-.footer-links a:hover {
+.footer-nap a:hover {
   text-decoration: underline;
 }
 
-.footer-links {
+/* Foco visible por teclado en todos los enlaces del footer */
+.footer a:focus-visible {
+  outline: 2px solid var(--color-main2);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---- Aviso de urgencias ---- */
+.footer-notice {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px 22px;
-  margin-top: 10px;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 52px 0 0;
+  padding: 16px 20px;
+  border: 1px solid rgba(var(--color-text2-rgb), 0.16);
+  border-radius: 14px;
+  background-color: rgba(var(--color-text2-rgb), 0.04);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: rgba(var(--color-text2-rgb), 0.75);
+}
+
+.footer-notice i {
+  margin-top: 3px;
+  color: rgba(var(--color-text2-rgb), 0.6);
+}
+
+/* ---- Créditos ----
+   Copyright y, debajo, la firma de PockSite centrada tal como estaba antes:
+   "By" alineado a la base del logo de 40px. */
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(var(--color-text2-rgb), 0.14);
+  text-align: center;
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(var(--color-text2-rgb), 0.6);
+}
+
+.footer-credit {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 8px;
   font-size: 13px;
   color: var(--color-text2);
+  text-decoration: none;
+}
+
+.footer-credit-logo {
+  height: 40px;
+  width: auto;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 44px 32px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-lead {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer {
+    padding: 56px 20px 24px;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  /* La navegación en dos columnas ocupa la mitad de alto */
+  .footer-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+  }
+
+  .footer-heading {
+    margin: 0 0 16px;
+  }
+
+  .footer-notice {
+    margin-top: 40px;
+    padding: 14px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-social a,
+  .footer-links a,
+  .footer-links a::after {
+    transition: none;
+  }
 }

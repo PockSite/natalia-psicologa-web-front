@@ -76,9 +76,9 @@
 }
 
 .pr-card h1 {
-  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-family: var(--font-title);
   font-size: 1.8rem;
-  font-weight: 800;
+  font-weight: 400;
   color: var(--color-main, #7c3d52);
   margin: 0 0 12px;
 }

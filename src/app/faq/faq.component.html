@@ -1,33 +1,58 @@
 <!-- 7. PREGUNTAS FRECUENTES (formato citable: pregunta como encabezado + respuesta directa) -->
 <section class="faq-section" id="preguntas-frecuentes" aria-labelledby="faq-title">
-  <h2 class="section-title2" id="faq-title">Preguntas frecuentes</h2>
-
   <div class="faq-container">
-    <!-- Respuesta directa arriba: quién, qué, dónde y para quién -->
-    <p class="faq-lead">
-      <strong>Natalia Güechá Nieto</strong> es psicóloga clínica, magíster en psicología clínica y especialista en
-      intervención en crisis. Ofrece <strong>terapia psicológica online en español</strong>, individual y de pareja,
-      desde Bogotá (Colombia) para personas de Latinoamérica y España, junto a un equipo de psicólogas clínicas
-      con su misma forma de trabajar: cercana, profesional y sin juicios.
-    </p>
 
-    <!-- Respuestas siempre visibles (no acordeón): el texto cuenta como contenido
-         indexable y es citable tal cual por buscadores y asistentes de IA -->
+    <!-- Encabezado: mismo patrón que servicios (título + párrafo centrados) -->
+    <header class="faq-head">
+      <h2 class="section-title2" id="faq-title" appRevealOnScroll>Preguntas frecuentes</h2>
+      <p class="faq-lead">
+        Antes de tu primera sesión, resolvemos lo que más nos preguntan sobre la
+        terapia online, los pagos y la confidencialidad.
+      </p>
+    </header>
+
+    <!-- Acordeón accesible (patrón "disclosure"): la pregunta sigue siendo un <h3>
+         y la respuesta permanece siempre en el DOM (solo se colapsa visualmente),
+         por lo que el texto sigue siendo indexable y citable por buscadores y asistentes de IA.
+         Coincide con el bloque FAQPage del JSON-LD de src/index.html. -->
     <div class="faq-list">
-      <article class="faq-item" *ngFor="let faq of faqs; trackBy: trackByQuestion">
+      <article
+        class="faq-item"
+        *ngFor="let faq of faqs; let i = index; trackBy: trackByQuestion"
+        [class.is-open]="isOpen(i)">
+
         <h3 class="faq-question">
-          <i class="fas fa-circle-question faq-icon" aria-hidden="true"></i>
-          {{ faq.question }}
+          <button
+            type="button"
+            class="faq-trigger"
+            [id]="'faq-trigger-' + i"
+            [attr.aria-expanded]="isOpen(i)"
+            [attr.aria-controls]="'faq-panel-' + i"
+            (click)="toggle(i)">
+            <span class="faq-question-text">{{ faq.question }}</span>
+            <span class="faq-toggle" aria-hidden="true"></span>
+          </button>
         </h3>
-        <p class="faq-answer" [innerHTML]="faq.answer"></p>
+
+        <div
+          class="faq-panel"
+          [id]="'faq-panel-' + i"
+          role="region"
+          [attr.aria-labelledby]="'faq-trigger-' + i">
+          <div class="faq-panel-inner">
+            <p class="faq-answer" [innerHTML]="faq.answer"></p>
+          </div>
+        </div>
       </article>
     </div>
 
-    <!-- E-E-A-T: autoría y fecha de revisión visibles -->
-    <p class="faq-meta">
-      Contenido elaborado y revisado por <a href="/about">Natalia Güechá Nieto</a>, psicóloga clínica
-      (Mg. en Psicología Clínica, Bogotá). Última actualización:
-      <time [attr.datetime]="updatedIso">{{ updatedLabel }}</time>.
+    <!-- Cierre de la lista: lleva al formulario de contacto -->
+    <p class="faq-footer">
+      <a class="faq-more" href="#contacto">
+        ¿Tienes otra pregunta? Escríbenos
+        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+      </a>
     </p>
+
   </div>
 </section>

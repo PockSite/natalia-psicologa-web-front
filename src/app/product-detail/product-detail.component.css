@@ -161,6 +161,8 @@
 
 /* ════════ FICHA ════════ */
 .pd-ficha {
+  /* Alto de la foto: la etiqueta de precio se ancla a su borde inferior. */
+  --pd-photo-h: 250px;
   position: relative;
   background: #ffffff;
   border: 1px solid rgba(139, 78, 93, 0.12);
@@ -181,7 +183,7 @@
 .pd-photo {
   display: block;
   width: 100%;
-  height: 250px;
+  height: var(--pd-photo-h);
   object-fit: cover;
   transition: transform 0.6s ease;
 }
@@ -206,15 +208,23 @@
 }
 
 /* Etiqueta de precio estilo sticker 3D */
+/* Se ancla por su borde inferior (16px de padding de la ficha + alto de la
+   foto - 16px de aire) y sube su propio alto con `translate`: así nunca baja
+   sobre los badges, sin importar cuánto mida. En una sola línea, con la
+   fuente encogiéndose en pantallas estrechas para que siempre quepa. */
 .pd-price-tag {
   position: absolute;
-  top: calc(16px + 190px);
+  top: var(--pd-photo-h);
+  translate: 0 -100%;
   right: 5px;
-  padding: 0.2rem 1.2rem;
+  max-width: calc(100% - 10px);
+  box-sizing: border-box;
+  white-space: nowrap;
+  padding: 0.2rem clamp(0.8rem, 3.5vw, 1.2rem);
   background: var(--color-main);
   color: #fff;
   font-family: var(--font-title);
-  font-size: 1.9rem;
+  font-size: clamp(1.2rem, 5.6vw, 1.9rem);
   font-weight: 500;
   border-radius: 5px 0 0 5px;
   z-index: 10;
@@ -255,7 +265,7 @@
 }
 
 .pd-price-tag small {
-  font-size: 15px;
+  font-size: clamp(11px, 3.4vw, 15px);
   font-weight: 300;
   margin-left: 5px;
   opacity: 0.85;
@@ -1409,6 +1419,12 @@
   cursor: pointer;
 }
 
+/* Cierre (resumen + botón) para el layout apilado: en escritorio el
+   botón vive dentro del formulario y este bloque no se muestra. */
+.pd-checkout {
+  display: none;
+}
+
 /* ── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 980px) {
   .pd-grid {
@@ -1418,6 +1434,41 @@
 
   .pd-page {
     padding-top: 130px;
+  }
+
+  /* Orden apilado: primero los datos de la persona, luego la ficha con
+     la agenda y al final el resumen de la cita con el botón. */
+  .pd-form-panel { order: 1; }
+  .pd-ficha      { order: 2; }
+  .pd-checkout   { order: 3; }
+
+  /* La entrada escalonada sigue el nuevo orden visual. */
+  .pd-form-panel.rise { animation-delay: 0.08s; }
+  .pd-ficha.rise      { animation-delay: 0.22s; }
+  .pd-checkout.rise   { animation-delay: 0.32s; }
+
+  /* El cierre del formulario se muestra en .pd-checkout, debajo de la agenda. */
+  .pd-form-close {
+    display: none;
+  }
+
+  .pd-checkout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 22px 24px;
+    background: #ffffff;
+    border: 1px solid rgba(139, 78, 93, 0.12);
+    border-radius: 26px;
+    box-shadow:
+      0 24px 50px -22px rgba(94, 53, 64, 0.3),
+      0 4px 14px rgba(94, 53, 64, 0.07);
+  }
+
+  .pd-checkout .pd-summary,
+  .pd-checkout .pd-schedule-error,
+  .pd-checkout .pd-actions {
+    margin: 0;
   }
 }
 

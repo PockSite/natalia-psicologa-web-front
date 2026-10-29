@@ -1,15 +1,21 @@
+/* El host ocupa todo el ancho y pinta el mismo crema liso: así, en pantallas
+   más anchas que el contenedor (1400px), los laterales no muestran otro color.
+   Es el crema de servicios (projects); el vino pasó a "Quiénes te acompañan",
+   que va justo antes: servicios (crema) → equipo (vino) → sobre mí (crema). */
+:host {
+  display: block;
+  background: var(--color-main2);
+}
+
 /* Layout principal */
 .about-container {
   display: flex;
   gap: 40px;
   padding: 90px 50px;
   align-items: flex-start;
-  background:
-    radial-gradient(circle at 10% 10%, rgba(var(--color-white-rgb), 0.08), transparent 35%),
-    radial-gradient(circle at 90% 20%, rgba(var(--color-white-rgb), 0.06), transparent 40%),
-    linear-gradient(140deg, rgba(var(--color-black-rgb), 0.12), transparent 45%),
-    var(--color-main);
-  color: var(--color-text2);
+  /* Fondo liso: sin degradados que dejaban zonas más claras/oscuras */
+  background: var(--color-main2);
+  color: var(--color-main-dark);
   max-width: 1400px;
   margin: 0 auto;
   width: 100%;
@@ -56,11 +62,17 @@
 }
 
 /* ---- LADO IZQUIERDO ---- */
+/* Mismo tratamiento tipográfico que los títulos de las otras secciones
+   (fuente de títulos, 2.5rem, peso 900, mayúsculas); aquí va alineado a la
+   izquierda porque encabeza la columna de texto, no toda la sección. */
 .section-title {
+  margin: 0 0 24px;
+  font-family: var(--font-title);
   font-size: 2.5rem;
   font-weight: 900;
-  color: var(--color-border);
-  margin-bottom: 30px;
+  line-height: 1.15;
+  letter-spacing: 1px;
+  color: var(--color-main-dark);
   text-transform: uppercase;
 }
 
@@ -76,51 +88,59 @@
 }
 
 .about-text {
-  font-size: 1.2rem;
-  margin-bottom: 40px;
+  font-size: 1.1rem;
+  margin: 0 0 36px;
   line-height: 1.8;
-  text-align: justify;
+  /* Alineado a la izquierda: el justificado abría "ríos" entre palabras */
+  text-align: left;
+  /* Mismo tono que los párrafos introductorios de servicios (.projects-lead) */
+  color: var(--color-main-soft);
 }
 
 /* ---- Hobbies ---- */
 .hobbies {
-  margin-top: 30px;
+  margin-top: 0;
 }
 
+/* Etiqueta pequeña en mayúsculas (mismo patrón que los "eyebrows" del
+   sitio) en vez de un segundo título grande compitiendo con el principal. */
 .hobbies-title {
-  font-size: 1.6rem;
-  font-weight: 700;
-  margin-bottom: 15px;
-  color: var(--color-second);
+  margin: 0 0 14px;
+  font-family: var(--font-subtitle);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-main);
 }
 
 .hobbies-bubbles {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
+/* Chips blancos sobre el crema, como los índices de servicios pero con filo
+   fino: no son interactivos, así que no deben parecer botones ni tienen
+   hover que sugiera lo contrario. */
 .bubble {
-  background: var(--color-main2);
-  color: var(--color-title);
-  padding: 10px 18px;
+  background: var(--color-white);
+  border: 1px solid rgba(var(--color-main-dark-rgb), 0.16);
+  box-shadow: 0 4px 12px -6px rgba(var(--color-main-dark-rgb), 0.25);
+  color: var(--color-main-dark);
+  padding: 9px 16px;
   border-radius: 50px;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   display: flex;
   align-items: center;
-  gap: 8px;
-  box-shadow: 0 3px 10px rgba(var(--color-black-rgb), 0.2);
-  transition: transform 0.3s ease, background 0.3s ease;
+  gap: 9px;
   cursor: default;
 }
 
 .bubble i {
-  color: var(--color-title);
-}
-
-.bubble:hover {
-  transform: translateY(-3px);
-  background: var(--color-main2);
+  color: var(--color-main);
+  opacity: 0.85;
+  font-size: 0.85em;
 }
 
 /* ---- LADO DERECHO (CARRUSEL) ---- */
@@ -145,6 +165,10 @@
   height: 100%;
   overflow: hidden;
   position: relative;
+  /* Las fotos entran y salen fundiéndose con el fondo en vez de cortarse
+     en seco contra el borde del carrusel. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
 }
 
 /* track que contiene las dos copias (ya duplicadas desde TS) */
@@ -167,33 +191,32 @@
 
 /* tarjetas: no permitir que se encojan */
 /* tarjeta individual */
+/* Las fotos ocupan el ancho de su columna (antes: 260px fijos flotando en
+   medio de ~450px de vino), con proporción cuadrada. */
 .achievement-card {
-  background: var(--color-main2);
-  border-radius: 14px;
+  background: var(--color-border);
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 5px 15px rgba(var(--color-black-rgb), 0.35);
-  border: 1px solid transparent;
-  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  box-shadow: 0 12px 28px -10px rgba(var(--color-main-dark-rgb), 0.4);
+  border: 1px solid rgba(var(--color-main-dark-rgb), 0.12);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
   flex: 0 0 auto;
-  width: 260px;
-  height: 260px;
-  margin: 10px auto;
+  width: min(100%, 360px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
   overflow: hidden;
 }
 
 /* Cuando la app añade la clase `with-sidebar` al contenedor principal */
 :host-context(.with-sidebar) .achievement-card {
-  width: 230px;
-  height: 230px;
+  width: min(100%, 300px);
 }
 
 .achievement-card:hover {
-  border: 1px solid var(--color-title);
-  box-shadow: 0 0 25px rgba(var(--color-text2-rgb), 0.4);
-  /* Color secundario translúcido */
-  transform: scale(1.02);
+  border-color: rgba(var(--color-main-dark-rgb), 0.35);
+  box-shadow: 0 16px 32px -10px rgba(var(--color-main-dark-rgb), 0.5);
 }
 
 .achievement-image {
@@ -232,6 +255,14 @@
     gap: 24px;
   }
 
+  /* El texto acompaña a la tarjeta centrada: columna de lectura centrada
+     (alineada a la izquierda) en vez de ocupar todo el ancho. */
+  .about-left {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
   /* Aqui el carrusel es horizontal: la altura fija de escritorio (500px)
      dejaba un hueco vacio debajo de las tarjetas. */
   .about-right {
@@ -253,8 +284,8 @@
   .about-container {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 40px 20px;
+    gap: 32px;
+    padding: 40px 20px 48px;
     height: auto;
   }
 
@@ -268,18 +299,19 @@
 
   .achievement-card {
     width: 220px;
-    height: 220px;
     flex-shrink: 0;
     flex: 0 0 auto;
     /* asegura que cada tarjeta conserve su tamaño */
   }
 
-  .about-text {
-    margin-bottom: 24px;
+  /* Mismo tamaño de título que las otras secciones en móvil */
+  .section-title {
+    font-size: 1.8rem;
   }
 
-  .hobbies-title {
-    font-size: 1.3rem;
+  .about-text {
+    font-size: 1rem;
+    margin-bottom: 24px;
   }
 
   .hobbies-bubbles {
@@ -289,6 +321,13 @@
   .bubble {
     font-size: 0.9rem;
     padding: 8px 14px;
+  }
+}
+
+/* Celulares angostos: "CEO DEL CONSULTORIO" en Abril Fatface toca el borde */
+@media (max-width: 400px) {
+  .section-title {
+    font-size: 1.6rem;
   }
 }
 
@@ -318,6 +357,29 @@
   /* se recorre todo el ancho duplicado */
 }
 
+/* Escritorio (carrusel vertical): la columna de fotos se estira hasta el
+   final de la tarjeta de perfil de la izquierda en vez de cortarse donde
+   termina el texto. El viewport va en absoluto para que la pista de fotos
+   (muy alta) no empuje la altura de la sección. */
+@media (min-width: 1026px) {
+  .about-main {
+    align-self: stretch;
+  }
+
+  .about-right {
+    height: auto;
+    /* Igual al padding-bottom de .about-sidebar (respiro de la sombra):
+       así el borde inferior coincide con el de la tarjeta. */
+    margin-bottom: 10px;
+  }
+
+  .achievements-viewport {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+}
+
 /* Aplica la animación según el viewport */
 @media (min-width: 1024px) {
   .achievements-track {
@@ -337,5 +399,18 @@
     /* ajusta la velocidad (más grande = más lento) */
     animation-timing-function: linear;
     animation-iteration-count: infinite;
+  }
+
+  /* En fila el ancho debe ser fijo: un porcentaje sobre un track
+     `max-content` no tiene referencia. */
+  .achievement-card {
+    width: clamp(200px, 55vw, 260px);
+    margin: 0;
+  }
+
+  /* El fundido acompaña la dirección del carrusel (horizontal) */
+  .achievements-viewport {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   }
 }

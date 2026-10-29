@@ -16,26 +16,29 @@ export interface PageMeta {
   robots?: string;
 }
 
-/** Título ≤ 580px y descripción ≤ 155 caracteres (≈990px): así no se truncan en Google. */
+/** Nombre de la marca, tal como aparece en el título principal de la portada. */
+export const BRAND_NAME = 'Consultorio Bien-Estar';
+
+/** Título ≤ 60 caracteres (≈580px) y descripción ≤ 155 caracteres (≈990px): así no se truncan en Google. */
 export const DEFAULT_META: PageMeta = {
-  title: 'Psicóloga Clínica Online | Natalia Güechá · Bogotá y LATAM',
+  title: `Psicólogos Online y en Bogotá | ${BRAND_NAME}`,
   description:
-    'Psicóloga clínica online en español: terapia individual y de pareja con Natalia Güechá, ' +
-    'magíster en psicología clínica. Bogotá, Latinoamérica y España.',
+    `${BRAND_NAME}: psicólogos clínicos dirigidos por Natalia Güechá. ` +
+    'Terapia individual y de pareja, virtual o presencial en Bogotá.',
 };
 
 /** Metadatos por primer segmento de la URL (ver app-routing.module.ts). */
 export const ROUTE_META: Record<string, PageMeta> = {
   '': DEFAULT_META,
   producto: {
-    title: 'Servicio — Psicóloga Clínica Natalia Güechá',
+    title: `Servicio de psicología | ${BRAND_NAME}`,
     description:
-      'Detalle del servicio: qué incluye, precio en pesos colombianos, psicóloga que lo atiende, ' +
+      'Detalle del servicio: qué incluye, precio en pesos colombianos, psicólogo que lo atiende, ' +
       'disponibilidad en calendario y pago en línea.',
   },
   'pago-resultado': {
-    title: 'Resultado del pago — Psicóloga Clínica Natalia Güechá',
-    description: 'Confirmación de la transacción realizada en bienestarconnataliaguecha.com.',
+    title: `Resultado del pago | ${BRAND_NAME}`,
+    description: `Confirmación de la transacción realizada en el sitio del ${BRAND_NAME}.`,
     robots: 'noindex, nofollow',
   },
 };

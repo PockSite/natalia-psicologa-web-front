@@ -1,6 +1,13 @@
 <!-- 6. PROYECTOS -->
 <div class="projects-section" id="proyectos">
-  <h2 id="titulo-proyecto" class="section-title2">SERVICIOS</h2>
+  <!-- Encabezado: mismo patrón que "Quiénes te acompañan" (título + párrafo centrados) -->
+  <header class="projects-head">
+    <h2 id="titulo-proyecto" class="section-title2" appRevealOnScroll>Tenemos estos servicios para ti</h2>
+    <p class="projects-lead">
+      Agenda tu cita virtual o adquiere recursos digitales para acompañar tu proceso
+      a tu ritmo, desde donde estés.
+    </p>
+  </header>
 
   <!-- Loader mientras se cargan los productos del backend -->
   <div class="loader-wrapper" *ngIf="isLoading">
@@ -92,21 +99,35 @@
         </span>
       </div>
 
-      <div class="project-card" *ngFor="let project of pagedProjects; let i = index"
-        (click)="goToProjectSection(project)"
-        [class.active]="selectedProject === project"
-        [style.animation-delay]="i * 0.1 + 's'">
+      <!-- Mosaico de tarjetas: el marco claro y las líneas entre tarjetas
+           pertenecen a este contenedor, no a cada tarjeta. En celular es una
+           sola columna de 3 tarjetas por página; también se puede deslizar.
+           Con varias páginas, el mosaico reserva siempre las filas de una página
+           completa: una última página incompleta deja huecos vacíos en vez de
+           estirar sus tarjetas. -->
+      <div class="cards-grid" [ngClass]="'dir-' + pageDirection"
+        [class.is-paged]="totalPages > 1"
+        (touchstart)="onGridTouchStart($event)" (touchend)="onGridTouchEnd($event)">
+        <div class="project-card" *ngFor="let project of pagedProjects; let i = index"
+          role="button" tabindex="0"
+          (click)="goToProjectSection(project)"
+          (keydown.enter)="goToProjectSection(project)"
+          (keydown.space)="goToProjectSection(project); $event.preventDefault()"
+          [class.active]="selectedProject === project"
+          [attr.aria-pressed]="selectedProject === project"
+          [style.animation-delay]="i * 0.07 + 's'">
 
-        <div class="project-image">
-          <img [src]="project.image" alt="proyecto">
+          <div class="project-image">
+            <img [src]="project.image" [alt]="project.name" loading="lazy">
 
-          <div class="type-badge" [ngClass]="project.type.code">
-            <i class="fas" [ngClass]="project.type.code === 'libro' ? 'fa-shopping-bag' : 'fa-calendar-check'"></i>
-          </div>
+            <div class="type-badge" [ngClass]="project.type.code">
+              <i class="fas" [ngClass]="project.type.code === 'libro' ? 'fa-shopping-bag' : 'fa-calendar-check'"></i>
+            </div>
 
-          <div class="overlay">
-            <h3>{{ project.name | slice:0:30 }}{{ project.name.length > 30 ? '...' : '' }}</h3>
-            <p>{{ project.short }}</p>
+            <div class="overlay">
+              <h3 [title]="project.name">{{ project.name }}</h3>
+              <p>{{ project.short }}</p>
+            </div>
           </div>
         </div>
       </div>

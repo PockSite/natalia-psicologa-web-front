@@ -1,14 +1,21 @@
 <!-- 8. CONTÁCTAME -->
 <div class="contact-section" id="contacto">
-  <h2 class="section-title2">Contáctame</h2>
+  <!-- Encabezado: mismo patrón que servicios (título + párrafo centrados) -->
+  <header class="contact-head">
+    <h2 class="section-title2" appRevealOnScroll>Contáctanos</h2>
+    <p class="contact-lead">
+      ¿Quieres una consulta? Déjanos tus datos y envíanos tu mensaje por WhatsApp,
+      o escríbenos por el canal que prefieras.
+    </p>
+  </header>
+
   <div class="contact-container">
     <div class="contact-info">
-      <h3>¿Quieres una consulta?</h3>
-      <p>Estoy disponible para colaborarte con el mejor acompañamiento que puedes tener. ¡Deja tus datos!</p>
-
       <div class="contact-methods">
         <div class="contact-method" *ngFor="let method of contactMethods">
-          <i [class]="method.icon" aria-hidden="true"></i>
+          <span class="contact-method-icon" aria-hidden="true">
+            <i [class]="method.icon"></i>
+          </span>
           <div>
             <h4>{{ method.title }}</h4>
             <p>
@@ -20,8 +27,9 @@
       </div>
 
       <div class="social-links">
-        <a [href]="social.url" target="_blank" class="social-link" *ngFor="let social of socialLinks">
-          <i [class]="social.icon"></i>
+        <a [href]="social.url" target="_blank" rel="noopener" class="social-link" *ngFor="let social of socialLinks"
+           [attr.aria-label]="social.label">
+          <i [class]="social.icon" aria-hidden="true"></i>
         </a>
       </div>
     </div>
@@ -29,19 +37,19 @@
     <div class="contact-form">
       <form (ngSubmit)="enviarWhatsApp()">
         <label class="form-group">
-          <input type="text" [(ngModel)]="form.name" name="name" placeholder="Tu nombre" required>
+          <input type="text" [(ngModel)]="form.name" name="name" placeholder="Tu nombre" aria-label="Tu nombre" required>
         </label>
 
         <label class="form-group">
-          <input type="email" [(ngModel)]="form.email" name="email" placeholder="Tu email" required>
+          <input type="email" [(ngModel)]="form.email" name="email" placeholder="Tu email" aria-label="Tu email" required>
         </label>
 
         <label class="form-group">
-          <input type="text" [(ngModel)]="form.subject" name="subject" placeholder="Asunto" required>
+          <input type="text" [(ngModel)]="form.subject" name="subject" placeholder="Asunto" aria-label="Asunto" required>
         </label>
 
         <label class="form-group">
-          <textarea [(ngModel)]="form.message" name="message" placeholder="Tu mensaje" rows="5" required></textarea>
+          <textarea [(ngModel)]="form.message" name="message" placeholder="Tu mensaje" aria-label="Tu mensaje" rows="5" required></textarea>
         </label>
 
         <button type="submit" class="btn-submit">
