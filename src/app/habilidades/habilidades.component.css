@@ -7,10 +7,12 @@
   box-sizing: border-box;
   width: 100%;
   padding: 60px 40px 100px;
-  /* Mismo tono que el papel de la ilustración (#dbd4d2): si en algún ancho
-     quedara un borde sin cubrir, no se nota ningún cambio de color. */
+  /* Mismo tono que el papel de la ilustración: el crema de servicios
+     (--color-main2). La ilustración se recoloreó a ese mismo tono
+     (ilustracion-10-crema), así que si en algún ancho quedara un borde sin
+     cubrir, no se nota ningún cambio de color. */
   background-color: var(--color-paper-bg);
-  --color-paper-bg: #dbd4d2;
+  --color-paper-bg: var(--color-main2);
 }
 
 /* === DECORACIÓN DE FONDO === */
@@ -29,7 +31,7 @@
      Capa 2: la ilustración con el mismo tamaño de siempre (120vw × 1900px). */
   background-image:
     linear-gradient(to bottom, transparent 1230px, var(--color-paper-bg) 1230px),
-    url('../../assets/images/ilustracion-10-w2400.webp');
+    url('../../assets/images/ilustracion-10-crema-w2400.webp');
   background-size: 100% 100%, 100% 1900px;
   background-position: center top, center top;
   background-repeat: no-repeat;
@@ -69,19 +71,18 @@
 }
 
 /* === TARJETAS ===
-   Superficie crema lisa sobre el papel: el contraste lo da el tono y una
-   sombra amplia y suave, no la decoración. */
+   Mismo fondo y sombra que la ficha de detalle de servicios (.project-detail):
+   gris rosado sobre el papel crema, con la sombra amplia que la despega. */
 .card-modern {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   padding: 50px 36px 52px;
-  background-color: var(--color-main2);
-  border: 1px solid rgba(var(--color-main-dark-rgb), 0.08);
+  background-color: var(--color-border);
+  border: 1px solid rgba(var(--color-main-dark-rgb), 0.1);
   border-radius: 24px;
-  box-shadow: 0 1px 2px rgba(var(--color-main-dark-rgb), 0.05),
-    0 18px 40px -18px rgba(var(--color-main-dark-rgb), 0.28);
+  box-shadow: 0 15px 40px rgba(var(--color-black-rgb), 0.25);
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
@@ -104,8 +105,8 @@
 .card-modern.visible:hover {
   transform: translateY(-4px);
   transition-delay: 0s;
-  box-shadow: 0 1px 2px rgba(var(--color-main-dark-rgb), 0.05),
-    0 24px 48px -18px rgba(var(--color-main-dark-rgb), 0.34);
+  /* La misma sombra, un poco más honda al levantarse */
+  box-shadow: 0 20px 48px rgba(var(--color-black-rgb), 0.3);
 }
 
 /* === ICONO === */
@@ -163,7 +164,7 @@
        del papel, así el fondo cubre toda la sección sin que se note la unión. */
     background-image:
       linear-gradient(to bottom, transparent 900px, var(--color-paper-bg) 900px),
-      url('../../assets/images/ilustracion-10-w2400.webp');
+      url('../../assets/images/ilustracion-10-crema-w2400.webp');
     background-size: 100% 100%, auto 2800px;
     background-position: center top, center -934px;
   }

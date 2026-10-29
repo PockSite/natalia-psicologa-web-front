@@ -44,9 +44,9 @@ ${this.form.message}
   ];
 
   socialLinks = [
-    { icon: 'fab fa-linkedin', url: 'https://www.linkedin.com/in/natalia-güechá-nieto-91a636244/' },
-    { icon: 'fas fa-at', url: 'mailto:consultas@bienestarconnataliaguecha.com' },
-    { icon: 'fab fa-instagram', url: 'https://www.instagram.com/psicologa.nataliaguecha/' },
-    { icon: 'fab fa-tiktok', url: 'https://www.tiktok.com/@psicologa.nataliaguecha' }
+    { icon: 'fab fa-linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/natalia-güechá-nieto-91a636244/' },
+    { icon: 'fas fa-at', label: 'Correo', url: 'mailto:consultas@bienestarconnataliaguecha.com' },
+    { icon: 'fab fa-instagram', label: 'Instagram', url: 'https://www.instagram.com/psicologa.nataliaguecha/' },
+    { icon: 'fab fa-tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@psicologa.nataliaguecha' }
   ];
 }

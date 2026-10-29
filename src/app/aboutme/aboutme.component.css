@@ -1,8 +1,10 @@
-/* El host ocupa todo el ancho y pinta el mismo vino liso: así, en pantallas
-   más anchas que el contenedor (1400px), los laterales no muestran otro color. */
+/* El host ocupa todo el ancho y pinta el mismo crema liso: así, en pantallas
+   más anchas que el contenedor (1400px), los laterales no muestran otro color.
+   Es el crema de servicios (projects); el vino pasó a "Quiénes te acompañan",
+   que va justo antes: servicios (crema) → equipo (vino) → sobre mí (crema). */
 :host {
   display: block;
-  background: var(--color-main);
+  background: var(--color-main2);
 }
 
 /* Layout principal */
@@ -12,8 +14,8 @@
   padding: 90px 50px;
   align-items: flex-start;
   /* Fondo liso: sin degradados que dejaban zonas más claras/oscuras */
-  background: var(--color-main);
-  color: var(--color-text2);
+  background: var(--color-main2);
+  color: var(--color-main-dark);
   max-width: 1400px;
   margin: 0 auto;
   width: 100%;
@@ -70,7 +72,7 @@
   font-weight: 900;
   line-height: 1.15;
   letter-spacing: 1px;
-  color: var(--color-main2);
+  color: var(--color-main-dark);
   text-transform: uppercase;
 }
 
@@ -91,7 +93,8 @@
   line-height: 1.8;
   /* Alineado a la izquierda: el justificado abría "ríos" entre palabras */
   text-align: left;
-  color: var(--color-text2);
+  /* Mismo tono que los párrafos introductorios de servicios (.projects-lead) */
+  color: var(--color-main-soft);
 }
 
 /* ---- Hobbies ---- */
@@ -108,7 +111,7 @@
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(var(--color-text2-rgb), 0.85);
+  color: var(--color-main);
 }
 
 .hobbies-bubbles {
@@ -117,12 +120,14 @@
   gap: 10px;
 }
 
-/* Chips de vidrio sobre el vino: crema translúcido con filo suave. No son
-   interactivos, así que no tienen hover que sugiera lo contrario. */
+/* Chips blancos sobre el crema, como los índices de servicios pero con filo
+   fino: no son interactivos, así que no deben parecer botones ni tienen
+   hover que sugiera lo contrario. */
 .bubble {
-  background: rgba(var(--color-text2-rgb), 0.12);
-  border: 1px solid rgba(var(--color-text2-rgb), 0.3);
-  color: var(--color-main2);
+  background: var(--color-white);
+  border: 1px solid rgba(var(--color-main-dark-rgb), 0.16);
+  box-shadow: 0 4px 12px -6px rgba(var(--color-main-dark-rgb), 0.25);
+  color: var(--color-main-dark);
   padding: 9px 16px;
   border-radius: 50px;
   font-size: 0.92rem;
@@ -133,7 +138,7 @@
 }
 
 .bubble i {
-  color: var(--color-main2);
+  color: var(--color-main);
   opacity: 0.85;
   font-size: 0.85em;
 }
@@ -189,13 +194,13 @@
 /* Las fotos ocupan el ancho de su columna (antes: 260px fijos flotando en
    medio de ~450px de vino), con proporción cuadrada. */
 .achievement-card {
-  background: var(--color-main2);
+  background: var(--color-border);
   border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 12px 28px -10px rgba(var(--color-black-rgb), 0.45);
-  border: 1px solid rgba(var(--color-text2-rgb), 0.18);
+  box-shadow: 0 12px 28px -10px rgba(var(--color-main-dark-rgb), 0.4);
+  border: 1px solid rgba(var(--color-main-dark-rgb), 0.12);
   transition: box-shadow 0.4s ease, border-color 0.4s ease;
   flex: 0 0 auto;
   width: min(100%, 360px);
@@ -210,8 +215,8 @@
 }
 
 .achievement-card:hover {
-  border-color: rgba(var(--color-text2-rgb), 0.6);
-  box-shadow: 0 16px 32px -10px rgba(var(--color-black-rgb), 0.55);
+  border-color: rgba(var(--color-main-dark-rgb), 0.35);
+  box-shadow: 0 16px 32px -10px rgba(var(--color-main-dark-rgb), 0.5);
 }
 
 .achievement-image {

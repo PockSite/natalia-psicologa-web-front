@@ -1,6 +1,9 @@
 /* ============================================================
    Sección "Quiénes te acompañan"
    Tokens locales derivados de la paleta global (styles.css).
+   La composición es el espejo de la sección de servicios (projects):
+   panel con el listado a la izquierda y ficha de detalle a la derecha.
+   La ficha no lleva tarjeta: foto con marco desplazado y texto sobre el vino.
    ============================================================ */
 :host {
   /* Alias semanticos de la paleta global (styles.css): esta seccion no define
@@ -12,15 +15,23 @@
   --psy-cream: var(--color-main2);
   --psy-coral: var(--color-second);
   --psy-line: rgba(var(--color-main-dark-rgb), 0.14);
+  /* Texto sobre el fondo vino: los mismos tonos que usaba "Sobre mí"
+     cuando era la sección vino del sitio. */
+  --psy-on-dark: var(--color-main2);
+  --psy-on-dark-soft: var(--color-text2);
+  --psy-on-dark-line: rgba(var(--color-text2-rgb), 0.22);
 
   display: block;
 }
 
+/* Mismo padding que .projects-section: las dos secciones van seguidas
+   y así sus contenedores quedan alineados. Fondo vino liso, el mismo que
+   usaba "Sobre mí": servicios (crema) → equipo (vino) → sobre mí (crema). */
 .psy {
   position: relative;
-  padding: 100px 50px;
-  background:var(--color-border);
-  color: var(--psy-ink);
+  padding: 80px 20px;
+  background: var(--color-main);
+  color: var(--psy-on-dark-soft);
   font-family: var(--font-text);
   overflow: hidden;
 }
@@ -50,7 +61,7 @@
    título en mayúsculas, centrado, y párrafo introductorio centrado debajo. */
 .psy-head {
   max-width: 760px;
-  margin: 0 auto 64px;
+  margin: 0 auto 50px;
   text-align: center;
 }
 
@@ -67,34 +78,17 @@
   transform: translateY(0);
 }
 
-.psy-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 14px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--psy-wine);
-}
-
-.psy-rule {
-  width: 42px;
-  height: 2px;
-  background: var(--psy-coral);
-  border-radius: 2px;
-}
-
 .psy-title {
   margin: 0 0 20px;
   font-family: var(--font-title);
-  font-size: 2.5rem;
+  /* Igual que .section-title2 de servicios: un renglón que se ajusta al ancho */
+  font-size: min(2.5rem, 3.4vw);
+  white-space: nowrap;
   font-weight: 900;
   line-height: 1.2;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: var(--psy-ink);
+  color: var(--psy-on-dark);
 }
 
 .psy-lead {
@@ -102,20 +96,21 @@
   margin: 0 auto;
   font-size: 1.1rem;
   line-height: 1.75;
-  color: var(--psy-ink-soft);
+  color: var(--psy-on-dark-soft);
 }
 
 /* ── Escenario del carrusel ── */
+/* Mismas proporciones que .projects-container (ficha 2 : listado 1.2),
+   con las columnas invertidas. */
 .psy-stage {
-  display: grid;
-  grid-template-columns: 3fr 4fr 5fr;
-  gap: 44px;
+  display: flex;
+  gap: 40px;
   align-items: stretch;
   opacity: 0;
   transform: translateY(36px);
   transition: opacity 0.9s ease 0.15s, transform 0.9s ease 0.15s;
   outline: none;
-  border-radius: 24px;
+  border-radius: 20px;
 }
 
 .psy.is-visible .psy-stage {
@@ -125,109 +120,70 @@
 
 /* El contenedor es focusable para navegar con flechas: el foco debe verse. */
 .psy-stage:focus-visible {
-  outline: 2px solid var(--psy-wine);
+  outline: 2px solid var(--psy-on-dark);
   outline-offset: 14px;
 }
 
-/* ── Columna izquierda: contador + miniaturas ── */
-.psy-meta {
+/* Con una sola psicóloga no hay panel: la ficha se centra sola. */
+.psy-stage.is-single .psy-detail {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ── Panel izquierdo: solo el mosaico de fotos + controles ── */
+/* Ancho fijo al de la rejilla: la ficha se queda con el resto del espacio. */
+.psy-panel {
+  --psy-thumb-size: 112px;
+  --psy-thumb-gap: 14px;
+
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
   min-width: 0;
 }
 
-.psy-counter {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  font-variant-numeric: tabular-nums;
-}
-
-.psy-counter-current {
-  font-family: var(--font-title);
-  font-size: 3.2rem;
-  line-height: 1;
-  color: var(--psy-coral);
-}
-
-.psy-counter-sep,
-.psy-counter-total {
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--psy-ink-soft);
-}
-
-.psy-vertical {
-  margin: 18px 0 0;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--psy-ink-soft);
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  align-self: flex-start;
-}
-
+/* Mosaico del equipo: baldosas pequeñas, separadas y redondeadas,
+   en dos columnas fijas. */
 .psy-thumbs {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, var(--psy-thumb-size));
+  grid-auto-rows: var(--psy-thumb-size);
+  gap: var(--psy-thumb-gap);
 }
 
 .psy-thumb {
   position: relative;
-  width: 72px;
-  height: 92px;
+  display: block;
+  width: 100%;
+  height: 100%;
   padding: 0;
   border: 0;
-  border-radius: 14px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(var(--color-black-rgb), 0.3);
   overflow: hidden;
   cursor: pointer;
-  background: var(--psy-blush);
-  box-shadow: 0 6px 18px rgba(var(--color-main-dark-rgb), 0.16);
-  transition: transform 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
-  filter: saturate(0.75);
+  /* Fondo vino: las fotos apagadas se funden con la sección en vez de
+     verse lavadas sobre crema. */
+  background: var(--psy-ink);
+  isolation: isolate;
+  font: inherit;
+  text-align: left;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-.psy-thumb::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 14px;
-  border: 2px solid transparent;
-  transition: border-color 0.35s ease;
-}
-
-.psy-thumb:hover,
-.psy-thumb:focus-visible {
-  transform: translateY(-4px);
-  filter: saturate(1);
-  box-shadow: 0 12px 26px rgba(var(--color-main-dark-rgb), 0.24);
-}
-
-.psy-thumb:hover::after,
-.psy-thumb:focus-visible::after {
-  border-color: var(--psy-coral);
-}
-
-.psy-thumb:focus-visible {
-  outline: 2px solid var(--psy-wine);
-  outline-offset: 3px;
-}
-
+/* Las no escogidas se ven apagadas y desaturadas; la escogida, a color. */
 .psy-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 25%;
   display: block;
-}
-
-/* Lista completa del equipo: solo existe en celular. */
-.psy-thumbs-all {
-  display: none;
+  opacity: 0.6;
+  filter: saturate(0.75);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease, opacity 0.35s ease;
 }
 
 .psy-thumb-initials {
@@ -237,14 +193,193 @@
   width: 100%;
   height: 100%;
   font-family: var(--font-title);
-  font-size: 1.4rem;
-  color: var(--psy-wine);
+  font-size: 1.8rem;
+  color: var(--psy-on-dark);
+  opacity: 0.6;
+  transition: opacity 0.35s ease;
 }
 
-/* ── Columna central: foto principal ── */
+/* Anillo interior: marca hover (fino) y la escogida (crema, más grueso).
+   Sobre el fondo vino el anillo vino no se distinguía; el crema sí. */
+.psy-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0 transparent;
+  transition: box-shadow 0.35s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.psy-thumb:hover img,
+.psy-thumb:focus-visible img {
+  opacity: 1;
+  filter: saturate(1);
+  transform: scale(1.05);
+}
+
+.psy-thumb:hover .psy-thumb-initials,
+.psy-thumb:focus-visible .psy-thumb-initials,
+.psy-thumb.is-active .psy-thumb-initials {
+  opacity: 1;
+}
+
+.psy-thumb:hover::after {
+  box-shadow: inset 0 0 0 2px rgba(var(--color-text2-rgb), 0.6);
+}
+
+.psy-thumb.is-active img {
+  opacity: 1;
+  filter: saturate(1);
+  transform: none;
+}
+
+.psy-thumb.is-active::after {
+  box-shadow: inset 0 0 0 3px var(--psy-on-dark);
+}
+
+/* Foco por teclado: segundo anillo blanco por dentro del de selección */
+.psy-thumb:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: -8px;
+}
+
+/* Velo con nombre y enfoque: mismo degradado vino que las tarjetas de servicios */
+.psy-thumb-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 24px 10px 9px;
+  background: linear-gradient(
+    to top,
+    rgba(var(--color-main-dark-rgb), 0.92) 0%,
+    rgba(var(--color-main-dark-rgb), 0.55) 55%,
+    transparent 100%
+  );
+}
+
+.psy-thumb-name {
+  color: var(--psy-cream);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 0 2px 4px rgba(var(--color-black-rgb), 0.5);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* En una baldosa de este tamaño el enfoque no se alcanza a leer:
+   ya aparece completo en la ficha. */
+.psy-thumb-role {
+  display: none;
+}
+
+/* ── Controles: la píldora de la paginación de servicios, en versión
+   vidrio sobre vino (mismo tratamiento que tenían los chips de "Sobre mí"). */
+.psy-controls {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(var(--color-text2-rgb), 0.1);
+  border: 1px solid rgba(var(--color-text2-rgb), 0.3);
+}
+
+.psy-counter {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 64px;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.psy-counter-current {
+  font-family: var(--font-title);
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--psy-on-dark);
+}
+
+.psy-counter-sep,
+.psy-counter-total {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(var(--color-text2-rgb), 0.75);
+}
+
+.psy-arrow,
+.psy-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.9rem;
+  background: transparent;
+  color: var(--psy-on-dark);
+  border: 1px solid rgba(var(--color-text2-rgb), 0.35);
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.psy-arrow:hover,
+.psy-play:hover {
+  background: rgba(var(--color-text2-rgb), 0.14);
+  border-color: var(--psy-on-dark);
+}
+
+/* Flecha principal invertida: crema con icono vino */
+.psy-arrow-primary {
+  background: var(--psy-on-dark);
+  border-color: var(--psy-on-dark);
+  color: var(--psy-ink);
+}
+
+.psy-arrow-primary:hover {
+  background: var(--color-white);
+  border-color: var(--color-white);
+}
+
+.psy-arrow:focus-visible,
+.psy-play:focus-visible {
+  outline: 2px solid var(--psy-on-dark);
+  outline-offset: 2px;
+}
+
+/* ── Ficha derecha: foto + información ── */
+/* Sin tarjeta: la foto redondeada con su marco desplazado y el texto
+   directamente sobre el vino, a su derecha. */
+.psy-detail {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  column-gap: 64px;
+  /* Aire para el marco desplazado, que sobresale por abajo */
+  padding-bottom: 22px;
+}
+
+/* Retrato 4:5 con un suelo de alto para pantallas medianas. */
 .psy-photo-frame {
   position: relative;
-  min-height: 480px;
+  aspect-ratio: 4 / 5;
+  min-height: 440px;
 }
 
 /* Marco desplazado detrás de la foto: da profundidad sin cargar la composición. */
@@ -252,7 +387,7 @@
   position: absolute;
   inset: 22px -22px -22px 22px;
   border-radius: 26px;
-  border: 1.5px solid var(--psy-wine);
+  border: 1.5px solid var(--psy-on-dark);
   opacity: 0.35;
   pointer-events: none;
 }
@@ -263,7 +398,7 @@
   border-radius: 26px;
   overflow: hidden;
   background: var(--psy-blush);
-  box-shadow: 0 26px 60px rgba(var(--color-main-dark-rgb), 0.28);
+  box-shadow: 0 26px 60px rgba(var(--color-black-rgb), 0.35);
 }
 
 .psy-photo {
@@ -272,6 +407,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 25%;
   display: block;
   will-change: transform, opacity;
 }
@@ -286,19 +422,16 @@
   background: var(--psy-blush);
 }
 
-/* ── Columna derecha: información ── */
+/* Información: el texto se desliza en horizontal; el recorte evita que
+   la ficha saliente pise la foto. El padding mínimo evita cortar los
+   remates de la tipografía del nombre. */
 .psy-info {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 36px;
+  justify-content: center;
   min-width: 0;
-}
-
-.psy-info-text {
-  padding-top: 24px;
-  /* Suelo de alto para que el cambio de ficha no encoja la columna. */
-  min-height: 280px;
+  padding: 8px 4px;
+  overflow: hidden;
 }
 
 /* Las fichas se apilan en la misma celda: durante la transición conviven la que
@@ -312,56 +445,67 @@
   will-change: transform, opacity;
 }
 
+/* Etiqueta superior: mismo tratamiento que .detail-type-badge de servicios */
 .psy-role {
-  margin: 0 0 10px;
-  font-size: 0.92rem;
+  margin: 0 0 12px;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--psy-wine);
+  color: rgba(var(--color-text2-rgb), 0.75);
 }
 
 .psy-name {
-  margin: 0 0 22px;
+  margin: 0 0 28px;
   font-family: var(--font-title);
-  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-size: clamp(2.2rem, 3.6vw, 3.4rem);
   font-weight: 400;
-  line-height: 1.15;
-  color: var(--psy-ink);
+  line-height: 1.12;
+  color: var(--psy-on-dark);
   max-inline-size: 16ch;
 }
 
+/* Experiencia: número grande y etiqueta corta, separados del nombre por
+   una línea fina. */
 .psy-years {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 0 32px;
+  margin: 0 0 24px;
   padding-top: 20px;
-  border-top: 1px solid var(--psy-line);
+  border-top: 1px solid var(--psy-on-dark-line);
 }
 
 .psy-years-number {
   font-family: var(--font-title);
   font-size: 2.4rem;
   line-height: 1;
-  color: var(--psy-coral);
+  color: var(--psy-on-dark);
 }
 
 .psy-years-label {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   line-height: 1.4;
-  color: var(--psy-ink-soft);
+  color: var(--psy-on-dark-soft);
   max-inline-size: 14ch;
 }
 
 .psy-description {
-  margin: 0 0 20px;
+  margin: 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--psy-on-dark-line);
   font-size: 1rem;
-  line-height: 1.6;
-  color: var(--psy-ink-soft);
-  max-inline-size: 46ch;
+  line-height: 1.85;
+  color: var(--psy-on-dark-soft);
+  max-inline-size: 54ch;
   text-align: justify;
   text-justify: inter-word;
+}
+
+/* Con experiencia, la línea ya la pone .psy-years: sin doble separador. */
+.psy-years + .psy-description {
+  padding-top: 0;
+  border-top: 0;
 }
 
 /* ── Botones de contacto ── */
@@ -411,86 +555,32 @@
   outline-offset: 3px;
 }
 
-/* ── Controles del carrusel ── */
-.psy-controls {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.psy-nav {
-  display: flex;
-  gap: 10px;
-}
-
-.psy-arrow,
-.psy-play {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  cursor: pointer;
-  font-size: 1rem;
-  background: transparent;
-  color: var(--psy-ink);
-  border: 1.5px solid var(--psy-line);
-  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-}
-
-.psy-arrow:hover,
-.psy-play:hover {
-  background: var(--psy-blush);
-  border-color: var(--psy-wine);
-  transform: translateY(-2px);
-}
-
-.psy-arrow-primary {
-  background: var(--psy-wine);
-  border-color: var(--psy-wine);
-  color: var(--color-text2);
-}
-
-.psy-arrow-primary:hover {
-  background: var(--psy-ink);
-  border-color: var(--psy-ink);
-}
-
-.psy-arrow:focus-visible,
-.psy-play:focus-visible {
-  outline: 2px solid var(--psy-wine);
-  outline-offset: 3px;
-}
-
-/* Barra de avance del cambio automático */
-.psy-progress {
-  flex: 1;
-  height: 3px;
-  min-width: 60px;
-  border-radius: 3px;
-  background: var(--psy-line);
-  overflow: hidden;
-}
-
-.psy-progress-fill {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: var(--psy-coral);
-  transition: width 0.12s linear;
-}
-
 /* ── Estados de carga y vacío ── */
 .psy-skeleton {
+  display: flex;
+  gap: 40px;
+  align-items: stretch;
+}
+
+/* Mismo ancho que la rejilla de miniaturas (2 × 112px + 14px). */
+.psy-skeleton-panel {
+  flex: 0 0 238px;
+  align-self: center;
+  min-height: 364px;
+  border-radius: 16px;
+}
+
+.psy-skeleton-card {
+  flex: 1;
   display: grid;
-  grid-template-columns: 4fr 5fr;
-  gap: 44px;
+  grid-template-columns: 5fr 6fr;
+  gap: 64px;
   align-items: center;
 }
 
 .psy-skeleton-photo {
-  height: 480px;
+  height: 100%;
+  min-height: 560px;
   border-radius: 26px;
 }
 
@@ -509,9 +599,10 @@
 .psy-skeleton-line.long { width: 80%; height: 42px; }
 .psy-skeleton-line.medium { width: 55%; }
 
+.psy-skeleton-panel,
 .psy-skeleton-photo,
 .psy-skeleton-line {
-  background: linear-gradient(90deg, rgba(var(--color-main-rgb), 0.10) 25%, rgba(var(--color-main-rgb), 0.18) 37%, rgba(var(--color-main-rgb), 0.10) 63%);
+  background: linear-gradient(90deg, rgba(var(--color-text2-rgb), 0.08) 25%, rgba(var(--color-text2-rgb), 0.16) 37%, rgba(var(--color-text2-rgb), 0.08) 63%);
   background-size: 400% 100%;
   animation: psy-shimmer 1.4s ease infinite;
 }
@@ -524,60 +615,75 @@
 .psy-empty {
   margin: 0;
   font-size: 1.05rem;
-  color: var(--psy-ink-soft);
+  color: var(--psy-on-dark-soft);
+  text-align: center;
 }
 
 /* ============================================================
    Responsive
    ============================================================ */
 
-/* Tablet: foto y texto lado a lado, meta en una fila superior */
+/* Tablet: el panel sigue a la izquierda con miniaturas algo menores; dentro
+   de la ficha la foto pasa arriba y el texto abajo. */
 @media (max-width: 1024px) {
-  .psy {
-    padding: 72px 30px;
+  /* La ficha apilada es alta: el mosaico arranca arriba, junto a la foto. */
+  .psy-panel {
+    --psy-thumb-size: 96px;
+    --psy-thumb-gap: 12px;
+
+    justify-content: flex-start;
   }
 
-  .psy-head {
-    margin-bottom: 44px;
+  .psy-detail {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 48px;
+    padding-bottom: 0;
   }
 
-  .psy-stage {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      'meta meta'
-      'photo info';
-    gap: 32px;
+  /* El marco desplazado necesita su margen a la derecha para no cortarse. */
+  .psy-photo-frame {
+    aspect-ratio: auto;
+    min-height: 0;
+    height: 420px;
+    margin-right: 22px;
   }
 
-  .psy-meta {
-    grid-area: meta;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+  .psy-info {
+    justify-content: flex-start;
   }
 
-  .psy-photo-frame { grid-area: photo; min-height: 420px; }
-  .psy-info { grid-area: info; }
+  .psy-skeleton-panel {
+    flex-basis: 204px;
+    min-height: 312px;
+  }
 
-  /* En horizontal la etiqueta vertical sobra y rompe la línea del contador. */
-  .psy-vertical { display: none; }
+  .psy-skeleton-card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
 
-  .psy-info-text {
-    padding-top: 0;
-    min-height: 300px;
+  .psy-skeleton-photo {
+    min-height: 400px;
   }
 }
 
-/* Móvil: todo apilado: foto, equipo completo y luego la ficha */
+/* Móvil: todo apilado: equipo completo arriba (miniaturas) y la ficha debajo,
+   así al tocar una foto la ficha aparece justo a continuación. */
 @media (max-width: 768px) {
   .psy {
     padding: 56px 20px;
+  }
+
+  .psy-head {
+    margin-bottom: 36px;
   }
 
   /* Mismo tamaño que .section-title2 en móvil en el resto del sitio */
   .psy-title {
     font-size: 1.8rem;
     letter-spacing: 2px;
+    white-space: normal;
+    text-wrap: balance;
   }
 
   .psy-lead {
@@ -585,96 +691,119 @@
   }
 
   .psy-stage {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      'photo'
-      'meta'
-      'info';
-    gap: 28px;
+    flex-direction: column;
+    gap: 24px;
   }
 
-  .psy-photo-frame {
-    min-height: 0;
-    aspect-ratio: 4 / 5;
+  /* El equipo en una sola fila: centrada si cabe y, si no, deslizable en
+     horizontal como un carrusel. La fila llega hasta los bordes de la
+     pantalla (margen negativo = padding de .psy) para que la miniatura
+     cortada en el borde indique que hay más. El padding vertical deja
+     aire a la sombra y a la miniatura activa, que sube un poco. */
+  .psy-panel {
+    align-self: stretch;
   }
 
-  /* En móvil el marco decorativo se saldría del viewport. */
-  .psy-photo-deco {
-    inset: 16px -12px -16px 16px;
-  }
-
-  .psy-info-text {
-    padding-top: 0;
-    min-height: 0;
-  }
-
-  /* Entre la foto y la ficha solo va la fila de miniaturas: la miniatura
-     resaltada ya indica cuál se está viendo, así que el contador sobra. */
-  .psy-meta {
-    justify-content: center;
-  }
-
-  .psy-counter,
-  .psy-thumbs-rest { display: none; }
-
-  /* Todo el equipo a la vista, sin scroll: si no cabe en una fila, baja
-     a la siguiente, siempre centrado. El padding deja aire a la miniatura
-     activa, que sube un poco. */
-  .psy-thumbs-all {
+  .psy-thumbs {
+    align-self: stretch;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
     gap: 10px;
-    width: 100%;
-    padding-top: 6px;
+    margin: 0 -20px;
+    padding: 8px 20px 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
+
+  .psy-thumbs::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Márgenes automáticos: centran la fila cuando sobra espacio y se
+     anulan solos cuando hay que deslizar (justify-content: center
+     cortaría la primera miniatura). */
+  .psy-thumb:first-child { margin-left: auto; }
+  .psy-thumb:last-child { margin-right: auto; }
 
   .psy-thumb {
     flex: 0 0 auto;
     width: 64px;
     height: 82px;
+    scroll-snap-align: center;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(var(--color-black-rgb), 0.25);
   }
 
-  .psy-thumbs-all .psy-thumb {
-    transition: transform 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease, opacity 0.35s ease;
+  .psy-thumb-overlay { display: none; }
+  .psy-thumb-initials { font-size: 1.4rem; }
+
+  .psy-thumb:hover img,
+  .psy-thumb:focus-visible img {
+    transform: none;
   }
 
-  .psy-thumbs-all .psy-thumb:not(.is-active) {
-    opacity: 0.6;
-  }
-
-  /* La psicóloga que se está viendo: a color, elevada y con marco vino. */
-  .psy-thumbs-all .psy-thumb.is-active {
-    opacity: 1;
-    filter: saturate(1);
+  /* La psicóloga que se está viendo: a color, elevada y con marco crema. */
+  .psy-thumb:hover,
+  .psy-thumb:focus-visible,
+  .psy-thumb.is-active {
     transform: translateY(-4px);
-    box-shadow: 0 12px 26px rgba(var(--color-main-dark-rgb), 0.28);
+    box-shadow: 0 12px 26px rgba(var(--color-black-rgb), 0.4);
   }
 
-  .psy-thumbs-all .psy-thumb.is-active::after {
-    border: 3px solid var(--psy-wine);
+  .psy-thumb:focus-visible {
+    outline: 2px solid var(--psy-on-dark);
+    outline-offset: 3px;
   }
 
-  .psy-counter-current { font-size: 2.6rem; }
+  .psy-arrow { width: 44px; height: 44px; }
 
-  .psy-controls {
-    flex-direction: column-reverse;
-    align-items: stretch;
-    gap: 16px;
+  .psy-detail {
+    row-gap: 40px;
   }
 
-  .psy-progress { width: 100%; }
+  /* Marco más corto para que no se salga del viewport. */
+  .psy-photo-frame {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    margin-right: 12px;
+  }
+
+  .psy-photo-deco {
+    inset: 16px -12px -16px 16px;
+  }
+
+  .psy-years-number { font-size: 2rem; }
+
+  /* En columnas estrechas el justificado abre "ríos" entre palabras */
+  .psy-description {
+    text-align: left;
+  }
 
   .psy-actions .psy-btn {
     flex: 1 1 auto;
     justify-content: center;
+  }
+
+  .psy-skeleton {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .psy-skeleton-panel {
+    flex: none;
+    align-self: stretch;
+    min-height: 120px;
   }
 }
 
 /* Aspect-ratio no está en todos los navegadores objetivo: red de seguridad. */
 @supports not (aspect-ratio: 4 / 5) {
   @media (max-width: 768px) {
-    .psy-photo-frame { min-height: 420px; }
+    .psy-photo-frame { height: 420px; }
   }
 }
 
@@ -688,7 +817,8 @@
   }
 
   .psy-thumb,
-  .psy-thumbs-all .psy-thumb,
+  .psy-thumb img,
+  .psy-thumb::after,
   .psy-btn,
   .psy-arrow,
   .psy-play {
@@ -696,12 +826,16 @@
   }
 
   .psy-thumb:hover,
+  .psy-thumb.is-active,
+  .psy-thumb:hover img,
+  .psy-thumb:focus-visible img,
   .psy-btn:hover,
   .psy-arrow:hover,
   .psy-play:hover {
     transform: none;
   }
 
+  .psy-skeleton-panel,
   .psy-skeleton-photo,
   .psy-skeleton-line {
     animation: none;
