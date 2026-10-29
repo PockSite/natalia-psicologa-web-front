@@ -114,9 +114,9 @@
   background-position: 47.7% 41.7%;
   background-repeat: no-repeat;
   background-attachment: local;
-  /* La hoja ahora va sobre el crema de "Sobre mí": una sombra que sigue su
-     silueta la despega del fondo (sobre el vino no hacía falta). */
-  filter: drop-shadow(0 14px 22px rgba(var(--color-main-dark-rgb), 0.22));
+  /* Sin drop-shadow: el contenedor de "Sobre mí" recorta (overflow: hidden)
+     y la sombra quedaba como bandas grises rectas arriba y abajo de la hoja.
+     La ilustración va limpia sobre el crema. */
   z-index: 0;
   pointer-events: none;
 }

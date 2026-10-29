@@ -10,6 +10,8 @@ const SLIDE_MS = 600;
 const AUTOPLAY_MS = 7000;
 /** Resolución de la barra de progreso del autoplay. */
 const TICK_MS = 100;
+/** Hasta este tamaño de equipo el mosaico basta para navegar: sin flechas ni contador. */
+const MAX_TEAM_WITHOUT_CONTROLS = 8;
 
 @Component({
   selector: 'app-psychologists-section',
@@ -149,6 +151,10 @@ export class PsychologistsSectionComponent implements OnInit, OnDestroy {
     return this.total > 1;
   }
 
+  get showControls(): boolean {
+    return this.total > MAX_TEAM_WITHOUT_CONTROLS;
+  }
+
   /** Lista de un solo elemento: al cambiar de id, *ngFor dispara :leave y :enter. */
   get activeAsList(): Psychologist[] {
     return this.active ? [this.active] : [];
@@ -191,6 +197,7 @@ export class PsychologistsSectionComponent implements OnInit, OnDestroy {
     this.currentIndex = (this.currentIndex + 1) % this.total;
     this.slideCounter++;
     this.resetProgress();
+    this.revealActiveThumb();
   }
 
   prev(): void {
@@ -198,6 +205,7 @@ export class PsychologistsSectionComponent implements OnInit, OnDestroy {
     this.currentIndex = (this.currentIndex - 1 + this.total) % this.total;
     this.slideCounter--;
     this.resetProgress();
+    this.revealActiveThumb();
   }
 
   goTo(index: number): void {
@@ -206,6 +214,23 @@ export class PsychologistsSectionComponent implements OnInit, OnDestroy {
     this.slideCounter += index > this.currentIndex ? 1 : -1;
     this.currentIndex = index;
     this.resetProgress();
+    this.revealActiveThumb();
+  }
+
+  /** En celular las miniaturas son una fila deslizable: centra la activa si quedó
+      fuera de vista. Solo desplaza la fila, nunca la página. */
+  private revealActiveThumb(): void {
+    // Se espera al render para que la clase .is-active ya esté en la nueva miniatura.
+    setTimeout(() => {
+      const strip = this.host.nativeElement.querySelector<HTMLElement>('.psy-thumbs');
+      const thumb = strip?.querySelector<HTMLElement>('.psy-thumb.is-active');
+      if (!strip || !thumb || strip.scrollWidth <= strip.clientWidth) { return; }
+
+      const stripBox = strip.getBoundingClientRect();
+      const thumbBox = thumb.getBoundingClientRect();
+      const delta = (thumbBox.left + thumbBox.width / 2) - (stripBox.left + stripBox.width / 2);
+      strip.scrollBy({ left: delta, behavior: this.prefersReducedMotion ? 'auto' : 'smooth' });
+    });
   }
 
   goToPsychologist(psychologist: Psychologist): void {

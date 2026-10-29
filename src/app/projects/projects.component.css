@@ -349,10 +349,12 @@
   min-width: 0;
 }
 
-/* Mosaico: las tarjetas van pegadas; el fondo del contenedor asoma solo como
-   marco exterior y como línea de 2px entre tarjetas. Es un gris rosado claro
-   de la paleta (antes negro, que pesaba demasiado sobre el crema). Las filas
-   se reparten todo el alto disponible, así el mosaico llena la sección. */
+/* Mosaico: las tarjetas van pegadas, con un marco exterior y una línea de 2px
+   entre ellas en el gris rosado claro de la paleta. Ese marco lo dibuja cada
+   tarjeta (box-shadow que cubre el hueco y el padding), no el fondo del
+   contenedor: así una página incompleta deja ver el fondo de la sección en
+   los huecos vacíos. Las filas se reparten todo el alto disponible, así el
+   mosaico llena la sección. */
 .cards-grid {
   flex: 1;
   display: grid;
@@ -360,9 +362,15 @@
   grid-auto-rows: minmax(220px, 1fr);
   gap: 2px;
   padding: 2px;
-  background: var(--color-border);
   border-radius: 16px;
   overflow: hidden;
+}
+
+/* Con paginación, siempre las 3 filas de una página completa (6 tarjetas en
+   2 columnas; en celular, 3 en 1 columna): cada tarjeta queda en su sitio
+   de siempre aunque la página tenga menos. */
+.cards-grid.is-paged {
+  grid-template-rows: repeat(3, minmax(220px, 1fr));
 }
 
 .services-index {
@@ -418,13 +426,14 @@
   background: rgba(var(--color-title-rgb), 0.3);
 }
 
-/* Cada tarjeta es una baldosa del mosaico: sin radio ni sombra propios,
-   el marco lo pone .cards-grid. */
+/* Cada tarjeta es una baldosa del mosaico: sin radio propio (las esquinas
+   las redondea .cards-grid). La sombra sin desenfoque es el marco de 2px. */
 .project-card {
   position: relative;
   overflow: hidden;
   cursor: pointer;
   background: var(--color-border);
+  box-shadow: 0 0 0 2px var(--color-border);
   height: 100%;
   min-height: 220px;
   width: 100%;
@@ -853,6 +862,7 @@
     grid-auto-rows: 200px;
     touch-action: pan-y;
   }
+  .cards-grid.is-paged { grid-template-rows: repeat(3, 200px); }
   .project-card { min-height: 0; }
   .project-card .overlay { padding: 16px 18px; }
   .project-card .overlay h3 { font-size: 1.12rem; }

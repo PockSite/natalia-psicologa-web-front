@@ -101,8 +101,12 @@
 
       <!-- Mosaico de tarjetas: el marco claro y las líneas entre tarjetas
            pertenecen a este contenedor, no a cada tarjeta. En celular es una
-           sola columna de 3 tarjetas por página; también se puede deslizar. -->
+           sola columna de 3 tarjetas por página; también se puede deslizar.
+           Con varias páginas, el mosaico reserva siempre las filas de una página
+           completa: una última página incompleta deja huecos vacíos en vez de
+           estirar sus tarjetas. -->
       <div class="cards-grid" [ngClass]="'dir-' + pageDirection"
+        [class.is-paged]="totalPages > 1"
         (touchstart)="onGridTouchStart($event)" (touchend)="onGridTouchEnd($event)">
         <div class="project-card" *ngFor="let project of pagedProjects; let i = index"
           role="button" tabindex="0"

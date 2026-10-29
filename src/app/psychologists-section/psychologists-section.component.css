@@ -2,8 +2,8 @@
    Sección "Quiénes te acompañan"
    Tokens locales derivados de la paleta global (styles.css).
    La composición es el espejo de la sección de servicios (projects):
-   panel con el listado a la izquierda y ficha de detalle a la derecha,
-   con los mismos radios, sombras, marcos y medidas.
+   panel con el listado a la izquierda y ficha de detalle a la derecha.
+   La ficha no lleva tarjeta: foto con marco desplazado y texto sobre el vino.
    ============================================================ */
 :host {
   /* Alias semanticos de la paleta global (styles.css): esta seccion no define
@@ -131,28 +131,27 @@
 }
 
 /* ── Panel izquierdo: solo el mosaico de fotos + controles ── */
+/* Ancho fijo al de la rejilla: la ficha se queda con el resto del espacio. */
 .psy-panel {
-  flex: 1.2;
+  --psy-thumb-size: 112px;
+  --psy-thumb-gap: 14px;
+
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
   min-width: 0;
 }
 
-/* Mosaico del equipo: igual que .cards-grid de servicios (baldosas pegadas,
-   marco y líneas de 2px que pone el contenedor). Sobre el vino, el marco
-   es crema translúcido para que se lea como filo y no como rejilla. */
+/* Mosaico del equipo: baldosas pequeñas, separadas y redondeadas,
+   en dos columnas fijas. */
 .psy-thumbs {
-  flex: 1;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: minmax(200px, 1fr);
-  gap: 2px;
-  padding: 2px;
-  background: var(--psy-on-dark-line);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 15px 40px rgba(var(--color-black-rgb), 0.3);
+  grid-template-columns: repeat(2, var(--psy-thumb-size));
+  grid-auto-rows: var(--psy-thumb-size);
+  gap: var(--psy-thumb-gap);
 }
 
 .psy-thumb {
@@ -160,9 +159,10 @@
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 200px;
   padding: 0;
   border: 0;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(var(--color-black-rgb), 0.3);
   overflow: hidden;
   cursor: pointer;
   /* Fondo vino: las fotos apagadas se funden con la sección en vez de
@@ -172,12 +172,6 @@
   font: inherit;
   text-align: left;
   transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-/* Si el equipo es impar, la última foto ocupa toda la fila: el mosaico
-   no deja un hueco vacío. */
-.psy-thumb:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
 }
 
 /* Las no escogidas se ven apagadas y desaturadas; la escogida, a color. */
@@ -199,7 +193,7 @@
   width: 100%;
   height: 100%;
   font-family: var(--font-title);
-  font-size: 2.2rem;
+  font-size: 1.8rem;
   color: var(--psy-on-dark);
   opacity: 0.6;
   transition: opacity 0.35s ease;
@@ -261,7 +255,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 36px 16px 14px;
+  padding: 24px 10px 9px;
   background: linear-gradient(
     to top,
     rgba(var(--color-main-dark-rgb), 0.92) 0%,
@@ -272,9 +266,9 @@
 
 .psy-thumb-name {
   color: var(--psy-cream);
-  font-size: 1.02rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
   text-shadow: 0 2px 4px rgba(var(--color-black-rgb), 0.5);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -283,14 +277,10 @@
   overflow: hidden;
 }
 
+/* En una baldosa de este tamaño el enfoque no se alcanza a leer:
+   ya aparece completo en la ficha. */
 .psy-thumb-role {
-  color: var(--color-text2);
-  font-size: 0.76rem;
-  line-height: 1.35;
-  opacity: 0.9;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  display: none;
 }
 
 /* ── Controles: la píldora de la paginación de servicios, en versión
@@ -371,31 +361,44 @@
 }
 
 /* ── Ficha derecha: foto + información ── */
-/* Misma tarjeta que .project-detail (radio, sombra); crema sobre el vino,
-   así el texto de la ficha conserva sus colores oscuros. */
+/* Sin tarjeta: la foto redondeada con su marco desplazado y el texto
+   directamente sobre el vino, a su derecha. */
 .psy-detail {
-  flex: 2;
+  flex: 1;
   min-width: 0;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  min-height: 620px;
-  border-radius: 20px;
-  background: var(--psy-cream);
-  box-shadow: 0 15px 40px rgba(var(--color-black-rgb), 0.35);
+  align-items: center;
+  column-gap: 64px;
+  /* Aire para el marco desplazado, que sobresale por abajo */
+  padding-bottom: 22px;
 }
 
+/* Retrato 4:5 con un suelo de alto para pantallas medianas. */
 .psy-photo-frame {
   position: relative;
-  min-height: 100%;
+  aspect-ratio: 4 / 5;
+  min-height: 440px;
+}
+
+/* Marco desplazado detrás de la foto: da profundidad sin cargar la composición. */
+.psy-photo-deco {
+  position: absolute;
+  inset: 22px -22px -22px 22px;
+  border-radius: 26px;
+  border: 1.5px solid var(--psy-on-dark);
+  opacity: 0.35;
+  pointer-events: none;
 }
 
 .psy-photo-mask {
   position: absolute;
   inset: 0;
-  border-radius: 20px 0 0 20px;
+  border-radius: 26px;
   overflow: hidden;
   background: var(--psy-blush);
+  box-shadow: 0 26px 60px rgba(var(--color-black-rgb), 0.35);
 }
 
 .psy-photo {
@@ -419,98 +422,15 @@
   background: var(--psy-blush);
 }
 
-/* Marco fino dentro de la foto: la misma línea decorativa que antes iba
-   desplazada detrás, ahora como paspartú para no salirse de la tarjeta. */
-.psy-photo-deco {
-  position: absolute;
-  inset: 16px;
-  border-radius: 12px;
-  border: 1.5px solid rgba(var(--color-white-rgb), 0.55);
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* Sticker de experiencia: espejo del precio de servicios (.detail-pricing),
-   que allí cuelga del borde derecho y aquí del izquierdo. Usa el vino claro
-   de la paleta: el vino de siempre se perdía contra el fondo de la sección
-   justo en la parte que sobresale de la tarjeta. */
-.psy-years {
-  position: absolute;
-  left: -12px;
-  bottom: 56px;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  padding: 0.35rem 1.2rem 0.35rem 1.1rem;
-  background: var(--color-main-past);
-  color: var(--color-white);
-  border-radius: 0 5px 5px 0;
-  box-shadow:
-    -8px 12px 30px -6px rgba(var(--color-black-rgb), 0.4),
-    0 2px 6px rgba(var(--color-black-rgb), 0.2);
-  transform: perspective(600px) rotateY(3deg);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
-  animation: psy-sticker-in 0.5s ease both;
-}
-
-.psy-years:hover {
-  transform: perspective(400px) rotateY(8deg) translateY(-5px) translateX(3px);
-}
-
-.psy-years::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(135deg, rgba(var(--color-white-rgb), 0.2) 0%, transparent 50%);
-  pointer-events: none;
-}
-
-/* Pliegue: el triángulo que simula la cinta doblando tras la tarjeta */
-.psy-years::after {
-  content: '';
-  position: absolute;
-  bottom: -23px;
-  left: 0;
-  width: 0;
-  height: 0;
-  border-top: 13px solid var(--psy-ink);
-  border-bottom: 10px solid transparent;
-  border-left: 13px solid transparent;
-  z-index: -6;
-}
-
-.psy-years-number {
-  font-family: var(--font-title);
-  font-size: 1.9rem;
-  line-height: 1.1;
-  color: var(--color-white);
-}
-
-.psy-years-label {
-  font-size: 0.78rem;
-  font-weight: 300;
-  line-height: 1.25;
-  color: var(--color-white);
-  opacity: 0.85;
-  max-inline-size: 14ch;
-}
-
-@keyframes psy-sticker-in {
-  from { opacity: 0; translate: -14px 0; }
-  to   { opacity: 1; translate: 0 0; }
-}
-
 /* Información: el texto se desliza en horizontal; el recorte evita que
-   la ficha saliente pise la foto. */
+   la ficha saliente pise la foto. El padding mínimo evita cortar los
+   remates de la tipografía del nombre. */
 .psy-info {
   display: flex;
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  padding: 44px 40px 40px;
+  padding: 8px 4px;
   overflow: hidden;
 }
 
@@ -528,33 +448,64 @@
 /* Etiqueta superior: mismo tratamiento que .detail-type-badge de servicios */
 .psy-role {
   margin: 0 0 12px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 1px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--psy-wine);
+  color: rgba(var(--color-text2-rgb), 0.75);
 }
 
 .psy-name {
-  margin: 0 0 24px;
+  margin: 0 0 28px;
   font-family: var(--font-title);
-  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-size: clamp(2.2rem, 3.6vw, 3.4rem);
   font-weight: 400;
-  line-height: 1.15;
-  color: var(--psy-ink);
+  line-height: 1.12;
+  color: var(--psy-on-dark);
   max-inline-size: 16ch;
+}
+
+/* Experiencia: número grande y etiqueta corta, separados del nombre por
+   una línea fina. */
+.psy-years {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--psy-on-dark-line);
+}
+
+.psy-years-number {
+  font-family: var(--font-title);
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--psy-on-dark);
+}
+
+.psy-years-label {
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--psy-on-dark-soft);
+  max-inline-size: 14ch;
 }
 
 .psy-description {
   margin: 0;
   padding-top: 22px;
-  border-top: 1px solid var(--psy-line);
-  font-size: 0.97rem;
+  border-top: 1px solid var(--psy-on-dark-line);
+  font-size: 1rem;
   line-height: 1.85;
-  color: var(--psy-ink-soft);
-  max-inline-size: 52ch;
+  color: var(--psy-on-dark-soft);
+  max-inline-size: 54ch;
   text-align: justify;
   text-justify: inter-word;
+}
+
+/* Con experiencia, la línea ya la pone .psy-years: sin doble separador. */
+.psy-years + .psy-description {
+  padding-top: 0;
+  border-top: 0;
 }
 
 /* ── Botones de contacto ── */
@@ -611,24 +562,26 @@
   align-items: stretch;
 }
 
+/* Mismo ancho que la rejilla de miniaturas (2 × 112px + 14px). */
 .psy-skeleton-panel {
-  flex: 1.2;
-  min-height: 620px;
+  flex: 0 0 238px;
+  align-self: center;
+  min-height: 364px;
   border-radius: 16px;
 }
 
 .psy-skeleton-card {
-  flex: 2;
+  flex: 1;
   display: grid;
   grid-template-columns: 5fr 6fr;
-  gap: 40px;
+  gap: 64px;
   align-items: center;
 }
 
 .psy-skeleton-photo {
   height: 100%;
-  min-height: 620px;
-  border-radius: 20px;
+  min-height: 560px;
+  border-radius: 26px;
 }
 
 .psy-skeleton-text {
@@ -670,39 +623,38 @@
    Responsive
    ============================================================ */
 
-/* Tablet: el panel sigue a la izquierda; dentro de la ficha la foto pasa
-   arriba y el texto abajo, como la ficha de servicios. */
+/* Tablet: el panel sigue a la izquierda con miniaturas algo menores; dentro
+   de la ficha la foto pasa arriba y el texto abajo. */
 @media (max-width: 1024px) {
+  /* La ficha apilada es alta: el mosaico arranca arriba, junto a la foto. */
+  .psy-panel {
+    --psy-thumb-size: 96px;
+    --psy-thumb-gap: 12px;
+
+    justify-content: flex-start;
+  }
+
   .psy-detail {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    min-height: 0;
+    row-gap: 48px;
+    padding-bottom: 0;
   }
 
+  /* El marco desplazado necesita su margen a la derecha para no cortarse. */
   .psy-photo-frame {
+    aspect-ratio: auto;
     min-height: 0;
-    height: 400px;
-  }
-
-  .psy-photo-mask {
-    border-radius: 20px 20px 0 0;
-  }
-
-  .psy-years {
-    bottom: 28px;
+    height: 420px;
+    margin-right: 22px;
   }
 
   .psy-info {
     justify-content: flex-start;
-    padding: 32px 28px 30px;
   }
 
-  .psy-thumbs {
-    grid-auto-rows: minmax(170px, 1fr);
-  }
-
-  .psy-thumb {
-    min-height: 170px;
+  .psy-skeleton-panel {
+    flex-basis: 204px;
+    min-height: 312px;
   }
 
   .psy-skeleton-card {
@@ -743,32 +695,47 @@
     gap: 24px;
   }
 
-  /* Todo el equipo a la vista, sin scroll: si no cabe en una fila, baja
-     a la siguiente, siempre centrado. El padding deja aire a la miniatura
-     activa, que sube un poco. */
-  .psy-thumbs {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    padding: 6px 0 0;
-    background: transparent;
-    border-radius: 0;
-    overflow: visible;
-    box-shadow: none;
+  /* El equipo en una sola fila: centrada si cabe y, si no, deslizable en
+     horizontal como un carrusel. La fila llega hasta los bordes de la
+     pantalla (margen negativo = padding de .psy) para que la miniatura
+     cortada en el borde indique que hay más. El padding vertical deja
+     aire a la sombra y a la miniatura activa, que sube un poco. */
+  .psy-panel {
+    align-self: stretch;
   }
+
+  .psy-thumbs {
+    align-self: stretch;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin: 0 -20px;
+    padding: 8px 20px 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .psy-thumbs::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Márgenes automáticos: centran la fila cuando sobra espacio y se
+     anulan solos cuando hay que deslizar (justify-content: center
+     cortaría la primera miniatura). */
+  .psy-thumb:first-child { margin-left: auto; }
+  .psy-thumb:last-child { margin-right: auto; }
 
   .psy-thumb {
     flex: 0 0 auto;
     width: 64px;
     height: 82px;
-    min-height: 0;
+    scroll-snap-align: center;
     border-radius: 14px;
     box-shadow: 0 6px 18px rgba(var(--color-black-rgb), 0.25);
-  }
-
-  .psy-thumb:last-child:nth-child(odd) {
-    grid-column: auto;
   }
 
   .psy-thumb-overlay { display: none; }
@@ -794,26 +761,22 @@
 
   .psy-arrow { width: 44px; height: 44px; }
 
+  .psy-detail {
+    row-gap: 40px;
+  }
+
+  /* Marco más corto para que no se salga del viewport. */
   .psy-photo-frame {
     height: auto;
     aspect-ratio: 4 / 5;
+    margin-right: 12px;
   }
 
   .psy-photo-deco {
-    inset: 12px;
+    inset: 16px -12px -16px 16px;
   }
 
-  .psy-years {
-    left: -8px;
-    bottom: 22px;
-    padding: 0.3rem 1rem 0.3rem 0.95rem;
-  }
-
-  .psy-years-number { font-size: 1.5rem; }
-
-  .psy-info {
-    padding: 26px 20px 24px;
-  }
+  .psy-years-number { font-size: 2rem; }
 
   /* En columnas estrechas el justificado abre "ríos" entre palabras */
   .psy-description {
@@ -831,6 +794,8 @@
   }
 
   .psy-skeleton-panel {
+    flex: none;
+    align-self: stretch;
     min-height: 120px;
   }
 }
@@ -856,13 +821,8 @@
   .psy-thumb::after,
   .psy-btn,
   .psy-arrow,
-  .psy-play,
-  .psy-years {
+  .psy-play {
     transition: none;
-  }
-
-  .psy-years {
-    animation: none;
   }
 
   .psy-thumb:hover,
@@ -871,8 +831,7 @@
   .psy-thumb:focus-visible img,
   .psy-btn:hover,
   .psy-arrow:hover,
-  .psy-play:hover,
-  .psy-years:hover {
+  .psy-play:hover {
     transform: none;
   }
 

@@ -67,8 +67,8 @@
           </button>
         </div>
 
-        <!-- Controles -->
-        <nav class="psy-controls" aria-label="Navegación del equipo">
+        <!-- Controles: solo con un equipo grande; con pocas fotos basta el mosaico -->
+        <nav class="psy-controls" *ngIf="showControls" aria-label="Navegación del equipo">
           <button type="button" class="psy-arrow" (click)="prev()" aria-label="Psicóloga anterior">
             <i class="fas fa-arrow-left" aria-hidden="true"></i>
           </button>
@@ -83,9 +83,10 @@
         </nav>
       </div>
 
-      <!-- Ficha derecha: foto principal e información -->
+      <!-- Ficha derecha: foto con marco desplazado y la información al lado -->
       <article class="psy-detail">
         <div class="psy-photo-frame">
+          <span class="psy-photo-deco" aria-hidden="true"></span>
           <div class="psy-photo-mask" [@photoStage]="slideCounter">
             <ng-container *ngFor="let psy of activeAsList; trackBy: trackById">
               <img class="psy-photo" *ngIf="psy.photo" [src]="psy.photo" [alt]="'Fotografía de ' + psy.fullName">
@@ -94,15 +95,6 @@
               </span>
             </ng-container>
           </div>
-          <span class="psy-photo-deco" aria-hidden="true"></span>
-
-          <!-- Sticker de experiencia: mismo lenguaje que el precio de los servicios -->
-          <ng-container *ngFor="let psy of activeAsList; trackBy: trackById">
-            <p class="psy-years" *ngIf="psy.yearsExperience">
-              <span class="psy-years-number">{{ psy.yearsExperience }}</span>
-              <span class="psy-years-label">años acompañando procesos</span>
-            </p>
-          </ng-container>
         </div>
 
         <div class="psy-info" [attr.aria-live]="isPlaying ? 'off' : 'polite'">
@@ -111,6 +103,11 @@
               <div class="psy-card">
                 <p class="psy-role" *ngIf="psy.headline">{{ psy.headline }}</p>
                 <h3 class="psy-name">{{ psy.fullName }}</h3>
+
+                <p class="psy-years" *ngIf="psy.yearsExperience">
+                  <span class="psy-years-number">{{ psy.yearsExperience }}</span>
+                  <span class="psy-years-label">años acompañando procesos</span>
+                </p>
 
                 <p class="psy-description" *ngIf="psy.description">{{ psy.description }}</p>
 
