@@ -746,6 +746,16 @@
   text-align: center;
 }
 
+.pd-footnote + .pd-footnote {
+  margin-top: 6px;
+}
+
+.pd-footnote a {
+  color: var(--color-main);
+  font-weight: 600;
+  text-underline-offset: 2px;
+}
+
 /* ════════ PANEL DE FORMULARIO ════════ */
 .pd-form-title {
   font-family: var(--font-title);

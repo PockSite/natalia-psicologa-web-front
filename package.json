@@ -19,7 +19,7 @@
     "test:agents": "node scripts/verify-agent-readiness.mjs",
     "test:nginx": "node scripts/check-nginx.mjs",
     "serve:dist": "node scripts/preview-server.mjs",
-    "verify:agents": "node scripts/verify-agent-readiness.mjs --url https://bienestarconnataliaguecha.com"
+    "verify:agents": "node scripts/verify-agent-readiness.mjs --url https://bien-estarcol.com"
   },
   "dependencies": {
     "@angular/animations": "^16.2.0",

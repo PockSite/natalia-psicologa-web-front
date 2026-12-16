@@ -5,10 +5,14 @@ import { Subject, Subscription, of } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { ProductService } from '../services/product.service';
 import { PaymentService, CheckoutAttendee } from '../services/payment.service';
+import { BRAND_NAME, SITE_ORIGIN, SeoService } from '../services/seo.service';
 import { ClientService, CountryCode, DocumentType, SexType } from '../services/client.service';
 import { Product } from '../models/product.model';
 import { Psychologist } from '../models/psychologist.model';
 import { Appointment, Day } from '../models/agenda.model';
+
+/** WhatsApp de atención de Bienestar (sin + ni espacios). */
+const WHATSAPP_NUMBER = '573104671284';
 
 interface CalendarCell {
   date: Date;
@@ -107,10 +111,14 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private productService: ProductService,
     private paymentService: PaymentService,
-    private clientService: ClientService
+    private clientService: ClientService,
+    private seo: SeoService
   ) { }
 
   ngOnInit(): void {
+    // Precarga el widget de pago mientras la persona llena el formulario, para que
+    // "Pagar" abra el cobro sin esperar la descarga. Si falla, se reintenta al pagar.
+    this.paymentService.loadWompiWidget().catch(() => undefined);
     this.buildForm();
     this.setupDocumentLookup();
     this.clientService.getDocumentTypes().subscribe(types => this.documentTypes = types);
@@ -141,6 +149,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
             return;
           }
           this.product = product;
+          this.applySeo(product);
           console.log('[PD] isService:', this.isService, 'product.type:', product.type);
           // El producto define cuántos asisten: se crean sus formularios.
           this.syncAttendees();
@@ -722,7 +731,98 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     const base = this.isService
       ? `Hola, soy ${buyer.nombre} ${buyer.apellido}. Acabo de agendar "${this.product.name}" con ${psyName} para el ${this.selectedSlotLabel}.`
       : `Hola, soy ${buyer.nombre} ${buyer.apellido}. Acabo de comprar "${this.product.name}".`;
-    return `https://wa.me/573104671284?text=${encodeURIComponent(base)}`;
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(base)}`;
+  }
+
+  /** WhatsApp de atención con el servicio ya nombrado, para pedir la sesión presencial. */
+  get presencialWhatsappLink(): string {
+    const name = this.product?.name ?? 'una sesión';
+    const text = `Hola, quiero agendar "${name}" de forma presencial en Bogotá.`;
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  }
+
+  /**
+   * Título, descripción y JSON-LD (Service) de la ficha. Las sesiones se ofrecen
+   * en dos canales: virtual (agenda y pago aquí) y presencial en Bogotá (por WhatsApp).
+   */
+  private applySeo(product: Product): void {
+    const isService = product.type?.code === 'consulta';
+    const url = `${SITE_ORIGIN}/producto/${product.id}`;
+    const summary = (product.short || product.name).trim();
+    const modality = isService
+      ? 'Virtual con agenda en línea o presencial en Bogotá agendando por WhatsApp.'
+      : 'Producto digital con pago en línea.';
+    const description = `${summary}. ${modality}`.replace(/\.\. /g, '. ');
+
+    this.seo.setPageMeta({
+      title: `${product.name} | ${BRAND_NAME}`,
+      description: description.length > 155 ? `${description.slice(0, 152).trimEnd()}…` : description,
+    });
+
+    const organization = { '@id': `${SITE_ORIGIN}/#organization` };
+    const offers = {
+      '@type': 'Offer',
+      price: product.price,
+      priceCurrency: 'COP',
+      url,
+      availability: 'https://schema.org/InStock',
+    };
+    const data = isService
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          '@id': `${url}#service`,
+          name: product.name,
+          description: product.description || summary,
+          url,
+          image: product.image || undefined,
+          serviceType: 'Psicoterapia',
+          provider: organization,
+          areaServed: [
+            { '@type': 'City', name: 'Bogotá' },
+            { '@type': 'Country', name: 'Colombia' },
+            { '@type': 'Place', name: 'Latinoamérica' },
+            { '@type': 'Country', name: 'España' },
+          ],
+          availableChannel: [
+            {
+              '@type': 'ServiceChannel',
+              name: 'Sesión virtual por videollamada (agenda y pago en línea)',
+              serviceUrl: url,
+              availableLanguage: 'es',
+            },
+            {
+              '@type': 'ServiceChannel',
+              name: 'Sesión presencial en Bogotá (se agenda por WhatsApp)',
+              serviceUrl: `https://wa.me/${WHATSAPP_NUMBER}`,
+              servicePhone: { '@type': 'ContactPoint', telephone: '+57-310-4671284', contactType: 'reservations' },
+              serviceLocation: {
+                '@type': 'Place',
+                name: `${BRAND_NAME}, Bogotá`,
+                address: {
+                  '@type': 'PostalAddress',
+                  addressLocality: 'Bogotá',
+                  addressRegion: 'Bogotá D.C.',
+                  addressCountry: 'CO',
+                },
+              },
+              availableLanguage: 'es',
+            },
+          ],
+          offers,
+        }
+      : {
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          '@id': `${url}#product`,
+          name: product.name,
+          description: product.description || summary,
+          url,
+          image: product.image || undefined,
+          brand: organization,
+          offers,
+        };
+    this.seo.setStructuredData('producto', data);
   }
 
   goBack(): void {

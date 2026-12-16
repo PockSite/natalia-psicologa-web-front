@@ -1,14 +1,15 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { MyprofileComponent } from './myprofile/myprofile.component';
-import { ProductDetailComponent } from './product-detail/product-detail.component';
-import { PaymentResultComponent } from './payment-result/payment-result.component';
 
 const routes: Routes = [
 
   { path: '', component: MyprofileComponent },
-  { path: 'producto/:id', component: ProductDetailComponent },
-  { path: 'pago-resultado', component: PaymentResultComponent },
+  // Carga diferida: la ficha de producto y el resultado de pago (formularios reactivos,
+  // calendario, pago) no forman parte del bundle inicial de la portada.
+  // ⚠ Si cambian estas rutas, actualiza también nginx.conf (ver test:agents).
+  { path: 'producto/:id', loadChildren: () => import('./product-detail/product-detail.module').then(m => m.ProductDetailModule) },
+  { path: 'pago-resultado', loadChildren: () => import('./payment-result/payment-result.module').then(m => m.PaymentResultModule) },
   { path: '**', redirectTo: '' }
 
 ];

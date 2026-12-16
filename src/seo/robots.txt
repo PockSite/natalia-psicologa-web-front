@@ -1,5 +1,5 @@
-# robots.txt — https://bienestarconnataliaguecha.com
-# Consultorio Bien-Estar: psicólogos clínicos dirigidos por Natalia Güechá (terapia virtual y presencial en Bogotá, español).
+# robots.txt — https://bien-estarcol.com
+# Bienestar: equipo de psicólogos clínicos supervisados por Natalia Güechá, CEO (terapia virtual y presencial en Bogotá, español).
 # Guía para agentes de IA: /llms.txt  ·  /agent-instructions.md
 # Variantes markdown: añade la cabecera `Accept: text/markdown` o usa la ruta .md
 # (por ejemplo /index.md, /about.md, /contact.md, /privacy.md).
@@ -51,4 +51,4 @@ Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
 
-Sitemap: https://bienestarconnataliaguecha.com/sitemap.xml
+Sitemap: https://bien-estarcol.com/sitemap.xml
