@@ -1,8 +1,23 @@
 <div class="myprofile">
-  <!-- Imagen de fondo -->
-  <div class="background-image"></div>
+  <!-- Fondo animado: líneas ondulantes (WebGL) con la paleta de styles.css.
+       Decorativo: oculto a lectores de pantalla y sin captura de clics. -->
+  <app-line-waves class="hero-waves" aria-hidden="true"
+    color1="var(--color-main2)"
+    color2="var(--color-main-past)"
+    color3="var(--color-text2)"
+    [speed]="0.3"
+    [lineCount]="72"
+    [lineWidth]="1.3"
+    [glow]="0.6"
+    [highlight]="1"
+    [warpIntensity]="1"
+    [rotation]="-33"
+    [edgeFade]="0"
+    [opacity]="0.9"
+    [enableMouseInteraction]="true"
+    [maxDevicePixelRatio]="1.5"></app-line-waves>
 
-  <!-- Overlay oscuro -->
+  <!-- Viñeta para la legibilidad del título sobre las líneas -->
   <div class="overlay-dark"></div>
 
   <!-- Contenedor de contenido -->

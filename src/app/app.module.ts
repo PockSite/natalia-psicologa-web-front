@@ -23,6 +23,7 @@ import { CopCurrencyPipe } from './pipes/cop-currency.pipe';
 import { PsychologistsSectionComponent } from './psychologists-section/psychologists-section.component';
 import { FaqComponent } from './faq/faq.component';
 import { RevealOnScrollDirective } from './directives/reveal-on-scroll.directive';
+import { LineWavesComponent } from './line-waves/line-waves.component';
 
 
 @NgModule({
@@ -43,6 +44,7 @@ import { RevealOnScrollDirective } from './directives/reveal-on-scroll.directive
     PsychologistsSectionComponent,
     FaqComponent,
     RevealOnScrollDirective,
+    LineWavesComponent,
   ],
   imports: [
     BrowserModule,
