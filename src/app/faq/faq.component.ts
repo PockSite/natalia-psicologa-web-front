@@ -20,18 +20,26 @@ export interface FaqItem {
 export class FaqComponent {
 
   /** Fecha de la última revisión del contenido (E-E-A-T). Formato ISO para <time datetime>. */
-  readonly updatedIso = '2026-10-14';
-  readonly updatedLabel = '14 de octubre de 2026';
+  readonly updatedIso = '2026-12-16';
+  readonly updatedLabel = '16 de diciembre de 2026';
 
   faqs: FaqItem[] = [
     {
-      question: '¿Cómo funciona una sesión de terapia en el Consultorio Bien-Estar?',
+      question: '¿Cómo funciona una sesión de terapia en Bienestar?',
       answer:
         'Puedes elegir una sesión virtual, por videollamada, o una sesión presencial en el consultorio de Bogotá; ' +
         'en ambos casos puede ser individual (1 a 1) o de pareja y dura alrededor de una hora. ' +
         'Para la sesión virtual eliges profesional, día y hora en el calendario de disponibilidad de cada ' +
         '<a href="#proyectos">servicio</a> y recibes el enlace de conexión al confirmar la reserva; ' +
         'solo necesitas un dispositivo con cámara, conexión a internet y un espacio privado.'
+    },
+    {
+      question: '¿Tienen atención presencial en Bogotá?',
+      answer:
+        'Sí. Además de la terapia virtual, Bienestar ofrece sesiones presenciales, individuales o de pareja, ' +
+        'en su consultorio de Bogotá. Las citas presenciales se agendan escribiendo por WhatsApp al ' +
+        '<a href="https://wa.me/573104671284" target="_blank" rel="noopener">+57 310 4671284</a>, donde te ' +
+        'confirmamos profesional, día, hora y los detalles de la cita.'
     },
     {
       question: '¿Cuánto cuesta una sesión y cómo se paga?',
@@ -48,12 +56,20 @@ export class FaqComponent {
         'muestra en hora de Bogotá (UTC-5); solo tienes que ajustarlo a tu zona horaria.'
     },
     {
-      question: '¿Qué problemas tratan los psicólogos del Consultorio Bien-Estar?',
+      question: '¿Quién respalda y supervisa a los psicólogos de Bienestar?',
       answer:
-        'El consultorio lo dirige Natalia Güechá Nieto, magíster en psicología clínica y especialista en intervención ' +
-        'psicológica en situaciones de crisis, junto a un equipo de psicólogos clínicos. Las áreas de trabajo más habituales ' +
-        'son ansiedad y estrés, ataques de pánico, autoestima, terapia de pareja, duelo, regulación emocional y crecimiento ' +
-        'personal. Puedes conocer al <a href="#equipo">equipo de psicólogos</a> en la sección Quiénes somos.'
+        'Todos los psicólogos de Bienestar trabajan con la garantía, la confianza y la supervisión clínica de la ' +
+        'psicóloga Natalia Güechá Nieto, CEO de Bienestar, magíster en psicología clínica y especialista en intervención ' +
+        'psicológica en situaciones de crisis. Así, elijas al profesional que elijas, tu proceso sigue el mismo estándar ' +
+        'de calidad: cercano, ético y libre de juicios.'
+    },
+    {
+      question: '¿Qué problemas tratan los psicólogos de Bienestar?',
+      answer:
+        'Bienestar reúne a un equipo de psicólogos clínicos que atiende, entre otros, ansiedad y estrés, ataques de pánico, ' +
+        'autoestima, terapia de pareja, duelo, regulación emocional y crecimiento personal. Cada profesional trabaja bajo la ' +
+        'supervisión de Natalia Güechá Nieto, CEO de Bienestar. Puedes conocer al <a href="#equipo">equipo de psicólogos</a> ' +
+        'en la sección Quiénes somos.'
     },
     {
       question: '¿Cómo agendo mi primera consulta?',

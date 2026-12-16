@@ -6,7 +6,7 @@ import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 
 /** Origen público del sitio. Debe coincidir con el canonical de src/index.html. */
-export const SITE_ORIGIN = 'https://bienestarconnataliaguecha.com';
+export const SITE_ORIGIN = 'https://bien-estarcol.com';
 
 /** Metadatos que cambian según la ruta activa. */
 export interface PageMeta {
@@ -17,13 +17,13 @@ export interface PageMeta {
 }
 
 /** Nombre de la marca, tal como aparece en el título principal de la portada. */
-export const BRAND_NAME = 'Consultorio Bien-Estar';
+export const BRAND_NAME = 'Bienestar';
 
 /** Título ≤ 60 caracteres (≈580px) y descripción ≤ 155 caracteres (≈990px): así no se truncan en Google. */
 export const DEFAULT_META: PageMeta = {
   title: `Psicólogos Online y en Bogotá | ${BRAND_NAME}`,
   description:
-    `${BRAND_NAME}: psicólogos clínicos dirigidos por Natalia Güechá. ` +
+    `${BRAND_NAME}: equipo de psicólogos clínicos con la supervisión de Natalia Güechá. ` +
     'Terapia individual y de pareja, virtual o presencial en Bogotá.',
 };
 
@@ -33,15 +33,18 @@ export const ROUTE_META: Record<string, PageMeta> = {
   producto: {
     title: `Servicio de psicología | ${BRAND_NAME}`,
     description:
-      'Detalle del servicio: qué incluye, precio en pesos colombianos, psicólogo que lo atiende, ' +
-      'disponibilidad en calendario y pago en línea.',
+      'Sesión virtual con agenda y pago en línea, o presencial en Bogotá agendando por WhatsApp. ' +
+      'Qué incluye, precio en COP y psicólogo que te atiende.',
   },
   'pago-resultado': {
     title: `Resultado del pago | ${BRAND_NAME}`,
-    description: `Confirmación de la transacción realizada en el sitio del ${BRAND_NAME}.`,
+    description: `Confirmación de la transacción realizada en el sitio de ${BRAND_NAME}.`,
     robots: 'noindex, nofollow',
   },
 };
+
+/** Atributo que marca los bloques JSON-LD que añade una página dinámica (se retiran al navegar). */
+export const DYNAMIC_JSONLD_ATTR = 'data-seo-dynamic';
 
 /**
  * Mantiene canonical, og:url, título y descripción sincronizados con la ruta
@@ -88,10 +91,45 @@ export class SeoService implements OnDestroy {
     return url.split('#')[0].split('?')[0].split('/').filter(Boolean)[0] ?? '';
   }
 
+  /**
+   * Sobrescribe título y descripción de la página actual con datos que llegan
+   * después de navegar (p. ej. la ficha de un servicio cargada desde la API).
+   */
+  setPageMeta(page: PageMeta): void {
+    this.titleService.setTitle(page.title);
+    this.meta.updateTag({ name: 'description', content: page.description });
+    this.meta.updateTag({ property: 'og:title', content: page.title });
+    this.meta.updateTag({ property: 'og:description', content: page.description });
+    if (page.robots) {
+      this.meta.updateTag({ name: 'robots', content: page.robots });
+    }
+  }
+
+  /** Publica (o reemplaza) un bloque JSON-LD propio de la página actual. */
+  setStructuredData(id: string, data: object): void {
+    const head = this.document.head;
+    let script = head.querySelector<HTMLScriptElement>(`script[${DYNAMIC_JSONLD_ATTR}="${id}"]`);
+    if (!script) {
+      script = this.document.createElement('script');
+      script.type = 'application/ld+json';
+      script.setAttribute(DYNAMIC_JSONLD_ATTR, id);
+      head.appendChild(script);
+    }
+    script.textContent = JSON.stringify(data);
+  }
+
+  /** Retira los bloques JSON-LD dinámicos (al salir de la página que los añadió). */
+  clearStructuredData(): void {
+    this.document.head
+      .querySelectorAll(`script[${DYNAMIC_JSONLD_ATTR}]`)
+      .forEach(script => script.remove());
+  }
+
   private apply(url: string): void {
     const canonical = this.canonicalUrlFor(url);
     const page = ROUTE_META[this.segmentOf(url)] ?? DEFAULT_META;
 
+    this.clearStructuredData();
     this.setCanonical(canonical);
     this.titleService.setTitle(page.title);
     this.meta.updateTag({ name: 'description', content: page.description });

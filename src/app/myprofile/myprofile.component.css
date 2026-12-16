@@ -23,7 +23,9 @@
   right: 0px;
   width: 100%;
   height: 100%;
-  background-image: url('../../assets/images/fotografia5-w1600.webp');
+  /* Ruta absoluta a propósito: así el build no copia la imagen con hash a la raíz y
+     coincide con el <link rel="preload"> de index.html (imagen LCP, una sola descarga). */
+  background-image: url('/assets/images/fotografia5-w1600.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

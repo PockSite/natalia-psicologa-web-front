@@ -17,7 +17,7 @@ import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const seoDir = join(root, 'src', 'seo');
 
-export const SITE_URL = 'https://bienestarconnataliaguecha.com';
+export const SITE_URL = 'https://bien-estarcol.com';
 export const OUTPUT_FILE = join(seoDir, 'llms-full.txt');
 
 /** Orden de las páginas dentro del archivo concatenado. */
@@ -34,9 +34,9 @@ export const SOURCES = [
  */
 export function buildLlmsFull() {
   const header = [
-    '# Consultorio Bien-Estar — contenido completo',
+    '# Bienestar — contenido completo',
     '',
-    '> Todas las páginas de bienestarconnataliaguecha.com en un solo archivo markdown,',
+    '> Todas las páginas de bien-estarcol.com en un solo archivo markdown,',
     '> pensado para que un modelo o un agente lo lea de una vez. El índice corto está',
     `> en ${SITE_URL}/llms.txt y las instrucciones de uso en ${SITE_URL}/agent-instructions.md.`,
     '',

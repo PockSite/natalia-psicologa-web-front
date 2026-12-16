@@ -4,8 +4,8 @@
   <header class="projects-head">
     <h2 id="titulo-proyecto" class="section-title2" appRevealOnScroll>Tenemos estos servicios para ti</h2>
     <p class="projects-lead">
-      Agenda tu cita virtual o adquiere recursos digitales para acompañar tu proceso
-      a tu ritmo, desde donde estés.
+      Agenda tu cita virtual en línea, pide tu cita presencial en Bogotá por WhatsApp
+      o adquiere recursos digitales para acompañar tu proceso a tu ritmo.
     </p>
   </header>
 
@@ -31,7 +31,7 @@
         <i class="fas" [ngClass]="selectedProject.type.code === 'libro' ? 'fa-shopping-bag' : 'fa-calendar-check'"></i>
       </div>
 
-      <img [src]="selectedProject.image" alt="Detalle proyecto">
+      <img [src]="selectedProject.image" [alt]="selectedProject.name" loading="lazy" decoding="async">
 
       <div class="detail-pricing">
         <span class="detail-price-value">{{ selectedProject.price | copCurrency }}</span>
@@ -44,7 +44,7 @@
         <div class="detail-header">
           <span class="detail-type-badge" [ngClass]="selectedProject.type.code">
             <i class="fas" [ngClass]="selectedProject.type.code === 'libro' ? 'fa-shopping-bag' : 'fa-calendar-check'"></i>
-            {{ selectedProject.type.code === 'libro' ? 'Producto digital' : 'Sesión virtual' }}
+            {{ selectedProject.type.code === 'libro' ? 'Producto digital' : 'Virtual o presencial' }}
           </span>
           <h3 class="detail-title">{{ selectedProject.name }}</h3>
           <p class="detail-short">{{ selectedProject.short }}</p>

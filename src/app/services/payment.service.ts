@@ -41,12 +41,45 @@ export interface CheckoutResponse {
   signature: string;
 }
 
+/** Script del widget de Wompi. Se carga bajo demanda (solo en la ficha de un servicio). */
+export const WOMPI_WIDGET_SRC = 'https://checkout.wompi.co/widget.js';
+
 @Injectable({ providedIn: 'root' })
 export class PaymentService {
 
   private readonly apiUrl = environment.paymentsApiUrl;
 
+  /** Carga en curso o terminada del script de Wompi (se comparte entre llamadas). */
+  private wompiScript?: Promise<void>;
+
   constructor(private http: HttpClient) { }
+
+  /**
+   * Descarga el widget de Wompi si aún no está en la página. Antes se cargaba en
+   * index.html para todo el sitio; ahora solo lo pide la ficha de producto, así la
+   * portada no descarga ni ejecuta JavaScript de terceros que no usa.
+   */
+  loadWompiWidget(): Promise<void> {
+    if ((window as any).WidgetCheckout) {
+      return Promise.resolve();
+    }
+    if (!this.wompiScript) {
+      this.wompiScript = new Promise<void>((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = WOMPI_WIDGET_SRC;
+        script.async = true;
+        script.onload = () => resolve();
+        script.onerror = () => {
+          // Permite reintentar en el siguiente clic si la red falló.
+          this.wompiScript = undefined;
+          script.remove();
+          reject(new Error('No se pudo cargar el widget de Wompi.'));
+        };
+        document.head.appendChild(script);
+      });
+    }
+    return this.wompiScript;
+  }
 
   /** Inicia el checkout: el backend crea la referencia/firma de Wompi y deja la compra pendiente del webhook. */
   checkout(payload: CheckoutPayload): Observable<CheckoutResponse> {
@@ -74,10 +107,10 @@ export class PaymentService {
 
   /** Abre el widget de Wompi con los datos firmados por el backend. */
   openWompiWidget(checkout: CheckoutResponse, redirectUrl?: string): Promise<any> {
-    return new Promise((resolve, reject) => {
+    return this.loadWompiWidget().then(() => new Promise((resolve, reject) => {
       const WidgetCheckout = (window as any).WidgetCheckout;
       if (!WidgetCheckout) {
-        reject(new Error('Widget de Wompi no cargado. Verifica el script en index.html.'));
+        reject(new Error('Widget de Wompi no cargado.'));
         return;
       }
       const config: any = {
@@ -98,6 +131,6 @@ export class PaymentService {
       }
       const widget = new WidgetCheckout(config);
       widget.open((result: any) => resolve(result));
-    });
+    }));
   }
 }
