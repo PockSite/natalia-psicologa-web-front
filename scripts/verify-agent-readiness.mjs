@@ -5,7 +5,7 @@
  *   node scripts/verify-agent-readiness.mjs
  *       Comprueba los archivos del repositorio (no necesita red).
  *
- *   node scripts/verify-agent-readiness.mjs --url https://bienestarconnataliaguecha.com
+ *   node scripts/verify-agent-readiness.mjs --url https://bien-estarcol.com
  *       Además golpea los endpoints públicos y verifica códigos y cabeceras.
  *
  * Cubre los nueve puntos de la auditoría "Is Agentic": 404 reales, contenido sin
@@ -20,7 +20,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const seo = (f) => join(root, 'src', 'seo', f);
 const read = (p) => readFileSync(p, 'utf8');
 
-const SITE = 'https://bienestarconnataliaguecha.com';
+const SITE = 'https://bien-estarcol.com';
 const TRUST_PAGES = ['about', 'contact', 'privacy'];
 const MIN_TEXT = 500;
 
@@ -277,8 +277,16 @@ function staticChecks() {
     const person = nodes.find((n) => hasType(n, 'Person'));
     assert(person, 'falta el nodo Person');
     assert(person.name && person.url, 'la Person necesita name y url');
-    assert(Array.isArray(person.sameAs) && person.sameAs.length >= 2,
-      'la Person necesita al menos dos perfiles en sameAs');
+    // Solo perfiles propios de la persona (LinkedIn…); las redes de la marca van en la Organization.
+    assert(Array.isArray(person.sameAs) && person.sameAs.length >= 1,
+      'la Person necesita al menos un perfil propio en sameAs');
+  });
+
+  it('la Organization enlaza sus perfiles oficiales en sameAs', () => {
+    const org = nodes.find((n) => hasType(n, 'Organization'));
+    assert(org, 'falta el nodo Organization');
+    assert(Array.isArray(org.sameAs) && org.sameAs.length >= 2,
+      'la Organization necesita al menos dos perfiles oficiales en sameAs');
   });
 
   it('declara una Organization con name, description y url', () => {
@@ -431,7 +439,7 @@ function staticChecks() {
   describe('9. Metadatos de la portada');
 
   const metaChecks = [
-    ['canonical', /<link\s+rel="canonical"\s+href="https:\/\/bienestarconnataliaguecha\.com\/">/],
+    ['canonical', /<link\s+rel="canonical"\s+href="https:\/\/bien-estarcol\.com\/">/],
     ['html lang', /<html\s+lang="es">/],
     ['og:image', /<meta\s+property="og:image"\s+content="https:\/\/\S+">/],
     ['og:type', /<meta\s+property="og:type"\s+content="\w+">/],

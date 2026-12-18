@@ -1,8 +1,8 @@
 # Política de privacidad y tratamiento de datos personales
 
-> Qué datos personales recoge bienestarconnataliaguecha.com, con qué finalidad, con quién se comparten y cómo ejercer los derechos reconocidos por la Ley 1581 de 2012 (Colombia).
+> Qué datos personales recoge bien-estarcol.com, con qué finalidad, con quién se comparten y cómo ejercer los derechos reconocidos por la Ley 1581 de 2012 (Colombia).
 
-*Versión markdown de <https://bienestarconnataliaguecha.com/privacy>. Última actualización: 2026-08-28.*
+*Versión markdown de <https://bien-estarcol.com/privacy>. Última actualización: 2026-08-28.*
 
 ## Responsable del tratamiento
 
@@ -57,6 +57,6 @@ Cualquier modificación de esta política se publicará en esta misma dirección
 
 ## Enlaces relacionados
 
-- [Sobre Natalia Güechá](https://bienestarconnataliaguecha.com/about.md)
-- [Contacto y agendamiento](https://bienestarconnataliaguecha.com/contact.md)
-- [Portada](https://bienestarconnataliaguecha.com/index.md)
+- [Sobre Natalia Güechá](https://bien-estarcol.com/about.md)
+- [Contacto y agendamiento](https://bien-estarcol.com/contact.md)
+- [Portada](https://bien-estarcol.com/index.md)

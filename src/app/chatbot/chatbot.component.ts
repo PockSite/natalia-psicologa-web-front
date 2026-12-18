@@ -17,7 +17,7 @@ export class ChatbotComponent {
 
   messages: ChatMessage[] = [
     {
-      text: '¡Hola! 👋 Soy el asistente virtual de Natalia Güechá. ¿En qué puedo ayudarte hoy?',
+      text: '¡Hola! 👋 Soy el asistente virtual de Bienestar. ¿En qué puedo ayudarte hoy?',
       sender: 'bot'
     }
   ];
@@ -43,8 +43,8 @@ export class ChatbotComponent {
 
     if (!this.isConfigured) {
       this.push({
-        text: 'Por ahora estoy en construcción 🛠️ Mientras tanto puedes escribirle a '
-            + 'Natalia por WhatsApp con el botón verde y te responde directamente.',
+        text: 'Por ahora estoy en construcción 🛠️ Mientras tanto puedes escribirnos '
+            + 'por WhatsApp con el botón verde y te respondemos directamente.',
         sender: 'bot'
       });
       return;

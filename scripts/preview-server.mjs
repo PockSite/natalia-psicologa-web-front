@@ -38,10 +38,10 @@ const SPANISH_ALIASES = {
 };
 
 const MD_CANONICAL = {
-  '/index.md': 'https://bienestarconnataliaguecha.com/',
-  '/about.md': 'https://bienestarconnataliaguecha.com/about',
-  '/contact.md': 'https://bienestarconnataliaguecha.com/contact',
-  '/privacy.md': 'https://bienestarconnataliaguecha.com/privacy',
+  '/index.md': 'https://bien-estarcol.com/',
+  '/about.md': 'https://bien-estarcol.com/about',
+  '/contact.md': 'https://bien-estarcol.com/contact',
+  '/privacy.md': 'https://bien-estarcol.com/privacy',
 };
 
 /** Tipos MIME equivalentes a los de nginx (mime.types + el bloque de markdown). */

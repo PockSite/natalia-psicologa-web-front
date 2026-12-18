@@ -234,7 +234,10 @@ export class ProjectsComponent implements OnInit, AfterViewInit {
   }
 
   getWhatsappLink(project: Product): string {
-    const message = `Hola, me interesa ${project.name}`;
+    // Las sesiones también se toman presenciales en Bogotá: se agendan por este WhatsApp.
+    const message = project.type?.code === 'libro'
+      ? `Hola, me interesa ${project.name}`
+      : `Hola, me interesa ${project.name} (virtual o presencial en Bogotá)`;
     const encoded = encodeURIComponent(message);
     return `https://wa.me/573104671284?text=${encoded}`;
   }

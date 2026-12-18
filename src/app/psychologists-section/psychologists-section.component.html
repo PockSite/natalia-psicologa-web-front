@@ -5,14 +5,15 @@
     <header class="psy-head">
       <h2 class="psy-title" id="psy-title" appRevealOnScroll>Quiénes te acompañan</h2>
       <p class="psy-lead">
-        Un equipo de psicólogos clínicos que comparte la misma forma de trabajar:
-        cercana, sin juicios y pensada para tu proceso.
+        Un equipo de psicólogos clínicos con la garantía, la confianza y la supervisión
+        de Natalia Güechá, que comparte la misma forma de trabajar: cercana, sin juicios
+        y pensada para tu proceso.
       </p>
     </header>
 
     <!-- ── Carga ── -->
     <div class="psy-skeleton" *ngIf="isLoading" aria-busy="true" aria-live="polite">
-      <span class="sr-only">Cargando el equipo de psicólogas…</span>
+      <span class="sr-only">Cargando el equipo de psicólogos…</span>
       <div class="psy-skeleton-panel"></div>
       <div class="psy-skeleton-card">
         <div class="psy-skeleton-photo"></div>
@@ -37,7 +38,7 @@
          [class.is-single]="!hasMultiple"
          role="group"
          aria-roledescription="carrusel"
-         aria-label="Equipo de psicólogas"
+         aria-label="Equipo de psicólogos de Bienestar"
          tabindex="0"
          [@.disabled]="prefersReducedMotion"
          (keydown)="onKeydown($event)"
@@ -69,7 +70,7 @@
 
         <!-- Controles: solo con un equipo grande; con pocas fotos basta el mosaico -->
         <nav class="psy-controls" *ngIf="showControls" aria-label="Navegación del equipo">
-          <button type="button" class="psy-arrow" (click)="prev()" aria-label="Psicóloga anterior">
+          <button type="button" class="psy-arrow" (click)="prev()" aria-label="Profesional anterior">
             <i class="fas fa-arrow-left" aria-hidden="true"></i>
           </button>
           <span class="psy-counter">
@@ -77,7 +78,7 @@
             <span class="psy-counter-sep" aria-hidden="true">/</span>
             <span class="psy-counter-total">{{ pad(total) }}</span>
           </span>
-          <button type="button" class="psy-arrow psy-arrow-primary" (click)="next()" aria-label="Siguiente psicóloga">
+          <button type="button" class="psy-arrow psy-arrow-primary" (click)="next()" aria-label="Siguiente profesional">
             <i class="fas fa-arrow-right" aria-hidden="true"></i>
           </button>
         </nav>

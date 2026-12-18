@@ -1,0 +1,18 @@
+:host {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Decorativo: nunca intercepta clics ni el foco (los efectos de puntero
+     se calculan con listeners en window). */
+  pointer-events: none;
+}
+
+.line-waves__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}

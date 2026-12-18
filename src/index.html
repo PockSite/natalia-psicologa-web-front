@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <title>Psicólogos Online y en Bogotá | Consultorio Bien-Estar</title>
+  <title>Psicólogos Online y en Bogotá | Bienestar</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -12,10 +12,17 @@
        La regla `html.has-js #app-shell-fallback { display: none }` del bloque <style>
        de más abajo evita así que el contenido de respaldo llegue a verse. -->
   <script>document.documentElement.className += ' has-js';</script>
+  <!-- Config de runtime (assets/config.json): se pide aquí, en paralelo con la descarga de
+       los bundles, en vez de esperar a que main.js arranque. main.ts reutiliza esta promesa. -->
+  <script>
+    window.__appConfig = fetch('assets/config.json', { cache: 'no-cache' })
+      .then(function (res) { return res.ok ? res.json() : {}; })
+      .catch(function () { return {}; });
+  </script>
   <!-- ≤155 caracteres para que no se trunque en el resultado (≈990px). Debe coincidir con DEFAULT_META en seo.service.ts -->
   <meta name="description"
-    content="Consultorio Bien-Estar: psicólogos clínicos dirigidos por Natalia Güechá. Terapia individual y de pareja, virtual o presencial en Bogotá.">
-  <meta name="author" content="Consultorio Bien-Estar · Natalia Güechá Nieto">
+    content="Bienestar: equipo de psicólogos clínicos con la supervisión de Natalia Güechá. Terapia individual y de pareja, virtual o presencial en Bogotá.">
+  <meta name="author" content="Bienestar · Natalia Güechá Nieto">
   <meta name="geo.region" content="CO-DC">
   <meta name="geo.placename" content="Bogotá, Colombia">
   <meta name="geo.position" content="4.7110;-74.0721">
@@ -23,37 +30,34 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
   <!-- Resolución de entidad y atribución para buscadores y agentes -->
-  <link rel="canonical" href="https://bienestarconnataliaguecha.com/">
-  <link rel="alternate" type="text/markdown" href="https://bienestarconnataliaguecha.com/index.md">
+  <link rel="canonical" href="https://bien-estarcol.com/">
+  <link rel="alternate" type="text/markdown" href="https://bien-estarcol.com/index.md">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Consultorio Bien-Estar">
-  <meta property="og:title" content="Psicólogos Online y en Bogotá | Consultorio Bien-Estar">
+  <meta property="og:site_name" content="Bienestar">
+  <meta property="og:title" content="Psicólogos Online y en Bogotá | Bienestar">
   <meta property="og:description"
-    content="Consultorio de psicología con un equipo de psicólogos clínicos dirigido por Natalia Güechá Nieto. Terapia individual y de pareja, virtual en español o presencial en Bogotá.">
-  <meta property="og:url" content="https://bienestarconnataliaguecha.com/">
-  <meta property="og:image" content="https://bienestarconnataliaguecha.com/assets/images/fotografia1.jpeg">
+    content="Bienestar es un consultorio de psicología que reúne a un equipo de psicólogos clínicos con la garantía y supervisión de Natalia Güechá Nieto, su CEO. Terapia virtual en español o presencial en Bogotá.">
+  <meta property="og:url" content="https://bien-estarcol.com/">
+  <meta property="og:image" content="https://bien-estarcol.com/assets/images/fotografia1.jpeg">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="1068">
-  <meta property="og:image:alt" content="Natalia Güechá, psicóloga clínica y CEO del Consultorio Bien-Estar">
+  <meta property="og:image:alt" content="Natalia Güechá, psicóloga clínica y CEO de Bienestar">
   <meta property="og:locale" content="es_CO">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Psicólogos Online y en Bogotá | Consultorio Bien-Estar">
+  <meta name="twitter:title" content="Psicólogos Online y en Bogotá | Bienestar">
   <meta name="twitter:description"
-    content="Equipo de psicólogos clínicos dirigido por Natalia Güechá Nieto. Terapia individual y de pareja, virtual o presencial en Bogotá.">
-  <meta name="twitter:image" content="https://bienestarconnataliaguecha.com/assets/images/fotografia1.jpeg">
-  <meta name="twitter:image:alt" content="Natalia Güechá, psicóloga clínica y CEO del Consultorio Bien-Estar">
+    content="Equipo de psicólogos clínicos con la garantía y supervisión de Natalia Güechá Nieto. Terapia individual y de pareja, virtual o presencial en Bogotá.">
+  <meta name="twitter:image" content="https://bien-estarcol.com/assets/images/fotografia1.jpeg">
+  <meta name="twitter:image:alt" content="Natalia Güechá, psicóloga clínica y CEO de Bienestar">
 
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon-192.png">
   <link rel="apple-touch-icon" href="/assets/images/favicon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <!-- Imagen de fondo del hero (LCP): está en un CSS de componente y el navegador
-       la descubriría tarde; con el preload empieza a bajar junto con el HTML. -->
-  <link rel="preload" as="image" type="image/webp" href="/assets/images/fotografia5-w1600.webp" fetchpriority="high">
   <!-- Tipografías de marca (las mismas variables --font-* de styles.css):
        Abril Fatface para títulos y Poppins para subtítulos y texto. -->
   <link
@@ -65,8 +69,8 @@
   <noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </noscript>
-  <!-- El widget de pago solo se usa al pulsar "Pagar" en la ficha de un servicio: no necesita bloquear el parseo -->
-  <script src="https://checkout.wompi.co/widget.js" defer></script>
+  <!-- El widget de pago de Wompi ya no se carga aquí: lo pide PaymentService.loadWompiWidget()
+       solo en la ficha de un servicio (/producto/:id), así la portada no descarga JS de terceros. -->
 
   <!-- Identidad legible por máquinas. Se mantiene sincronizada con /llms.txt y /about. -->
   <script type="application/ld+json">
@@ -75,14 +79,14 @@
     "@graph": [
       {
         "@type": ["LocalBusiness", "ProfessionalService", "Organization"],
-        "@id": "https://bienestarconnataliaguecha.com/#organization",
-        "name": "Consultorio Bien-Estar",
-        "alternateName": ["Bien-Estar", "Bienestar con Natalia Güechá", "Consultorio de psicología Bien-Estar"],
-        "description": "Consultorio de psicología con sede en Bogotá (Colombia) dirigido por Natalia Güechá Nieto, su CEO. Un equipo de psicólogos clínicos ofrece terapia individual y de pareja en español, en modalidad virtual para Colombia, Latinoamérica y España, y presencial en Bogotá.",
+        "@id": "https://bien-estarcol.com/#organization",
+        "name": "Bienestar",
+        "alternateName": ["Bien-Estar", "Bienestar Col", "Bien-Estar Col", "Consultorio Bienestar", "Consultorio de psicología Bienestar", "Consultorio Bien-Estar", "Bienestar con Natalia Güechá"],
+        "description": "Bienestar es un consultorio de psicología con sede en Bogotá (Colombia) que reúne a un equipo de psicólogos clínicos. Todos trabajan con la garantía, la confianza y la supervisión clínica de la psicóloga Natalia Güechá Nieto, CEO de Bienestar. Ofrece terapia individual y de pareja en español, en modalidad virtual para Colombia, Latinoamérica y España, y presencial en Bogotá con cita previa por WhatsApp.",
         "slogan": "Empatía y escucha · Conexión humana · Bienestar mental · Apoyo profesional",
-        "url": "https://bienestarconnataliaguecha.com/",
-        "logo": "https://bienestarconnataliaguecha.com/assets/images/logo-512.png",
-        "image": "https://bienestarconnataliaguecha.com/assets/images/fotografia1.jpeg",
+        "url": "https://bien-estarcol.com/",
+        "logo": "https://bien-estarcol.com/assets/images/logo-512.png",
+        "image": "https://bien-estarcol.com/assets/images/fotografia1.jpeg",
         "email": "consultas@bienestarconnataliaguecha.com",
         "telephone": "+57-310-4671284",
         "priceRange": "$$",
@@ -149,27 +153,26 @@
             "closes": "20:00"
           }
         ],
-        "founder": { "@id": "https://bienestarconnataliaguecha.com/#natalia-guecha" },
-        "employee": { "@id": "https://bienestarconnataliaguecha.com/#natalia-guecha" },
+        "founder": { "@id": "https://bien-estarcol.com/#natalia-guecha" },
+        "employee": { "@id": "https://bien-estarcol.com/#natalia-guecha" },
         "sameAs": [
-          "https://www.linkedin.com/in/natalia-g%C3%BCech%C3%A1-nieto-91a636244/",
-          "https://www.instagram.com/psicologa.nataliaguecha/",
-          "https://www.tiktok.com/@psicologa.nataliaguecha"
+          "https://www.instagram.com/bien_estar.col/",
+          "https://www.tiktok.com/@bien_estar.col"
         ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
-          "name": "Servicios del Consultorio Bien-Estar",
+          "name": "Servicios de Bienestar",
           "itemListElement": [
             {
               "@type": "Service",
               "name": "Terapia psicológica individual (virtual o presencial)",
               "serviceType": "Psicoterapia individual",
-              "provider": { "@id": "https://bienestarconnataliaguecha.com/#organization" },
+              "provider": { "@id": "https://bien-estarcol.com/#organization" },
               "availableChannel": [
                 {
                   "@type": "ServiceChannel",
                   "name": "Sesión virtual por videollamada",
-                  "serviceUrl": "https://bienestarconnataliaguecha.com/#proyectos",
+                  "serviceUrl": "https://bien-estarcol.com/#proyectos",
                   "availableLanguage": "es"
                 },
                 {
@@ -178,7 +181,7 @@
                   "serviceUrl": "https://wa.me/573104671284",
                   "serviceLocation": {
                     "@type": "Place",
-                    "name": "Consultorio Bien-Estar, Bogotá",
+                    "name": "Bienestar, Bogotá",
                     "address": {
                       "@type": "PostalAddress",
                       "addressLocality": "Bogotá",
@@ -194,12 +197,12 @@
               "@type": "Service",
               "name": "Terapia de pareja (virtual o presencial)",
               "serviceType": "Psicoterapia de pareja",
-              "provider": { "@id": "https://bienestarconnataliaguecha.com/#organization" },
+              "provider": { "@id": "https://bien-estarcol.com/#organization" },
               "availableChannel": [
                 {
                   "@type": "ServiceChannel",
                   "name": "Sesión virtual por videollamada",
-                  "serviceUrl": "https://bienestarconnataliaguecha.com/#proyectos",
+                  "serviceUrl": "https://bien-estarcol.com/#proyectos",
                   "availableLanguage": "es"
                 },
                 {
@@ -208,7 +211,7 @@
                   "serviceUrl": "https://wa.me/573104671284",
                   "serviceLocation": {
                     "@type": "Place",
-                    "name": "Consultorio Bien-Estar, Bogotá",
+                    "name": "Bienestar, Bogotá",
                     "address": {
                       "@type": "PostalAddress",
                       "addressLocality": "Bogotá",
@@ -224,10 +227,10 @@
               "@type": "Service",
               "name": "Productos digitales de trabajo personal",
               "serviceType": "Material descargable de acompañamiento psicológico",
-              "provider": { "@id": "https://bienestarconnataliaguecha.com/#organization" },
+              "provider": { "@id": "https://bien-estarcol.com/#organization" },
               "availableChannel": {
                 "@type": "ServiceChannel",
-                "serviceUrl": "https://bienestarconnataliaguecha.com/#proyectos",
+                "serviceUrl": "https://bien-estarcol.com/#proyectos",
                 "availableLanguage": "es"
               }
             }
@@ -236,13 +239,13 @@
       },
       {
         "@type": "Person",
-        "@id": "https://bienestarconnataliaguecha.com/#natalia-guecha",
+        "@id": "https://bien-estarcol.com/#natalia-guecha",
         "name": "Natalia Güechá Nieto",
         "alternateName": "Natalia Güechá",
-        "jobTitle": ["CEO del Consultorio Bien-Estar", "Psicóloga clínica"],
-        "description": "CEO del Consultorio Bien-Estar. Magíster en psicología clínica y especialista en intervención psicológica en situaciones de crisis. Atiende en modalidad virtual y presencial desde Bogotá, Colombia.",
-        "url": "https://bienestarconnataliaguecha.com/about",
-        "image": "https://bienestarconnataliaguecha.com/assets/images/fotografia1.jpeg",
+        "jobTitle": ["CEO de Bienestar", "Psicóloga clínica", "Supervisora clínica del equipo de Bienestar"],
+        "description": "CEO de Bienestar. Magíster en psicología clínica y especialista en intervención psicológica en situaciones de crisis. Respalda y supervisa a todos los psicólogos del equipo de Bienestar, que atiende en modalidad virtual y presencial desde Bogotá, Colombia.",
+        "url": "https://bien-estarcol.com/about",
+        "image": "https://bien-estarcol.com/assets/images/fotografia1.jpeg",
         "email": "mailto:consultas@bienestarconnataliaguecha.com",
         "telephone": "+57-310-4671284",
         "knowsLanguage": "es",
@@ -274,64 +277,70 @@
           "addressRegion": "Bogotá D.C.",
           "addressCountry": "CO"
         },
-        "worksFor": { "@id": "https://bienestarconnataliaguecha.com/#organization" },
+        "worksFor": { "@id": "https://bien-estarcol.com/#organization" },
         "sameAs": [
-          "https://www.linkedin.com/in/natalia-g%C3%BCech%C3%A1-nieto-91a636244/",
-          "https://www.instagram.com/psicologa.nataliaguecha/",
-          "https://www.tiktok.com/@psicologa.nataliaguecha"
+          "https://www.linkedin.com/in/natalia-g%C3%BCech%C3%A1-nieto-91a636244/"
         ]
       },
       {
         "@type": "WebSite",
-        "@id": "https://bienestarconnataliaguecha.com/#website",
-        "url": "https://bienestarconnataliaguecha.com/",
-        "name": "Consultorio Bien-Estar",
-        "alternateName": "Bienestar con Natalia Güechá",
-        "description": "Sitio del Consultorio Bien-Estar: equipo de psicólogos clínicos dirigido por Natalia Güechá Nieto, con terapia virtual en español y presencial en Bogotá.",
+        "@id": "https://bien-estarcol.com/#website",
+        "url": "https://bien-estarcol.com/",
+        "name": "Bienestar",
+        "alternateName": ["Bien-Estar", "Bienestar Col"],
+        "description": "Sitio de Bienestar: equipo de psicólogos clínicos con la garantía y supervisión de Natalia Güechá Nieto, con terapia virtual en español y presencial en Bogotá.",
         "inLanguage": "es-CO",
-        "publisher": { "@id": "https://bienestarconnataliaguecha.com/#organization" }
+        "publisher": { "@id": "https://bien-estarcol.com/#organization" }
       },
       {
         "@type": "WebPage",
-        "@id": "https://bienestarconnataliaguecha.com/#webpage",
-        "url": "https://bienestarconnataliaguecha.com/",
-        "name": "Psicólogos Online y en Bogotá | Consultorio Bien-Estar",
-        "description": "Consultorio Bien-Estar: psicólogos clínicos dirigidos por Natalia Güechá. Terapia individual y de pareja, virtual o presencial en Bogotá.",
+        "@id": "https://bien-estarcol.com/#webpage",
+        "url": "https://bien-estarcol.com/",
+        "name": "Psicólogos Online y en Bogotá | Bienestar",
+        "description": "Bienestar: equipo de psicólogos clínicos con la supervisión de Natalia Güechá. Terapia individual y de pareja, virtual o presencial en Bogotá.",
         "inLanguage": "es-CO",
         "datePublished": "2026-08-28",
-        "dateModified": "2026-10-14",
-        "author": { "@id": "https://bienestarconnataliaguecha.com/#organization" },
-        "reviewedBy": { "@id": "https://bienestarconnataliaguecha.com/#natalia-guecha" },
-        "isPartOf": { "@id": "https://bienestarconnataliaguecha.com/#website" },
-        "about": { "@id": "https://bienestarconnataliaguecha.com/#organization" },
-        "primaryImageOfPage": "https://bienestarconnataliaguecha.com/assets/images/fotografia1.jpeg",
-        "breadcrumb": { "@id": "https://bienestarconnataliaguecha.com/#breadcrumb" },
-        "mainEntity": { "@id": "https://bienestarconnataliaguecha.com/#faq" }
+        "dateModified": "2026-12-16",
+        "author": { "@id": "https://bien-estarcol.com/#organization" },
+        "reviewedBy": { "@id": "https://bien-estarcol.com/#natalia-guecha" },
+        "isPartOf": { "@id": "https://bien-estarcol.com/#website" },
+        "about": { "@id": "https://bien-estarcol.com/#organization" },
+        "primaryImageOfPage": "https://bien-estarcol.com/assets/images/fotografia1.jpeg",
+        "breadcrumb": { "@id": "https://bien-estarcol.com/#breadcrumb" },
+        "mainEntity": { "@id": "https://bien-estarcol.com/#faq" }
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://bienestarconnataliaguecha.com/#breadcrumb",
+        "@id": "https://bien-estarcol.com/#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
             "name": "Inicio",
-            "item": "https://bienestarconnataliaguecha.com/"
+            "item": "https://bien-estarcol.com/"
           }
         ]
       },
       {
         "@type": "FAQPage",
-        "@id": "https://bienestarconnataliaguecha.com/#faq",
-        "url": "https://bienestarconnataliaguecha.com/#preguntas-frecuentes",
+        "@id": "https://bien-estarcol.com/#faq",
+        "url": "https://bien-estarcol.com/#preguntas-frecuentes",
         "inLanguage": "es-CO",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "¿Cómo funciona una sesión de terapia en el Consultorio Bien-Estar?",
+            "name": "¿Cómo funciona una sesión de terapia en Bienestar?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Puedes elegir una sesión virtual, por videollamada, o una sesión presencial en el consultorio de Bogotá; en ambos casos puede ser individual (1 a 1) o de pareja y dura alrededor de una hora. Para la sesión virtual eliges profesional, día y hora en el calendario de disponibilidad de cada servicio y recibes el enlace de conexión al confirmar la reserva; solo necesitas un dispositivo con cámara, conexión a internet y un espacio privado."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Tienen atención presencial en Bogotá?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Además de la terapia virtual, Bienestar ofrece sesiones presenciales, individuales o de pareja, en su consultorio de Bogotá. Las citas presenciales se agendan escribiendo por WhatsApp al +57 310 4671284, donde te confirmamos profesional, día, hora y los detalles de la cita."
             }
           },
           {
@@ -352,10 +361,18 @@
           },
           {
             "@type": "Question",
-            "name": "¿Qué problemas tratan los psicólogos del Consultorio Bien-Estar?",
+            "name": "¿Quién respalda y supervisa a los psicólogos de Bienestar?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "El consultorio lo dirige Natalia Güechá Nieto, magíster en psicología clínica y especialista en intervención psicológica en situaciones de crisis, junto a un equipo de psicólogos clínicos. Las áreas de trabajo más habituales son ansiedad y estrés, ataques de pánico, autoestima, terapia de pareja, duelo, regulación emocional y crecimiento personal. Puedes conocer al equipo de psicólogos en la sección Quiénes somos."
+              "text": "Todos los psicólogos de Bienestar trabajan con la garantía, la confianza y la supervisión clínica de la psicóloga Natalia Güechá Nieto, CEO de Bienestar, magíster en psicología clínica y especialista en intervención psicológica en situaciones de crisis. Así, elijas al profesional que elijas, tu proceso sigue el mismo estándar de calidad: cercano, ético y libre de juicios."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué problemas tratan los psicólogos de Bienestar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bienestar reúne a un equipo de psicólogos clínicos que atiende, entre otros, ansiedad y estrés, ataques de pánico, autoestima, terapia de pareja, duelo, regulación emocional y crecimiento personal. Cada profesional trabaja bajo la supervisión de Natalia Güechá Nieto, CEO de Bienestar. Puedes conocer al equipo de psicólogos en la sección Quiénes somos."
             }
           },
           {
@@ -469,21 +486,23 @@
          sin JavaScript. La aplicación Angular lo reemplaza al arrancar. -->
     <div id="app-shell-fallback">
       <div class="fb-wrap">
-        <img class="fb-logo" src="/assets/images/LogoBlanco.svg" alt="Logotipo del Consultorio Bien-Estar">
+        <img class="fb-logo" src="/assets/images/LogoBlanco.svg" alt="Logotipo de Bienestar">
 
-        <h1>Consultorio Bien-Estar</h1>
+        <h1>Bienestar: psicólogos online y en Bogotá</h1>
 
         <p class="fb-tagline">Empatía y escucha · Conexión humana · Bienestar mental · Apoyo profesional</p>
 
         <p><a class="fb-cta" href="https://wa.me/573104671284">Quiero una consulta</a></p>
 
         <h2>Psicólogos clínicos, en línea y en Bogotá</h2>
-        <p>Bien-Estar es un consultorio de psicología con sede en Bogotá, Colombia. Un equipo de psicólogos clínicos
+        <p>Bienestar es un consultorio de psicología con sede en Bogotá, Colombia. Un equipo de psicólogos clínicos
           acompaña procesos individuales y de pareja en dos modalidades: virtual, por videollamada y en español, para
           personas de Colombia, Latinoamérica y España; y presencial, en el consultorio de Bogotá. Nuestro objetivo es
           transformar la experiencia clínica tradicional en un proceso cercano, dinámico y libre de juicios.</p>
-        <p>El consultorio lo dirige Natalia Güechá Nieto, su CEO: magíster en psicología clínica y especialista en
-          intervención psicológica en situaciones de crisis.</p>
+        <p>Bienestar lo dirige Natalia Güechá Nieto, su CEO: magíster en psicología clínica y especialista en
+          intervención psicológica en situaciones de crisis. Todos los psicólogos del equipo trabajan con su garantía,
+          su confianza y su supervisión clínica, para que cualquier profesional que elijas siga el mismo estándar de
+          calidad.</p>
 
         <h2>Cómo acompañamos</h2>
         <ul>
@@ -496,15 +515,20 @@
         <h2>Servicios</h2>
         <p>Terapia individual y de pareja, virtual o presencial, y productos digitales de trabajo personal. Cada servicio
           tiene su ficha con descripción, precio en pesos colombianos, elección de profesional, calendario de
-          disponibilidad y pago en línea; las sesiones presenciales se coordinan por WhatsApp. Áreas de trabajo
+          disponibilidad y pago en línea para la modalidad virtual. Todos los servicios de sesión también se toman de forma
+          presencial en Bogotá: se agendan por <a href="https://wa.me/573104671284">WhatsApp</a>. Áreas de trabajo
           habituales: ansiedad y estrés, ataques de pánico, autoestima, terapia de pareja, duelo, crecimiento personal y
           regulación emocional.</p>
 
         <h2>Preguntas frecuentes</h2>
-        <h3>¿Cómo funciona una sesión de terapia en el Consultorio Bien-Estar?</h3>
+        <h3>¿Cómo funciona una sesión de terapia en Bienestar?</h3>
         <p>Puedes elegir una sesión virtual, por videollamada, o presencial en el consultorio de Bogotá; individual (1 a
           1) o de pareja, de alrededor de una hora. Para la virtual eliges profesional, día y hora en el calendario de
           cada servicio y recibes el enlace al confirmar la reserva.</p>
+        <h3>¿Tienen atención presencial en Bogotá?</h3>
+        <p>Sí. Además de la terapia virtual, Bienestar ofrece sesiones presenciales, individuales o de pareja, en su
+          consultorio de Bogotá. Las citas presenciales se agendan por WhatsApp al
+          <a href="https://wa.me/573104671284">+57 310 4671284</a>.</p>
         <h3>¿Cuánto cuesta una sesión y cómo se paga?</h3>
         <p>El precio de cada sesión y producto digital se publica en pesos colombianos (COP) en su ficha. El pago se
           hace en línea con tarjeta, PSE o Nequi (pasarela Wompi); desde fuera de Colombia, con tarjeta internacional.
@@ -513,6 +537,9 @@
         <p>Sí. El consultorio está en Bogotá, donde también atendemos de forma presencial, y en modalidad virtual
           acompañamos en español a personas de Latinoamérica, España y el resto del mundo. El horario se muestra en hora
           de Bogotá (UTC-5).</p>
+        <h3>¿Quién respalda y supervisa a los psicólogos de Bienestar?</h3>
+        <p>Todos los psicólogos de Bienestar trabajan con la garantía, la confianza y la supervisión clínica de la
+          psicóloga Natalia Güechá Nieto, CEO de Bienestar.</p>
         <h3>¿Cómo agendo mi primera consulta?</h3>
         <p>Para una sesión virtual, abre la ficha del servicio, elige profesional, fecha y hora y completa el pago en
           línea. Para una sesión presencial en Bogotá, o si tienes dudas, escribe por WhatsApp al
@@ -523,8 +550,10 @@
           Teléfono y WhatsApp <a href="tel:+573104671284">+57 310 4671284</a> · Bogotá, Colombia · Atención virtual y
           presencial · Lunes a domingo, 9:00–20:00 (hora de Bogotá).
         </p>
-        <p><small>Contenido revisado por Natalia Güechá Nieto, psicóloga clínica y CEO del Consultorio Bien-Estar.
-            Última actualización: <time datetime="2026-10-14">14 de octubre de 2026</time>.</small></p>
+        <p>Instagram <a href="https://www.instagram.com/bien_estar.col/">@bien_estar.col</a> ·
+          TikTok <a href="https://www.tiktok.com/@bien_estar.col">@bien_estar.col</a></p>
+        <p><small>Contenido revisado por Natalia Güechá Nieto, psicóloga clínica y CEO de Bienestar.
+            Última actualización: <time datetime="2026-12-16">16 de diciembre de 2026</time>.</small></p>
         <p><small>Este sitio no atiende urgencias. Si estás en riesgo vital, llama a la línea de emergencias de tu país
             (123 en Colombia, 112 en España).</small></p>
 

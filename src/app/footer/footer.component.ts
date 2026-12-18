@@ -20,11 +20,12 @@ export class FooterComponent {
     { name: 'Contáctanos', id: 'contacto' }
   ];
 
+  // Redes de Bienestar (@bien_estar.col) y LinkedIn de su CEO, Natalia Güechá.
   // Mismos perfiles que la tarjeta de "Sobre mí" y la sección de contacto
   readonly socialLinks = [
-    { label: 'Instagram', icon: 'fab fa-instagram', url: 'https://www.instagram.com/psicologa.nataliaguecha/' },
-    { label: 'LinkedIn', icon: 'fab fa-linkedin-in', url: 'https://www.linkedin.com/in/natalia-güechá-nieto-91a636244/' },
-    { label: 'TikTok', icon: 'fab fa-tiktok', url: 'https://www.tiktok.com/@psicologa.nataliaguecha' },
+    { label: 'Instagram de Bienestar', icon: 'fab fa-instagram', url: 'https://www.instagram.com/bien_estar.col/' },
+    { label: 'LinkedIn de Natalia Güechá', icon: 'fab fa-linkedin-in', url: 'https://www.linkedin.com/in/natalia-güechá-nieto-91a636244/' },
+    { label: 'TikTok de Bienestar', icon: 'fab fa-tiktok', url: 'https://www.tiktok.com/@bien_estar.col' },
     { label: 'WhatsApp', icon: 'fab fa-whatsapp', url: 'https://wa.me/573104671284' }
   ];
 

@@ -5,7 +5,9 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --legacy-peer-deps
 COPY . .
-RUN npm run build -- --configuration development
+# Build de producción: minificado, tree-shaking, sin source maps y con hash en los nombres
+# (nginx.conf cachea un año los archivos con hash). Antes se usaba "development".
+RUN npm run build -- --configuration production
 
 FROM nginx:alpine
 # Bundle de CAs actualizado (retira CAs de eMudhra comprometidas, CVE-2026-111943)

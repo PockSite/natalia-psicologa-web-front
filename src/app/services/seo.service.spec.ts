@@ -4,7 +4,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 
-import { BRAND_NAME, DEFAULT_META, ROUTE_META, SITE_ORIGIN, SeoService } from './seo.service';
+import { BRAND_NAME, DEFAULT_META, DYNAMIC_JSONLD_ATTR, ROUTE_META, SITE_ORIGIN, SeoService } from './seo.service';
 
 @Component({ template: '' })
 class StubComponent { }
@@ -38,6 +38,7 @@ describe('SeoService', () => {
 
   afterEach(() => {
     service.ngOnDestroy();
+    service.clearStructuredData();
     document.head.querySelectorAll('link[rel="canonical"]').forEach(el => el.remove());
     const meta = TestBed.inject(Meta);
     ['name="description"', 'name="robots"', 'property="og:url"', 'property="og:title"',
@@ -153,6 +154,39 @@ describe('SeoService', () => {
       tick();
 
       expect(document.head.querySelectorAll('link[rel="canonical"]').length).toBe(1);
+    }));
+  });
+
+  describe('páginas dinámicas (ficha de servicio)', () => {
+
+    const dynamicScripts = () => document.head.querySelectorAll(`script[${DYNAMIC_JSONLD_ATTR}]`);
+
+    it('sobrescribe título y descripción con los datos del servicio', () => {
+      service.setPageMeta({ title: `Terapia de pareja | ${BRAND_NAME}`, description: 'Virtual o presencial en Bogotá.' });
+
+      expect(TestBed.inject(Title).getTitle()).toBe(`Terapia de pareja | ${BRAND_NAME}`);
+      expect(metaContent('name="description"')).toBe('Virtual o presencial en Bogotá.');
+      expect(metaContent('property="og:title"')).toBe(`Terapia de pareja | ${BRAND_NAME}`);
+    });
+
+    it('publica un único bloque JSON-LD por id y lo reemplaza al actualizarlo', () => {
+      service.setStructuredData('producto', { '@type': 'Service', name: 'A' });
+      service.setStructuredData('producto', { '@type': 'Service', name: 'B' });
+
+      expect(dynamicScripts().length).toBe(1);
+      expect(JSON.parse(dynamicScripts()[0].textContent ?? '{}').name).toBe('B');
+    });
+
+    it('retira el JSON-LD dinámico al navegar a otra página', fakeAsync(() => {
+      service.start();
+      router.navigateByUrl('/producto/42');
+      tick();
+      service.setStructuredData('producto', { '@type': 'Service', name: 'A' });
+
+      router.navigateByUrl('/');
+      tick();
+
+      expect(dynamicScripts().length).toBe(0);
     }));
   });
 });
