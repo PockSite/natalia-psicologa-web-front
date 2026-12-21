@@ -49,6 +49,12 @@ export class LineWavesComponent implements AfterViewInit, OnChanges, OnDestroy {
   /** Intensidad de la franja de luz que recorre las líneas (0 a 1). */
   @Input() highlight = 1;
   @Input() highlightWidth = 1;
+  /**
+   * Cuánto se iluminan las zonas donde la onda junta las líneas (0 a 1).
+   * Con 1 (original) esas zonas pueden cubrir media pantalla de líneas blancas;
+   * con valores bajos la luz queda solo en la franja que recorre las líneas.
+   */
+  @Input() foldHighlight = 1;
   @Input() warpIntensity = 1;
   @Input() warpScale = 1;
   /** Ángulo de las líneas, en grados. */
@@ -119,6 +125,7 @@ export class LineWavesComponent implements AfterViewInit, OnChanges, OnDestroy {
       brightness: Math.max(0, this.brightness),
       highlight: clamp(this.highlight, 0, 1),
       highlightWidth: clamp(this.highlightWidth, 0.2, 5),
+      fold: clamp(this.foldHighlight, 0, 1),
       warp: clamp(this.warpIntensity, 0, 3),
       scale: clamp(this.warpScale, 0.2, 4),
       rotation: (this.rotation * Math.PI) / 180,
@@ -250,6 +257,7 @@ export class LineWavesComponent implements AfterViewInit, OnChanges, OnDestroy {
       gl.uniform1f(u['uBrightness'], s.brightness);
       gl.uniform1f(u['uHighlight'], s.highlight);
       gl.uniform1f(u['uHighlightWidth'], s.highlightWidth);
+      gl.uniform1f(u['uFold'], s.fold);
       gl.uniform1f(u['uWarp'], s.warp * (0.25 + 0.75 * eased));
       gl.uniform1f(u['uScale'], s.scale);
       gl.uniform1f(u['uRotation'], s.rotation);
@@ -395,6 +403,7 @@ interface Settings {
   brightness: number;
   highlight: number;
   highlightWidth: number;
+  fold: number;
   warp: number;
   scale: number;
   rotation: number;
@@ -499,7 +508,9 @@ function link(gl: WebGL2RenderingContext): Program | null {
   return { program, uniforms };
 }
 
-// ───────────────────────────── Shaders (React Bits, sin cambios) ─────────────────────────────
+// ───────────────────────────── Shaders (React Bits + uFold) ─────────────────────────────
+// Único cambio respecto al original: `uFold` escala la luz de las zonas plegadas
+// (con uFold = 1 el resultado es idéntico al de React Bits).
 
 const VERTEX = `#version 300 es
 const vec2 corners[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
@@ -518,6 +529,7 @@ uniform float uGlow;
 uniform float uBrightness;
 uniform float uHighlight;
 uniform float uHighlightWidth;
+uniform float uFold;
 uniform float uWarp;
 uniform float uScale;
 uniform float uRotation;
@@ -611,7 +623,7 @@ void main() {
 
   float fold = smoothstep(1.3, 2.2, fw * uResolution.y / uLines);
   float shimmer = mix(1.0, smoothstep(0.15, 0.85, noise(vec2(y * 1.6 + t * 0.07, p.x * 0.55 - t * 0.22))), 0.5);
-  float lit = max(river(p, y, t), fold * 0.9) * shimmer;
+  float lit = max(river(p, y, t), fold * 0.9 * uFold) * shimmer;
   float light = mix(1.0, 0.07 + 0.93 * lit, uHighlight);
   light += (1.0 - light) * min(lens * step(0.0001, uMouse.z) * 0.9 + ring * 0.6, 1.0);
 
